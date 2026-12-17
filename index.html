@@ -138,6 +138,8 @@
     flex-wrap: wrap;
   }
 #adminApp header h1 { margin: 0; font-size: 22px; }
+#adminApp header .head-row { display:flex; align-items:center; gap:12px; }
+#adminApp header .head-badge { width:52px; height:52px; object-fit:contain; flex:none; }
 #adminApp main { max-width: 980px; margin: 0 auto; padding: 16px; }
 #adminApp .card {
     background: #fff; border-radius: 14px; padding: 18px; margin-bottom: 16px;
@@ -248,12 +250,15 @@
 /* 後台：批次新增點位列（項目16） */
 #adminApp .batch-row { border:2px solid #d7e1ec; border-radius:12px; padding:12px; margin-bottom:10px; }
 #adminApp .batch-row .row-head { display:flex; justify-content:space-between; align-items:center; font-weight:800; color:#43566a; }
-/* 後台：通知信箱列表（項目17） */
+/* 後台：巡簽結果通知信箱列表（項目17） */
 #adminApp .email-row { display:flex; align-items:center; gap:10px; border:2px solid #d7e1ec;
   border-radius:12px; padding:10px 12px; margin-bottom:8px; }
 #adminApp .email-row .email-text { flex:1; word-break:break-all; font-weight:600; }
 #adminApp .email-row input[type="text"] { flex:1; }
 #adminApp .last-updated { font-size:14px; opacity:.92; }
+/* 後台：首次設定提醒橫幅（信箱未設定/初始密碼） */
+#adminApp .setup-banner { background:#fff3cd; border:3px solid #e6a700; color:#7a5200;
+  border-radius:14px; padding:16px 18px; margin-bottom:16px; font-weight:800; font-size:17px; line-height:1.6; }
 </style>
 </head>
 <body>
@@ -398,9 +403,12 @@
 <div id="adminApp" class="hidden">
 
 <header>
-  <div>
-    <h1>🏢 海巡署偵防分署廳舍巡簽系統管理後台</h1>
-    <div class="last-updated" id="ad-lastUpdated"></div>
+  <div class="head-row">
+    <img class="head-badge" alt="海巡署偵防分署徽章" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAACeCAMAAACCYfHCAAADAFBMVEXcomDu3mXt3Vnq3mLr2CwgJGTr3Zvr3pfp0mnKr2JnX2Ln1SXg3d61rqDv25rHJTPz5C5lXYygmLWqoS6lklIsL3K8m2LHqFrVry7Yrp7p2pjq2dbPsF20pWr9+iojKZppZJKMclafUmq3lVs1NXHEq4nerItWSHlZVpfd2+dmXI6CdprQt4Pa2OV0cTyhdGl8eXnOHCYmKXoIEf9SMVqvmZhOPG/ENkVUU+exJTKoO1KFeJ2ek6+fnurMTUBsS3WUS2mzsMflaR44RX5FO6W5N0mJKkOAfDiMb5JWPHO8Lj2hXaHCPEz/f3/IZHLUujw+Qns+S4EAf/9CO4xGPIBmM/9/v798hKl/v/9///+/JjO6NUS9tsy/wtLDJTbFOUvEQE//f//lsszVusTRvcsAAADz1yYWG2LGFSMpKGrsyCnMRzT45i44NHDHpUm7l09ORHllWIq7l1hEO3XSuC7///356lHs1xT983D35RBxZZPPV0TGJifttyf99I/z6JjBnEvJOC7QVi7adihYS4LKqTgaJmn57G7pqCjklynEpm3Epm/885TTZ1DGpk+7mWXWZijkyhT+8lP154i7m2vPyLLaxo2SiKvawitZUobEp3HPtXa6l1u6mmn99IvFDSPbh3Hm15fXdVb++6/Fp2rHtY2wqcPEqHPGplP+/rD9/LT++JHaxYjn15L89qbTyBrhiyjZ1eTkpZL983f9+a3IGCjehCr055TKtozr2Iikmbiwpy7x5ZtXVkrMt5DQuYb26E7Ptnj//nbu1nD99JFKSFPPtnnTt2789KKHe6POtW/V1LTy2VA0N1S6mmy6mmnEqHLLxtn16E/++pPIqnbSs0bPx5bSxq39+AaOiDi6mHG7tMvtyEn99pO9pHXAnVcnKlnGp1nRuobpuKrq2pT9827//9BsZ0rQtUzXw43z2M746uf983P7+Pi9mmG6pnfYemPIq4r36VHz6aO9o3XDvNHhmoXuxrUlKmq+onTQtlLOtHPOu6z/8jX//8YmKWywKZJMAAABAHRSTlP2oGQioegcX+dk9dsRD++kY5/6//NhmZ/jGqXzJREdHeP/clmgV/OVIVtl+qSe/wwC1y4E+l+OjA//eI+PE/91gaT//x6K//99ZIoEfAJYt6z/AkX/BQT/BAIoNMv/ZyyDAgpogAD+/v3+/v/9/vXv/v7Q/vwD+v7y/v3////OrvT////++/z3//+ukrH/z67/+/73cROQ/vr8LrK0j+78/4//Tskx/nCyDDVOsq2R/v/7/9Rt0P/LT/j9/5X/Eo7LEAz7jf+S+Kz/Lgr9/zBRTvyyMRPzDCn//xL+/20t1P6Odf/RchH/r3b//47/yBL/FJCTTf///69rc8kQ/yyQmoGObQAAJepJREFUeNrtnHdcVGf28KcxhaEpSFHEXmKMmp7NJrvZvr/+9t7f97nAnctcvExVpjDjMExxhh46IiC9RJASOioSe+wYe+wxGkuKNb/z3DuAuht3d9j3E/74nciIaO5857TnnOfe8/DQX1eOB/+VL8j7K1+vun+aAy4pmuaAB6c74IH90x3wwDQHXJT7L4D+y54YpK6JREgdNE0Bj+WhJyMl8Lt4mgKKu1A9Btw9LQEfAaAMVY4waiSTgLnV0w1QsgZJRlD7CD2ERgBQMne6AQqOIMlDtCMfAIslKFgw7TTIP4Madq1x59O70UMJKuJPKx/MywPAGgCcC4Cxq3edRvcAcM+eaQGITXlyCQA6UYN0kXHELJu76xJyAWDXsWkBmHccIC+cRHzeawLpeeOA+cEi6SVUxUdrBi4j1L/nx9dg1y2EGvejG7tWX9peW3YBALffWL2Lj042quEvh398H8w/g1BTLrokXXRpu1J3wRxVu/3SIukdlBuC0P7GaRAkFS6ETFVIsD1S0I0Br3q6b0Ruv4MiLyJU0zQNACW7TqLeXasF28/eyTmqu0AfVXbzo7bzV/NMaHWV5McGzBOjhpBFaId0UZhdeYgFVClzDintgkW73Gi/tAEF5f14gJBhbi9Bh7tLALAEAImcAg6QUNrDIkN2oMjuBlRUzaWiHwPwUTCam7t6OEc591I3wwISk4BnQ27MNecI/y73JArO+5EA595DyHVgOGeX7FIOLdLsIu2EnQPcZRfRFy/JduUML3Kp0b3g/3+AOA3/sNwvQpISYZvUI8ihSc2uLDuFAY/aiV0awpwjqA1pGy7JVxe9sAuIyfMbMAhWAXXMQfb7NX+IDnX9Gae6nbeIf1Ep0lUVUFIMeI0uiLZrpZqss/ZDyu62WKYZuUDR6rw/ukYi0O6aF0O+ADCv+gi+Qi6+Ul7M83/b/yZC9R7Z6eKSQ6A+3UMV1Z2lYQHldm03parSEebOQ1FVzbGeeoTeDEbPxUo/C5WLu9RjYrF/Jh6qwdsEuaX9CAUvgfUCBQdjnarRmmqoA3L3o8piz+kmWq6rIjWNNqqb0OgxoJQFLNZkeXKkdNPp2uJKtB+s/J+rg7m9pUcY7cybcIk9pdj6u2X9/vrgkKsGE3phtT0JPGguVkQwWOwMXHi3N/iwieYbGVJXrKKabPocgmIBB+3aHMo2W4OVyJj45qaGNV74pPfgIx6MwZkJuoP9pXDNfm8pyzfkf5DEuFxipHYxcP2TXiC8FXmSM0vkAfTEGSk2lhTonCrNbBtlAkBqHJDK0dtMlK1Ro/K2kYzx8KKIJ+hApJpV5C2Mtt8bC2RMKdQ7spGhqUSx2lUrRJWRNIRKNbMbX/kIOgL6kDBF9RW0zNho01QAnVLf6XkasEwfDYDwK1+jKjYK6dn1Rxgos+F/riuFj1fEwPV2097Ky+jB1Vv+p5k88OrLTo/wcnupWQZFH1TzaldJnfoCM1RZzAh3lHiknTRlYvRGj153VW+n9CzgIYgV/dVOvaeTOmuizCaphxkVn61qH2Jq1Og85MXdzAi0fuaS9vrhqOI67Nv+Anb1o7p2l1JW2exVRqkrR4Cw8uZ5VOmMOmxiat0VNFFWRbQ5tbpirZ2vHQcUDerter5dX6zT1xqJs0bCPOC+Spsaam+2o/NMJYo1O9vVD5Qlze3Cq8WVahTc9chfE9+uOYPqm11K0Y7mSOVVcbNTGfukl35Q30tHGVea97pLyOxGVXZ+lqZCm83XZnOApGjwhA4AtXyNdkDXslJHRrg1Spcxiq6ofEBX1McCWn2UMvJuc1z0w/Y6VFRzxH8fjHUdQJWjLqW8rD1SGS0YLVEKmkeUAvcI0DEqTb6N6lQ9NsnhV7ZEJAgLizt8WQgSJhBJNFpTdlZvtqrzsWrATjImYHQLlK5m4VHm7o5/UkZKjILoh6N1EDxDU/HBOmfp3NMhLiVZJolUquy9jOqO22sbdJcAnZkwefR26YlOkaghbnj5vNdmzfqelVmzXpu3fDiuUiTqPCHN0Xt6KeWAXcWYpLaSUb6KrtAVKCMkZYdUUuPh4FInJOk9fvvgbfSkuKTIHeIy7y2TRChJTQVdYDcxBRoJTbR5VYM1YFqRUD1v1uLFiZzEJ8bHx6enpyd+9/2seerDIn62XnaIZNwEna8jmV5dAZ1vJzGfRhUS0nCy5GE9ut2V56+Jb92/hyobGZkxxMkRZmkGYFnLB7pSGwUxIhCFYbqkxHHZeSXxys59GBJzfgeMApGAMOdrbF43BAssfy4p5jMCX9lpGQOrzJn7wVPwwdzSofYmmqcLKVZqjJhw0KWkjC4b1cuQh0p5cf/m376VlIT5knaGX4HfwluStOFjienxY307z+2Lj0/87jW1UO69Q9J3gdFI2byHtEqa47txnm5sP5abO6VEjWpKYpubmKNAaMvGhNpBryrbxKhEB5Wiy++veCMF8+0MD+8paAkHQFW4aqynB75p6YFvz2E1Bsx6/7JImQt2np2tuon5Lhizgc/Oo5uai0pyp1AP4upDfY057zYxp3TGYlW2sYsGwpukDltX1r8iMCUlKSU5KSlZ29PSo+0BUv2Ydmd4NJhaO3ZFHzi2Lz4dGANmiWUC7IQEw9fa6CUh2QUhZZqjTIX7PHNNjV7cErwAMI69rVXfy3jsphJSV1aclR2yhLZp+R59WXFt3PJlySkpKYGqHtBhYKBerhpLTkxuCdf2hasSExe0hIe3BAYmJqanrwJLf/daXK3TSEXztSr6/qhOKy2jIKrtwAilGKo+rvZPg8PB96ECwcuI3V1L6Mq2a3Wj94Hwjpyqf2dFcnJKYGCPXHUlETAjtBHhKjB2y5h8rAds3dOi1QN7PHil/kpfX3zirHfqNXLMl9us028HPq/JrizprYSF+f6SuX774P7S0iOowehUatxX9Zoyu143mkurtHfils/fkJycHNHTE7EgYgEAFqgCx/Rg7IIFPQsCC1KSWsYKVDu1oMEF4TvjA8cAFJR4h+D4NDnAB6uL030aDeWWnvHTB9VcvcXI0GnjAMQwHwg1el1zrvlq3IrCDRuAMFAVsaAnXHslJSVCf+VKeDI4ZHJKYhKABvYFpqi0OLxbwlmnhAQ5SxhtLgU+yk6pooBvwHgaHbxZehK90At/GDAo5ja8Xr7GeGIvlc32aIyD8NH1QHjg/2C+wEAgpMNVBaoIFRh7QTLECydJOLCBLfAKJJ+elqSxEy1vQNj0pc8KOtCsg5KMynIZs6MHjJdia5n8y3jNr87zx8T9B3EVXX/Xab56SGeKpnIovcauf3wDzVhbuDYwggYlBurB9bQ9YO1/B1+BgctmLINfgQFJSVx2TLlype+KfgHOk/KenYmL0Y7Heg2lHQG+irJDUUrn3Upcntfc9tMH93ujdqN6dz6tJLJni8A0ek226NiMtWs3qHoWaFWBGzaA+nrgtw0b5s/44IO3Q0NfBQkNffuDD2YE+iCT9eFsHh9ThQcmLhaKKErLNz4WzdYRR+kBdwPaHeXd73+ivjzC1MYeNppKgNB4iNLo9XdAf6C+CK1KpY8I3DBOtzD01QRWfgKCf381dKGPMRkoIQ+Fa3vCx5IWq0V6fhklcmcTNqbC2LD7POMST2Ulqe91mmsFOreLJh9DiGSL4masw4C0Vh5eoF9QuHZtYeGMhW9v4+hSf/IGJL7EN37L/mnb2wtnJPmkRytvAUlKnBXH11GUMTvLXOrWCa4qoyrq1X4D4l64fjSfgSrGmM+Q4IRy8Yp1IGtpLagwggUE5XFwIBiPlTd+ksr+MHRhILsWBuoX9I2pVCmgy1mXKbhQFjNgzCaVTP5oJXrxXZ8XAR7vOnMSid0mF62idHe9LXq7kOUDiSiI0C6IWLt27e/fHqdLTf1tenpSelIhvKS/gf+M/+btGTiuIaUH6scCcWwnvSaEMC65q6NUdJTJeBjFnFlyfI2fJj5S4ywtGuYbK7w2bbZ7RBv2DtiXI1TJAW/djIXbxvHS0n4C+kv6sHBm4TrQ4W/TfIjbFs7HiMktLSmctQNeD9OOjGIfzDfyh3fLnDVT6IuRZOlZz4NBnXslo31cJhmGAMHCEr68bt2MCfWlgbyRnl5YOHPLli3zC5PS34AfPKPEwORxf3wrTmJ8rDW7RnWDDzxnH0r8rmbyqovUqNJUTCtJqu2uM4sSr9iwobDQxwiUPw19Ck+hAMCkmZ9++eWcLfMhUn7CEWLE0BnJKU8l8aS/OUxpa2e3aUglXWxqh9W4y7/NozXVNa6a2Aa3yUnbSI1bFrYcknEyZBWOcYKPw1P8DPzvw5lfgmz5j79KT1+gUEwoEQgnEIEx5ddhsh0aWJidJkg0MldNdbC/JhYXezx8TVuvk1YRdxDUV8mTjDMm+QBPsX59Unriv/4QA85cl8QCPks4iZiyDOG6Iaq3TcP3eIqLppQH7xaftYGFe71KwXLu6j7GZ/nWr1+/MSU9ff4WUOF/n4lNvH695RlCXP1MMC4PU3orwMa2s8V4sfMPcA+7KXbYbWxkbCTBF6gXY//xMT7HZ7Fu3Lh5Afhg0pYPZ24p/FVSesrG9et/9oeEPshlQTIBRdqYlW7IM3jvQ+wHYN61la4DRULxDR0gmknBPNy1JfkgAxdyfJmZaWmWVoPBsXnj5q9Ahb8qLJy/oRAUuGDzRp6jw4IJ01jChYXJE5KSvDwM8BqNZTeGY4sOuFZe8KuaQZKL3Tyz5ypB6YwXq4a/83WWLOPPufxnJRUKB0k6QH9fbeItANcDJeKlZAFvMyAbyAxLWppDkQCE21Zs2DCJuEzobQzRUcRVj5LXfVGi9tcHTxu7HyqVqixKevi1xPj08e436V9xBrYSrRYDkbFxPebbxNs6M5lb6ZIW8DZt+mrjxvUdJNGa1kEqEjgjP4W4/DCfylIpzbtyyk6r/fPB410H958UgoGbij22grhZXC/OEb7LJmgrYcgkCQfEx+bNwPfN1s8/n7kuObnw5aVbvwHCzUCYaaAyLCRHuBCX4T7IDSviSJvH2WTU3RDO3X+w67gfgMeqDzp5jOcoodG4r9UEB0CHNs64mK0PMgnSShIdwMcaGPN9e33O9evXQ75lCb/ChJYMKgM+SBqrwrU+xA3JG+bX3b9g0mmIAg9z01lTvecvBMyrHsILZNDdpuKbtE1FUMJ53PYGy5jOKlBBEpkZhEPB8W36hseThoTM+eLLnJDr334OhJyR11sMlKOVcrBxgouzccblQjmhstGMs+nuE1y+9/8A5A8B1rictecfCPg6oynfyyiFK1K4Ih5Dfsd6YAbVCqqxYAWCPXk8MpokiL32vXvnXJ/z7ecTKvyZBT6IgbByKsTCQhauECrN3gGTUccXPDhf64TlJO8vM3GQpLHYo7SpSELDF8jUgWwC4xh/jhVoIUj81grsgQYS2Mhfktq9IduJOV9cBxVu3erzwvWKDiIDvCGNU+HaccYZ6oMCvoYCLSo9D/Mle/5cE6vz+vt91dnl9lHTbOdZM5hY9M5a1rlZxoC/Bf1lOiirlXJgPtCgluRt5REgc0JyvpgzAcjaWKEwEPhfA+Bv5q+dlNdFAGc++7DRNNr+xPfm4n5x8J8ADDreBdaNcp0H+4YJpDqdsbPRyZOtgEKw0Me4DCyc6cgg4Y0tCi5EeCCngE8b0t2N+TAgdsLN2AkVVsJhITIsqWDjdZOAy2VnqxpDjDpdG7zRA9n5806wc9fxoD/DxP27r610VtFmMHABWHiQL2ArfdY24N7YwoaOjAwFRIjCwgJ+xSNOsYQhIXtDsAsu5fE4QE6F8GEMrZnlCb9f57sOyAqxgD+oIUgSjGymq5zF16qH/mwfVNe3N7tNTSudNxkIYrIg7qefzB+/duG7CeUKorWjIxMr8CtWhRAjW7eeIrR7v72+d/ucb7+VnjrFwz7IAaZZCYvDYDWAE/o6BnydGXEFwEbTN50j+SZ3c/sPNE9PA6r3HOsPvn3yWB3IZXHDjTZdm9E0O7/U6w2a+eGHn3zyMnvx+aEJ5a1UhsLicKQpNn3xOci3X3yz6RtWgd+ChEjJU1yq3ooBwQsUpNUKIa8o/9v56yZkRp3XG5k/22SEt7nRIMZvWnfsyMn+28ee8cOnAYPEXRdcrkgvwzAepfJoNNiXoDSDdwSC9z8GQpZx/jpcx2QQhCW11apQLL2+aenSb7Z++c0mzLcUYENOEaA+1gU3ffEt/GDrnK1pDodFkUF1lONEMw44/32B4M4gxDFBFkQfVSqVZxnI2U7Xkmf98A+iWCyR9DbNbix2gnkZWon9kBC9P3Pmx+OMP4U6oRUSoFUB77rpyy+wfLkJxzBv61IexmP5sIm/2Lp06aZNAGjtSLUQhKN824yJnmbdundERAHrfzRzE1ywsbGpQiIRD/9pH1SLG3bwdfbBwUG5nNCC6EXvf/bZli0+xve2lSsgPjIcChL74FcAsHWpmeXjkYBHYrxveFotafj2+vUvvrz+xSaLI80KSbMVAMd7mrUYUI+vTsjl8FYaXduOBrH6j/ugWsiKQBAWJhKJ5PIsEO3TEhb06ddfAyJm/PjNhHKHNbODcFghTeMwngNa3K7V7t1Oaom9eyFIYDmWEjk5Gi259Zulc9avT8sk0zJaMwhF6rZleJXzQb4Tps2aeCv2O1IuBwABiHC3cEi4B2uTJxZ3yUZctbU8ngdE+bSYQfCLUhb00UefYkYM+ear4IIKSGxWwor51m/auvXzU1pIgqDF7XtzWKPDghcC1Dlffvm5go1iA9maabWWLxvvaQpxIlTSZtoMJjZz4ntbzOGpgtXPJevqOs6LmTv3cnCwWh1UX9ncfHf2bBNIZyf70tl5EUt3jkQd9Mqcj1jIzz57E8cImYnXr440rhvZuDGD4ITkLQ2R4rSNv+URJI5iRZoDAIk0C/HL8mW+ngYgC5dLOrsvXoT3wO/Evi1+Mc1ubm5vrwxSq4NjxTFzY57ywTpx3eGGhh03+FKpXZPNiQZLtgCHeNBLHOOSV8tbCVJBkqBEH+BmwyQgCW6L4XgGBwZcj5s7AyzbJJSOAJg02Xf9+pLv8pzY7VIp37TjdMNhyDcvTtR1DTvadBpfiOhBwnzRE/TSKx/N+X+vlqcRZGomgRcI1sbrNwLWc8LbzNtsIEi8jigUUPkTjkxITa8ue6rx+nUYvrYvTNggqfvTK8nw0DFJBZtlqngMu9ipsiCKn8qVL72E0wyZlgZphsgct/HmDKxDA88ASjSwuGQGfG9ge08r0WHFFjakblvsa2ow4TyI4qwWNtEwvCrnQzbPiJ/PM7xnC4UlLpfXW1JSAm7Kiy6A99HgRC0MeuWloIkUsK3cktlqycgEJTrGe2Jc0mSQJDYt76uvQHecdPwMWziDsGRa0mBlLA9dPNl4pSwXCu4c0mjgnxVE4wg9W1Li9eJELQn6waUuBqJlws7uNp3RaGoaKPVGBn360UdzXgni/sdQWIqtqQ4oUXA54zMyls0Gw2ZONjpIAv7rYD0Qqy7NYbVaM1NDAyZuOyYF/KdSb+lAk8kNBY170rr/O1gcpP7TxcITqAWbGp1ehsbFghz9t68/ZRlfAsb/AcUMTjKEwcqpEBOu3+yAsnUzWDcDo4KtDVbcubMKtFoNhCKt1ZDwbvpE35UYoJZDsQDm9Tobm0x/VrEwviHTX3ShuOos64HgTZrBG4I1v9iy5bPPMONHr7z0jwnlsG5lOgjck1jHCTtaoTLgEdHRBDTEGQ5YadjNDwWYFn+YDCtJZZb/zWTjlbhYLbghBQNz5RZTVTywe+jInwZkC1aX67zsgUwgFLTpyowXG6uY2DdhmQPGr7/+9KM5OEpwo5ZBGXDRP6FDrEbSYIDct5H7E6s/+CfgCiT0ToaEbW9NNF74vg5dtfJiZxkUrAKB7AG8a9SfU7CuEfePh9GTZndTY5XZbCPJuDc//HAmx/jZp6+ElidkZhqsqVYS5w4r5rD4EFtx5LJisbB8kP0yWynSkkkZ0spDA5ImmsP018II0mY2VzU2uZufjLtW/x9sV/9g03RMUlwFtUwBFFw3BEXBL3+CaxlgnLnls4Xl5VbI0QmwdikAICNzEtExDsjhKQAYHBBWHLLDkla+MDllsjlcXiS4BMVWgU2prCq+duwv64v34LbzPFiZr3M3rfSaPer56+a//AmGnPnxFqhnIEwcDitJGjKskAANHZkskOJnOA9a2NgAyWwlKYNVAfGbmpaWmeHb4eL2WcEFPeaSlU3uNugZH5zH7chf0nbm9R/Bt0if3G10Qs1fQMjVM9gak2WcOfPvE8qhLaYMmZinowNnPUB1tHY4cPLDGcXaAV0VQZGtVvyXVocDwrj83cnGKyXl52o5mBga98ZebGD1UH/eX7r9Vl0DNWutlNDoTBeKlo8XmpjxTby3BSFMWjMMGRlgZ4fh+aWOoLBirZjYkIk/jKJ820+5ZoTbnVl+UGZq0xBSD8M4a6of+bM/WF10cq6Qr+u8WGVWid4J5PamMeMnL+O9D0UmrA+pqVZHBogjM7MDUgvHZsA/aO2wZlpAk62toGdYdsoT3n355YnGa8N8JFIpnY2dOr5w9cmimOP+bb9dPp2Tswsady3FR8tS2CKJY8Rlf4KDzOiwWi2YCsLZaiAhcbMCesU9CFvdtKYmQPxkKsoTQt/jehqOcYWaT2khT/O6c3bU+blHXSe5GDK+gbn04DxuhU9mFbkOb7AmdBAURWVYLBYrdjiIjkwiGlyQsELyITLACw0GqwUyNgRUQnnCQl9TwzEuv780RKch+B4zL6RbUucPYF7XQM2Bolgxv6xzJWOTo8V4jeeKuQ3cFn9CWgf4IKwlFlh6iQyLw2p4NcPwqgFWXQgQ8D28xQmfgbQCX+gvtnw80Xh98lMkt9ErTWX8w8LdB2Qjfm0BB7Hdab3bVMzYSI1APGu8DpncRC9PBRaIU7LVAnY0kJmOXzocv2zNJB0WcL1MqwOUC9+A/yWEvoKbmonmMLgfb6LTxSZjA36X1Xv880GkxjeaAK+tIqpWHTC+0LOM7C51ggLrjiQdClhWiAwFCSaOJtMgKtISLCQFWoRsifm2/V+uX/A1Xu+hWm++UUOozE5Tpf+3YxGqLvbU8jXGJqdZRQy/9tQmMDAu9N0jhli2WNhcaGlli9QMqxWnR4UCB7gjMxU0nfA/oRb3NV7AuOX9YWDzVhjt/FqPc7e/gMH4VpiwwWjC95k0vTL0XbxPuHLJR6jAGRlnPYuV4AAJvMJh7XVYFeXl+N/8V7YWx40XZvz6F0jWy94KazI2CA+6amKO+QW4B+82tQOeEmw826MNm5ceH/8UY8BC3432NEsmLHWpqSQwgc5ICFoFhI/B4Mjkbr3/l3GPeYlrDoPCtB5sYSVd1dSuRkeq8/w1sVry8Gztg0HdaKRZm+1Gs+KflvTEn3M3232Cqz7wSANoMc33I1Z9oUvYOney8XoJubO1tqi7ukFBLfOwYgo+eLvGmYtvaOczNiLbXSx6PSD+WcTFoRwDB0hNACqe4g59aaIWHxfR1dk6Ct/QbhMekTldMf4CHu86g9Bho8nLPhJQkkUdftrIrHw3bmZ2W510cICO1IkfbvvHX3zG1rm4FvcxSigtU1FGqWhvL75Vd6bL34fL/gG+KkcHwAezjQNMFlU2KJz1PGH64refQkzDS0jqpP62/f1743XuOGMQEsrLKC09YMwGHxxxV/r/eB6701pRpYwS6NxeOiu7TEMdQt9PsgWcYy0e8BZGLOdczkoafIGL8f7X72d++MlkLf71pxAiL8Udekx1ZmvNXlOZIEp5diqPpUD/NMKch0RTgX3QJKI00MJPEK6SR6/ayZEufjd020RU+PC2hS6cAavuyxERMz9ha/GPIf9Bv4BEeg0lN+kIGzMbksz5s1N5sOegt3QINbhH6KOEDj8apddnH37dlw3HToSfi181FuB7nPatD34Tus2nyW2vhv7mgxkzCgs3rI2gVScK1o3X4h9v+QWSaPR6OyWHKFGZXe4GNFTjPTDsH2D//dyT4IS9XmXUobKKaKqM0me7+WHzWMJ9evk5eA2fjOuAxYsXv/XWsmVvvfXW4sUB7HIYKNeu3VCghQLtZa4Wfw+FbS/T6Kmy7Oh8/HAZ+4Tjkdz7/f4ABlXjZ9Ke5DO1sZfK8m3ZRo0+e4dMq6lnddh3YhWG6mPR9u17LkGCJONnW8NPRCQX6CPW0icicC3+HqrXaKVldr3cna0aMN7Aj+c9YdesR376IIp1MQfRaaNLqTGC75zOzXrsdsqOfZ8e36ffN+mM4VdWXXk2RfapWnbix/O02gWBPSfoiBM0qHGFUBbpzs6Shtj1IlO2zWXcAU4UKZ7KVFhRae4xdNodqdSYrup1pxepHhsjzaQQlpSAlr5xlhM9YOuWc5ydx7gfB/TABwDCBScWJKboVSmByYVrVyAhoSx1P45eGmKn/slkV3rdp1FQbqn/T30ci7l/BDthidJu8hC6HaUqyrjSTPJzRXGvBewM79vZhxNNNKvLwH0+2vBxbJY0Ua5NSi4ITEpJnr9cKMoVEEqX8bENimnK02s/yrAueH+Jv/Mkx6uxE1bgx5QZzKekjAM0Kb1me2wKmvf9ub6+cztbVgVoWzidsS9Xwk9wqWefHkjPnYu/ciL8yhtQni17/bbpsW0JnzS7jJStKkRHME06HjMbZ8Hbx4f9fxJdfY1xuZuYU5iPKBugCzR3AXb22TA0C5BWnegJ0IKFr6zayQLu6zun7+F4W1riz2lbAvp6ADgx4DUUpszXEfRsHWleyRHuZfLdMjybMxUfRKjGW7SjiT6lawY+XT6t0oyW4EflycElu+fNCkjsOxc/Jg8IWHXidwGYsG/VzmisQgjrsRP7APDcOfZJ9P+w+8AhkjFlq5i7GhJWOcLsDNGdohubhSW5MVMBPJKbK2xvpKVYf/gBeRXl9oKhvTaqly4QqOdhLQaEr9rZog/Y1zIGmty3b6e+J2CfvgWYw8/58F5XC0i6Ag8b4KEITQF+aF7pHC2T0sXtdbmlR6ZQbt0/gyqLGZmR42MgSFxmgh3XAMZ8Txh6HSPu6+u7AlHREr/zd9i2J/rOtfQE9O0L4CY2XkdhnnyNyjeuoSw1alR4tkTpHS0TMMXt6EzNGb8ncrpuo/rikt3uUczXy6j4ZfnmAh0YGDO6veSgTCRErBoBbOe+c78b2xe/b9WqvnjW3ngQYh4aFvkGXgZ0JB7GMQ8Y7+CpHExoFJZUVaIhvwdeoBcUO3Nf3wF8cqmJOSpwg5H5bq9N6mZUdjwydFYv5YepgfH7gOfqsPSA74FOHcbvPBHdS9kGdAWMSaoqcfOj6Qq34ChToZMf9Y661blO6EeCpjR0dXo08qhoh4lRCht6maNCPHQ16jJr3EyBZoAduuoV4YM95s3DI03fgeChpnkApxaIKrJVFx+rVvqGrkYFSmezkMf0nsYvO0RHnaPt6EDkFB7Pu3W/CNU3RyoFlbMZj7CuuUQZ+6SCflBfQUcZR5R73QweW9Pka7Mr5IckYcJhIbuFoR7Gc2F8OV+nHdFlrdSxdE4jn66olNH5lUIP01wPL6bKsKNRzZXoVk213z5YfQzVtTuVgsvNNz1CVOmkd6N25jyqvFl72ERfdec/M/iHn9HPOhTjkVN4MpGv019lB/8YyCkj7ija1HCeaUcyRoKEHme7WljL3L0sPForqUPHpuKD6InTI1S3V5WI0eUBBo9OliK1jBlqf8iI3YxHahofnbTj0UltFnXQnKXX6MdHJ6NNGrOp7SozWldb1R5c4rqMokrVSMjAN+KomxK10FOLa4U8/xP1I2etENU7gQ8V3dyN0L3SOnRrYvhUaFxpw6Oxnb7hUyKL6qKzKHb4tJOyNU0Mn+bXH2Eq0JAX6ks8fLr75kHwhMioeiQ8X9s/lUR92+mCKznhU7NY6OT9Wwjl3kPq0nvoSeQisZF5ZnwXAC+YAZDI0QOdanJ892Y92u+9jPbn/gOKwSMWt7w495V64XPLnFNI1Edc7CfFg1u3SuG6MUtucwPQRfjLu/r5Aei9WdQ1OkvDDkADnRPHBx6ARrikugfXugfxEPwmXOQknjJGuaVzoa9w+T3beQuPkKvvYz5uhHxPHh4hhy/8XDE7Ql777Ag5C7iXHSFfqsk6myOlZ7Mj5Cdz1yBUXceNkOPjc9ARtsY6cB8IXzx9+gLAR/gswbiD99iA/oOavH8JQvVVsacfltzJgeWPHcK3Z1H55qxTOQBYgIfwL/LZIXwxNx3/3NXZbekiPFQ+5OfeDL65uaY6Bv3xmSM8HV0UhdpvLuJ3K/m+YwxYQGnO+DEG0rZY5i5i/WTPH5+ZQtVYr34eY8B+zhdlAJRbhCpK5raFeAQ5ZvYgCFKfT2cdzdHu0hB0jqCWxx4EceaFw4d5QVOrB18kJ9mjNIT4KI1u7igNlZ5vBkDiqF1Ed1+S8XKG90MauDeVYyeneBhJbG7w04eRACCdxR1GwoTcGDLnHH49dwg9evQjAeJEGcMd59IdyQLaJgHHj3OJiZnaO0wR8NEeVPnUgTg2vRQDHlLa+XPxgTi7TqO6vB8VEO/27VqNenmrBduZOywgqezml2zn/x3PhNZU9U758n+lQ5mc3KFMAGgWebpvLNp+B0VNl0OZ8oueOtZKu10pitp+Y670DjoQAmvRwI8PONy1Gqkb9yM+ezAYAIbhg8F43MFgqOvHP7ksuB8frXYL8auQQBop364U+I5We/0CrBF5Pz4glqFq3+F0BzDg+OF01dPjcDpWi3njx/vJ95qFq3dJ0EEADHo0bQCx8IsA8N+LABAfkHhmeh2QiEVwCx8xyQIWS9DJ6XfEpFiND+kU7aWF7CGd4ml3SOce9pjTsL2+Y06Dp50GsRKrAbAEwne6nmSbdwzFESXj1fw0BAxSA2DpND6sGCSOnObnUQsLpjugdLofOc6f7oe284v+BXCKS/LQNAcUi//KF/xnKwqrwtPrBfEAAAAASUVORK5CYII=">
+    <div>
+      <h1>海巡署偵防分署廳舍巡簽系統管理後台</h1>
+      <div class="last-updated" id="ad-lastUpdated"></div>
+    </div>
   </div>
   <button id="ad-logoutBtn" class="btn-outline btn-small hidden" type="button">登出</button>
 </header>
@@ -417,12 +425,13 @@
       <button class="btn-primary" id="ad-loginBtn" type="button" style="flex:1">登入</button>
     </div>
     <div class="btn-row">
-      <button class="btn-outline" id="ad-forgotBtn" type="button" style="flex:1">忘記密碼（寄目前密碼到通知信箱）</button>
+      <button class="btn-outline" id="ad-forgotBtn" type="button" style="flex:1">忘記密碼（寄目前密碼到管理者信箱）</button>
     </div>
     <p class="hint">登入後可在下方「系統設定」變更帳號與密碼。</p>
   </section>
 
   <div id="ad-dashboard" class="hidden">
+    <div id="ad-setupBanner" class="setup-banner hidden"></div>
     <!-- 點位管理 -->
     <section class="card">
       <h2>📍 巡查點位</h2>
@@ -484,18 +493,19 @@
     <!-- 系統設定 -->
     <section class="card">
       <h2>⚙️ 系統設定</h2>
-      <label class="field">通知信箱（已設定的才會列出）</label>
+      <label class="field">巡簽結果通知信箱（已設定的才會列出）</label>
+      <p class="hint">巡簽完成後的結果通知（PDF）寄到這些信箱；忘記密碼等系統信一律寄管理者信箱，不寄這裡。</p>
       <div id="ad-emailList"></div>
-      <p class="hint hidden" id="ad-noEmailsHint">尚未設定通知信箱，請在下方新增（巡簽 PDF 通知與忘記密碼信都寄到這裡）。</p>
+      <p class="hint hidden" id="ad-noEmailsHint">尚未設定巡簽結果通知信箱，請在下方新增（巡簽結果通知 PDF 寄到這裡）。</p>
       <div class="btn-row" style="margin-top:6px">
         <button class="btn-danger btn-small" id="ad-deleteEmailsBtn" type="button">🗑 刪除勾選信箱</button>
       </div>
-      <label class="field" for="ad-newEmailInput">新增通知信箱</label>
+      <label class="field" for="ad-newEmailInput">新增巡簽結果通知信箱</label>
       <div style="display:flex;gap:10px">
         <input type="text" id="ad-newEmailInput" placeholder="manager@example.com" style="flex:1">
         <button class="btn-primary" id="ad-addEmailBtn" type="button">新增</button>
       </div>
-      <p class="hint">巡簽完成時會寄送 PDF 到這些信箱。免費 Gmail 每日上限 100 收件人次。</p>
+      <p class="hint">巡簽完成時會寄送結果通知 PDF 到這些信箱。免費 Gmail 每日上限 100 收件人次。</p>
 
       <label class="field" for="ad-managerInfoInput">管理者資訊（顯示在巡簽頁下方）</label>
       <input type="text" id="ad-managerInfoInput" placeholder="例如：系統問題聯絡：秘書室 分機 xxxxxx">
@@ -564,13 +574,13 @@ var TIP_MAP = {
   'pt-sharePdfBtn': '用手機系統分享把巡簽 PDF 檔案傳出去；不支援時自動下載 PDF。',
   'pt-torchBtn': '昏暗處開啟手機補光燈照亮 QR Code（僅部分裝置支援）。',
   'ad-loginBtn': '登入管理後台設定點位、信箱與查看紀錄。',
-  'ad-forgotBtn': '把目前管理密碼寄到通知信箱（10 分鐘僅寄一次），登入後請立即更改密碼。',
+  'ad-forgotBtn': '系統信：把目前管理密碼寄到管理者信箱（巡簽帳號本身；10 分鐘僅寄一次），不寄巡簽結果通知信箱。登入後請立即更改密碼。',
   'ad-addBatchRowBtn': '再加一列點位欄位，可一次填多個點位。',
   'ad-submitBatchBtn': '把上方所有列一次送出建立點位，編號自動產生。',
   'ad-batchPrintBtn': '勾選點位卡片後輸出 A4 PDF，一頁固定 4 張，沿虛線切割護貝。',
   'ad-deleteLogsBtn': '刪除勾選的巡簽紀錄，紀錄列與 PDF 一起刪（PDF 移回收桶）。',
-  'ad-deleteEmailsBtn': '刪除勾選的通知信箱（單筆或多筆）。',
-  'ad-addEmailBtn': '新增一個通知信箱，巡簽 PDF 與忘記密碼信會寄到這裡。',
+  'ad-deleteEmailsBtn': '刪除勾選的巡簽結果通知信箱（單筆或多筆）；至少保留一個，巡簽結果通知要寄到這裡。',
+  'ad-addEmailBtn': '新增一個巡簽結果通知信箱，巡簽完成後結果通知 PDF 會寄到這裡（系統信寄管理者信箱）。',
   'ad-saveSettingsBtn': '儲存保留天數、管理者資訊與帳號密碼變更。',
   'ad-refreshBtn': '重新載入後台資料（點位、紀錄、設定）。',
   'ad-copyHandoverBtn': '複製完整 AI 交接文件，貼給接手者的 AI 即可維護本系統（需登入後台）。',
@@ -1430,7 +1440,8 @@ var state = {
   points: [],
   recentLogs: [],
   webAppUrl: '',
-  emails: [],            // 通知信箱列表（項目17），儲存時組分號字串
+  emails: [],            // 巡簽結果通知信箱列表（項目17），儲存時組分號字串
+  isDefaultPassword: false, // 密碼仍為初始 123456（後端 getAdminDashboard 回報）
   placardCanvases: {}    // pointId -> canvas，預覽/下載/批次列印共用同一張（項目1/15）
 };
 
@@ -1491,7 +1502,7 @@ function renderQr(element, text, size) {
 }
 
 /* ---------- 登入 ----------
- * token 存 sessionStorage（關分頁失效）；忘記密碼寄目前密碼到通知信箱。 */
+ * token 存 sessionStorage（關分頁失效）；忘記密碼寄目前密碼到管理者信箱。 */
 
 function showDashboard(show) {
   $('ad-loginCard').classList.toggle('hidden', show);
@@ -1520,6 +1531,16 @@ function logout() {
 
 /* ---------- 資料載入與呈現 ---------- */
 
+/* 首次設定提醒：巡簽結果通知信箱為空或密碼仍為初始值時顯示醒目橫幅（不鎖死其他功能） */
+function updateSetupBanner() {
+  var msgs = [];
+  if (state.emails.length === 0) msgs.push('⚠ 尚未設定巡簽結果通知信箱：請到下方「系統設定」新增至少一個信箱，巡簽結果通知要寄到這裡（忘記密碼等系統信寄管理者信箱）。');
+  if (state.isDefaultPassword) msgs.push('⚠ 管理密碼仍為初始密碼，請到下方「系統設定」立即更改。');
+  var banner = $('ad-setupBanner');
+  banner.textContent = msgs.join(' ');
+  banner.classList.toggle('hidden', msgs.length === 0);
+}
+
 function loadDashboard() {
   runServer('getAdminDashboard', [state.token], function (data) {
     state.points = data.points || [];
@@ -1532,7 +1553,9 @@ function loadDashboard() {
     state.emails = String(data.settings.notifyEmails || '')
       .split(/[;；,，]/).map(function (e) { return e.trim(); })
       .filter(function (e) { return e; });
+    state.isDefaultPassword = !!data.settings.isDefaultPassword;
     renderEmails();
+    updateSetupBanner();
     $('ad-managerInfoInput').value = data.settings.managerInfo || '';
     $('ad-retentionDaysInput').value = data.settings.retentionDays || 90;
     $('ad-newAccountInput').value = '';
@@ -2092,10 +2115,11 @@ function submitBatchPoints() {
   }, '新增點位中…');
 }
 
-/* ---------- 通知信箱列表（項目17） ----------
+/* ---------- 巡簽結果通知信箱列表（項目17） ----------
  * 只顯示已設定信箱；勾選單/批次刪除；按「修改」才可編輯（文字不可直接點）；
  * 新增/修改/刪除即時儲存（updateSettings 只送 notifyEmails）。 */
 function renderEmails() {
+  updateSetupBanner();
   $('ad-noEmailsHint').classList.toggle('hidden', state.emails.length > 0);
   $('ad-emailList').innerHTML = state.emails.map(function (email, i) {
     return '<div class="email-row" data-email-row="' + i + '">' +
@@ -2162,6 +2186,9 @@ function deleteCheckedEmails() {
     document.querySelectorAll('[data-email-check]:checked'))
     .map(function (el) { return Number(el.getAttribute('data-email-check')); });
   if (checked.length === 0) { toast('⚠ 請先勾選要刪除的信箱'); return; }
+  if (checked.length >= state.emails.length) {
+    toast('⚠ 至少保留一個巡簽結果通知信箱，巡簽結果通知要寄到這裡'); return;
+  }
   if (!window.confirm('確定要刪除勾選的 ' + checked.length + ' 個通知信箱嗎？')) return;
   var backup = state.emails.slice();
   state.emails = state.emails.filter(function (_, i) { return checked.indexOf(i) < 0; });
@@ -2194,7 +2221,7 @@ function legacyCopyHandover(text, done) {
 
 /* ---------- 忘記密碼（項目14） ---------- */
 function forgotPassword() {
-  if (!window.confirm('將把目前管理密碼寄到通知信箱，確定？')) return;
+  if (!window.confirm('將把目前管理密碼寄到管理者信箱（巡簽帳號本身），確定？')) return;
   runServer('requestPasswordReminder', [], function (result) {
     toast(result.success ? '📧 ' + result.message : '⚠ ' + result.message);
   }, '寄送中…');
