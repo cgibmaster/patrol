@@ -217,17 +217,60 @@
     }
     #adminApp .sign .sign-foot { margin-top: 30px; font-size: 16px; color: #555; }
   }
+
+/* ===== 本輪新增樣式 ===== */
+/* 巡簽頁首徽章＋標題（項目10）：去背徽章放深藍底無白框 */
+#patrolApp header .head-row { display:flex; align-items:center; gap:12px; }
+#patrolApp header .head-badge { width:52px; height:52px; object-fit:contain; flex:none; }
+/* 紅字通報提醒（項目10） */
+#patrolApp .red-alert { color:#b02a2a; font-weight:800; font-size:17px; text-align:center;
+  background:#fff5f5; border:2px solid #d64545; border-radius:12px; padding:12px; margin-bottom:14px; }
+/* 管理者資訊與系統管理連結（項目7/12） */
+#patrolApp .manager-info { text-align:center; color:#43566a; font-size:15px; margin:18px 0 6px; white-space:pre-wrap; }
+#patrolApp .admin-link-row { text-align:center; margin:6px 0 10px; }
+#patrolApp .admin-link-row a { color:#5a6b7a; font-size:14px; text-decoration:underline; }
+/* 結果文字（項目3） */
+#patrolApp .result-text { background:#f7fafc; border:1px solid #d7e1ec; border-radius:10px;
+  padding:12px; white-space:pre-wrap; word-break:break-word; font-family:inherit; font-size:16px; }
+/* TIP 泡泡（項目18）：點 ⓘ 跳出、再點消失，手機無懸停故用點按 */
+.tip-btn { display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px;
+  min-height:26px !important; padding:0 !important; margin-left:6px; border-radius:50% !important;
+  background:#e3eef8 !important; color:#155e9c !important; font-size:15px !important; font-weight:800;
+  vertical-align:middle; cursor:pointer; border:none; }
+#tipBubble { position:absolute; z-index:90; max-width:min(320px,86vw); background:#1c2733; color:#fff;
+  padding:12px 14px; border-radius:12px; font-size:15px; line-height:1.55; font-weight:600;
+  box-shadow:0 6px 20px rgba(0,0,0,.35); }
+#tipBubble.hidden { display:none; }
+/* 後台：巡簽牌預覽 canvas（項目1，所見即所得） */
+#adminApp .placard-preview canvas { width:100%; max-width:300px; height:auto; border:1px solid #e1e9f2; border-radius:8px; }
+#adminApp .print-check-row { display:flex; align-items:center; gap:8px; justify-content:center; font-weight:700; margin-bottom:8px; }
+#adminApp .print-check-row input, #adminApp .log-check, #adminApp .email-check { width:22px; height:22px; }
+/* 後台：批次新增點位列（項目16） */
+#adminApp .batch-row { border:2px solid #d7e1ec; border-radius:12px; padding:12px; margin-bottom:10px; }
+#adminApp .batch-row .row-head { display:flex; justify-content:space-between; align-items:center; font-weight:800; color:#43566a; }
+/* 後台：通知信箱列表（項目17） */
+#adminApp .email-row { display:flex; align-items:center; gap:10px; border:2px solid #d7e1ec;
+  border-radius:12px; padding:10px 12px; margin-bottom:8px; }
+#adminApp .email-row .email-text { flex:1; word-break:break-all; font-weight:600; }
+#adminApp .email-row input[type="text"] { flex:1; }
+#adminApp .last-updated { font-size:14px; opacity:.92; }
 </style>
 </head>
 <body>
 <div id="patrolApp" class="hidden">
 
 <header>
-  <h1>🏢 海巡署偵防分署廳舍巡簽</h1>
-  <div class="sub" id="pt-headerSub">掃描點位 QR Code 開始巡簽</div>
+  <div class="head-row">
+    <img class="head-badge" alt="海巡署偵防分署徽章" src="data:image/png;base64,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">
+    <div>
+      <h1>海巡署偵防分署廳舍巡簽</h1>
+      <div class="sub" id="pt-headerSub">掃描點位 QR Code 開始巡簽</div>
+    </div>
+  </div>
 </header>
 
 <main>
+  <div class="red-alert">巡簽期間如發現任何異常，請立即通報警衛區隊（363000）、秘書室</div>
   <div id="pt-lineBanner" class="banner hidden">
     <strong>⚠ 您正在 LINE 內開啟本頁。</strong><br>
     相機與拍照功能可能受限，請點右上角「⋯」→「用預設瀏覽器開啟」，
@@ -319,10 +362,19 @@
     <div class="kv"><b>整體狀態：</b><span id="pt-doneStatus"></span></div>
     <div class="kv"><b>PDF 檔名：</b><span id="pt-donePdf"></span></div>
     <div class="kv"><b>通知信：</b><span id="pt-doneMail"></span></div>
+    <label class="field">巡查結果（與通知信相同）</label>
+    <pre class="result-text" id="pt-resultText"></pre>
+    <div class="btn-row">
+      <button class="btn-primary" id="pt-shareTextBtn" type="button">📤 分享文字結果</button>
+      <button class="btn-outline" id="pt-sharePdfBtn" type="button">📄 分享 PDF</button>
+    </div>
     <div class="btn-row">
       <button class="btn-primary" id="pt-newRoundBtn" type="button">開始新一趟巡簽</button>
     </div>
   </section>
+
+  <div class="manager-info hidden" id="pt-managerInfo"></div>
+  <div class="admin-link-row"><a href="?page=admin">系統管理</a></div>
 </main>
 
 <input type="file" id="pt-cameraInput" accept="image/*" capture="environment" class="hidden">
@@ -337,6 +389,7 @@
   <div id="pt-scannerReader" style="max-width:520px;margin:0 auto;background:#fff;border-radius:12px;overflow:hidden"></div>
   <p style="color:#dbe6f2;text-align:center">掃到後會自動回到巡簽頁面。若相機無法開啟，請允許相機權限，或關閉改用拍照辨識。</p>
   <div style="max-width:520px;margin:0 auto">
+    <button class="btn-outline hidden" id="pt-torchBtn" type="button" style="margin-bottom:10px">🔦 開啟補光燈</button>
     <button class="btn-outline" id="pt-scannerCloseBtn" type="button">✕ 關閉掃碼</button>
   </div>
 </div>
@@ -345,7 +398,10 @@
 <div id="adminApp" class="hidden">
 
 <header>
-  <h1>🏢 海巡署偵防分署廳舍巡簽系統管理後台</h1>
+  <div>
+    <h1>🏢 海巡署偵防分署廳舍巡簽系統管理後台</h1>
+    <div class="last-updated" id="ad-lastUpdated"></div>
+  </div>
   <button id="ad-logoutBtn" class="btn-outline btn-small hidden" type="button">登出</button>
 </header>
 
@@ -360,6 +416,9 @@
     <div class="btn-row">
       <button class="btn-primary" id="ad-loginBtn" type="button" style="flex:1">登入</button>
     </div>
+    <div class="btn-row">
+      <button class="btn-outline" id="ad-forgotBtn" type="button" style="flex:1">忘記密碼（寄目前密碼到通知信箱）</button>
+    </div>
     <p class="hint">登入後可在下方「系統設定」變更帳號與密碼。</p>
   </section>
 
@@ -372,16 +431,30 @@
       <p class="hint">QR Code 只帶點位代碼（?id=P01），日後修改地點名稱或注意事項，
         不需要重印牆上的立牌。</p>
 
-      <input type="hidden" id="ad-pointIdInput">
-      <label class="field" for="ad-pointNameInput">地點名稱</label>
-      <input type="text" id="ad-pointNameInput" placeholder="例如：1F 大廳">
-      <label class="field" for="ad-pointNoteInput">重點提示／注意事項</label>
-      <textarea id="ad-pointNoteInput" placeholder="例如：檢查消防栓壓力表是否在綠色範圍"></textarea>
-      <div class="btn-row">
-        <button class="btn-primary" id="ad-savePointBtn" type="button">➕ 新增點位</button>
-        <button class="btn-outline hidden" id="ad-cancelEditBtn" type="button">取消編輯</button>
-        <button class="btn-outline" id="ad-printSignsBtn" type="button">🖨 列印全部立牌</button>
+      <!-- 編輯既有點位（按點位卡片「編輯」才出現） -->
+      <div id="ad-editBox" class="hidden">
+        <input type="hidden" id="ad-pointIdInput">
+        <label class="field" for="ad-pointNameInput">地點名稱</label>
+        <input type="text" id="ad-pointNameInput" placeholder="例如：1F 大廳">
+        <label class="field" for="ad-pointNoteInput">重點提示／注意事項</label>
+        <textarea id="ad-pointNoteInput" placeholder="例如：檢查消防栓壓力表是否在綠色範圍"></textarea>
+        <div class="btn-row">
+          <button class="btn-primary" id="ad-savePointBtn" type="button">💾 儲存修改</button>
+          <button class="btn-outline" id="ad-cancelEditBtn" type="button">取消編輯</button>
+        </div>
       </div>
+
+      <!-- 批次新增點位：預設一列，可一直加列，一次送出（項目16） -->
+      <label class="field">新增點位（可多列一次送出）</label>
+      <div id="ad-batchRows"></div>
+      <div class="btn-row">
+        <button class="btn-outline" id="ad-addBatchRowBtn" type="button">＋ 再新增一個點位</button>
+        <button class="btn-primary" id="ad-submitBatchBtn" type="button">➕ 一次送出新增</button>
+      </div>
+      <div class="btn-row">
+        <button class="btn-outline" id="ad-batchPrintBtn" type="button">🖨 批次列印巡簽牌（勾選後輸出 PDF）</button>
+      </div>
+      <p class="hint">批次列印固定 A4 一頁 4 張、每張大小固定，沿虛線切割；列印時請選實際大小（100%）。</p>
 
       <div style="height:14px"></div>
       <div class="point-list" id="ad-pointList"></div>
@@ -391,12 +464,15 @@
     <!-- 近 15 天紀錄 -->
     <section class="card">
       <h2>🗂 近 15 天巡簽紀錄</h2>
+      <div class="btn-row" style="margin:0 0 10px">
+        <button class="btn-danger btn-small" id="ad-deleteLogsBtn" type="button">🗑 刪除勾選紀錄</button>
+      </div>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>送出時間</th><th>巡簽人員</th><th>狀態</th><th>點數</th>
-              <th>異常摘要／缺漏原因</th><th>IP</th><th>PDF</th>
+              <th>勾選</th><th>送出時間</th><th>巡簽人員</th><th>狀態</th><th>點數</th>
+              <th>異常摘要／缺漏原因</th><th>IP</th><th>PDF</th><th>刪除</th>
             </tr>
           </thead>
           <tbody id="ad-logTableBody"></tbody>
@@ -408,9 +484,22 @@
     <!-- 系統設定 -->
     <section class="card">
       <h2>⚙️ 系統設定</h2>
-      <label class="field" for="ad-notifyEmailsInput">通知信箱（多個以分號 ; 分隔）</label>
-      <input type="text" id="ad-notifyEmailsInput" placeholder="manager@example.com; guard@example.com">
+      <label class="field">通知信箱（已設定的才會列出）</label>
+      <div id="ad-emailList"></div>
+      <p class="hint hidden" id="ad-noEmailsHint">尚未設定通知信箱，請在下方新增（巡簽 PDF 通知與忘記密碼信都寄到這裡）。</p>
+      <div class="btn-row" style="margin-top:6px">
+        <button class="btn-danger btn-small" id="ad-deleteEmailsBtn" type="button">🗑 刪除勾選信箱</button>
+      </div>
+      <label class="field" for="ad-newEmailInput">新增通知信箱</label>
+      <div style="display:flex;gap:10px">
+        <input type="text" id="ad-newEmailInput" placeholder="manager@example.com" style="flex:1">
+        <button class="btn-primary" id="ad-addEmailBtn" type="button">新增</button>
+      </div>
       <p class="hint">巡簽完成時會寄送 PDF 到這些信箱。免費 Gmail 每日上限 100 收件人次。</p>
+
+      <label class="field" for="ad-managerInfoInput">管理者資訊（顯示在巡簽頁下方）</label>
+      <input type="text" id="ad-managerInfoInput" placeholder="例如：系統問題聯絡：秘書室 分機 xxxxxx">
+      <p class="hint">換承辦人改這裡就好，不用重印巡簽牌；請勿填個人手機。</p>
 
       <label class="field" for="ad-retentionDaysInput">PDF 保留天數（最低 15）</label>
       <input type="number" id="ad-retentionDaysInput" min="15" step="1">
@@ -423,6 +512,7 @@
       <div class="btn-row">
         <button class="btn-primary" id="ad-saveSettingsBtn" type="button">💾 儲存設定</button>
         <button class="btn-outline" id="ad-refreshBtn" type="button">🔄 重新整理</button>
+        <button class="btn-outline" id="ad-copyHandoverBtn" type="button">📋 複製 AI 交接內容</button>
       </div>
     </section>
   </div>
@@ -455,6 +545,78 @@ function apiCall(action, args) {
   });
 }
 
+/* 最後更新日期（項目11）：每次改版同步更新這裡與 Code.gs 的 LAST_UPDATED */
+var LAST_UPDATED = '2026-12-17';
+
+/* ===== TIP 泡泡（項目18）：按鈕旁 ⓘ 點按跳出說明、再點消失 =====
+ * 用法：在按鈕後放 <button class="tip-btn" data-tip="說明文字">ⓘ</button>，
+ * 或由下方 TIP_MAP 依按鈕 id 自動插入。動態產生的按鈕也適用（事件委派）。 */
+var TIP_MAP = {
+  'pt-startBtn': '輸入姓名後開始巡簽；姓名會記住，未送出的進度會自動接續。',
+  'pt-scanBtn': '開啟相機掃描牆上巡簽牌的 QR Code，自動切換到該點位。',
+  'pt-scanPhotoBtn': '相機掃碼失敗時改用拍照，系統從照片辨識 QR Code。',
+  'pt-addPhotoBtn': '拍現場照片，每點 1–5 張；照片會壓上巡簽人、地點與時間浮水印。',
+  'pt-savePointBtn': '儲存本點狀態、備註與照片（草稿），之後可再回來修改。',
+  'pt-nextPointBtn': '跳到下一個尚未完成的點位。',
+  'pt-goReviewBtn': '檢查全部點位完成狀況，確認後送出巡簽紀錄。',
+  'pt-submitBtn': '送出後產生 PDF 並寄通知信；有缺漏時須勾選確認並填缺漏原因。',
+  'pt-shareTextBtn': '用手機系統分享把巡查結果文字傳到 LINE 等 App；不支援時自動複製文字。',
+  'pt-sharePdfBtn': '用手機系統分享把巡簽 PDF 檔案傳出去；不支援時自動下載 PDF。',
+  'pt-torchBtn': '昏暗處開啟手機補光燈照亮 QR Code（僅部分裝置支援）。',
+  'ad-loginBtn': '登入管理後台設定點位、信箱與查看紀錄。',
+  'ad-forgotBtn': '把目前管理密碼寄到通知信箱（10 分鐘僅寄一次），登入後請立即更改密碼。',
+  'ad-addBatchRowBtn': '再加一列點位欄位，可一次填多個點位。',
+  'ad-submitBatchBtn': '把上方所有列一次送出建立點位，編號自動產生。',
+  'ad-batchPrintBtn': '勾選點位卡片後輸出 A4 PDF，一頁固定 4 張，沿虛線切割護貝。',
+  'ad-deleteLogsBtn': '刪除勾選的巡簽紀錄，紀錄列與 PDF 一起刪（PDF 移回收桶）。',
+  'ad-deleteEmailsBtn': '刪除勾選的通知信箱（單筆或多筆）。',
+  'ad-addEmailBtn': '新增一個通知信箱，巡簽 PDF 與忘記密碼信會寄到這裡。',
+  'ad-saveSettingsBtn': '儲存保留天數、管理者資訊與帳號密碼變更。',
+  'ad-refreshBtn': '重新載入後台資料（點位、紀錄、設定）。',
+  'ad-copyHandoverBtn': '複製完整 AI 交接文件，貼給接手者的 AI 即可維護本系統（需登入後台）。',
+  'ad-logoutBtn': '登出管理後台。'
+};
+(function initTips() {
+  var bubble = document.createElement('div');
+  bubble.id = 'tipBubble';
+  bubble.className = 'hidden';
+  document.body.appendChild(bubble);
+  function hideTip() { bubble.classList.add('hidden'); }
+  Object.keys(TIP_MAP).forEach(function (id) {
+    var btn = document.getElementById(id);
+    if (!btn || btn.parentNode.querySelector('[data-tip-for="' + id + '"]')) return;
+    var tip = document.createElement('button');
+    tip.type = 'button';
+    tip.className = 'tip-btn';
+    tip.textContent = 'ⓘ';
+    tip.setAttribute('data-tip', TIP_MAP[id]);
+    tip.setAttribute('data-tip-for', id);
+    tip.setAttribute('aria-label', '說明');
+    btn.parentNode.insertBefore(tip, btn.nextSibling);
+  });
+  document.addEventListener('click', function (event) {
+    var tipBtn = event.target.closest ? event.target.closest('.tip-btn') : null;
+    if (tipBtn) {
+      event.preventDefault();
+      event.stopPropagation();
+      if (!bubble.classList.contains('hidden') &&
+          bubble.getAttribute('data-for') === (tipBtn.getAttribute('data-tip-for') || tipBtn.getAttribute('data-tip'))) {
+        hideTip();
+        return;
+      }
+      bubble.textContent = tipBtn.getAttribute('data-tip') || '';
+      bubble.setAttribute('data-for', tipBtn.getAttribute('data-tip-for') || tipBtn.getAttribute('data-tip'));
+      bubble.classList.remove('hidden');
+      var rect = tipBtn.getBoundingClientRect();
+      var left = Math.min(rect.left + window.scrollX, window.innerWidth - 330);
+      bubble.style.left = Math.max(10, left) + 'px';
+      bubble.style.top = (rect.bottom + window.scrollY + 8) + 'px';
+      return;
+    }
+    if (!bubble.contains(event.target)) hideTip();
+  });
+})();
+
 /* ===== 路由：?page=admin 管理後台，?id=P01 巡簽點位 ===== */
 var IS_ADMIN = new URLSearchParams(location.search).get('page') === 'admin';
 document.title = IS_ADMIN
@@ -477,8 +639,19 @@ var state = {
   serverOffsetMs: 0,   // 伺服器時間 - 本機時間
   thumbnails: {},      // fileId -> dataUrl
   thumbFailed: {},     // fileId -> true
-  editingStatus: '正常'
+  editingStatus: '正常',
+  entryMethods: {},    // pointId -> '掃描 QR' | '手動選擇（未掃 QR）'（項目8）
+  managerInfo: '',     // 後台設定的管理者資訊（項目7）
+  lastResult: null     // 送出結果 {resultText, pdfFileId, pdfName}，分享用（項目3/4）
 };
+var ENTRY_QR = '掃描 QR';
+var ENTRY_MANUAL = '手動選擇（未掃 QR）';
+function entryMethodFor(pointId) {
+  if (state.entryMethods[pointId]) return state.entryMethods[pointId];
+  var draft = state.drafts[pointId];
+  if (draft && draft.entryMethod) return draft.entryMethod;
+  return ENTRY_QR;
+}
 
 function $(id) { return document.getElementById(id); }
 
@@ -541,7 +714,8 @@ function runServer(functionName, args, onSuccess, busyText) {
   });
 }
 
-/* ---------- 初始化與草稿續巡 ---------- */
+/* ---------- 初始化與草稿續巡 ----------
+ * 姓名存 localStorage；草稿以姓名向後端取回續巡；管理者資訊顯示頁下方。 */
 
 function loadInitData() {
   runServer('getPatrolInitData', [state.patrolName, state.currentPointId], function (data) {
@@ -552,11 +726,21 @@ function loadInitData() {
       state.drafts[draft.pointId] = draft;
     });
     if (data.currentPointId) state.currentPointId = data.currentPointId;
+    state.managerInfo = data.managerInfo || '';
+    $('pt-managerInfo').textContent = state.managerInfo;
+    $('pt-managerInfo').classList.toggle('hidden', !state.managerInfo);
+    // 由 QR 網址（?id=）進入的點位記為掃描 QR；無參數自動選的點位記為手動選擇
+    if (INITIAL_POINT_ID && state.points.some(function (pt) { return pt.id === INITIAL_POINT_ID; })) {
+      state.entryMethods[INITIAL_POINT_ID] = ENTRY_QR;
+    }
     if (!currentPoint() && state.points.length > 0) {
       var firstIncomplete = state.points.filter(function (p) {
         return !isPointComplete(p.id);
       })[0];
       state.currentPointId = (firstIncomplete || state.points[0]).id;
+      if (!INITIAL_POINT_ID && !state.drafts[state.currentPointId]) {
+        state.entryMethods[state.currentPointId] = ENTRY_MANUAL;
+      }
     }
     $('pt-nameCard').classList.add('hidden');
     $('pt-doneView').classList.add('hidden');
@@ -612,13 +796,14 @@ function renderPointGrid() {
   var chips = $('pt-pointGrid').querySelectorAll('[data-point-id]');
   chips.forEach(function (chip) {
     chip.addEventListener('click', function () {
-      selectPoint(chip.getAttribute('data-point-id'));
+      selectPoint(chip.getAttribute('data-point-id'), ENTRY_MANUAL);
     });
   });
 }
 
-function selectPoint(pointId) {
+function selectPoint(pointId, entryMethod) {
   state.currentPointId = pointId;
+  if (entryMethod) state.entryMethods[pointId] = entryMethod;
   renderEditView();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -708,13 +893,19 @@ function handleScannedText(text) {
     toast('⚠ 找不到點位 ' + pointId + '，可能立牌已停用');
     return;
   }
-  selectPoint(pointId);
+  selectPoint(pointId, ENTRY_QR);
   toast('📍 已切換到 ' + pointId);
 }
 
 var qrScanner = null;
+var torchOn = false;
+var torchFeature = null; // html5-qrcode TorchFeature，不支援為 null
 function closeScanner() {
   $('pt-scannerOverlay').classList.add('hidden');
+  torchOn = false;
+  torchFeature = null;
+  $('pt-torchBtn').classList.add('hidden');
+  $('pt-torchBtn').textContent = '🔦 開啟補光燈';
   if (qrScanner) {
     var s = qrScanner;
     qrScanner = null;
@@ -734,7 +925,18 @@ function openScanner() {
       closeScanner();
       handleScannedText(decodedText);
     }, function () {}
-  ).catch(function () {
+  ).then(function () {
+    // 補光燈：僅部分 Android Chrome 支援，不支援就隱藏按鈕（退回拍照辨識）
+    try {
+      var caps = qrScanner.getRunningTrackCameraCapabilities
+        ? qrScanner.getRunningTrackCameraCapabilities() : null;
+      var feature = caps && caps.torchFeature ? caps.torchFeature() : null;
+      if (feature && feature.isSupported && feature.isSupported()) {
+        torchFeature = feature;
+        $('pt-torchBtn').classList.remove('hidden');
+      }
+    } catch (err) { /* 不支援補光燈，維持隱藏 */ }
+  }).catch(function () {
     closeScanner();
     $('pt-scanFallback').classList.remove('hidden');
     toast('相機開啟失敗，請允許相機權限，或改用下方「拍照辨識」');
@@ -776,7 +978,9 @@ function decodeQrFromPhoto(file) {
   img.src = objectUrl;
 }
 
-/* ---------- 拍照、浮水印、上傳 ---------- */
+/* ---------- 拍照、浮水印、上傳 ----------
+ * Canvas 縮寬 1000px、JPEG 0.72、底部浮水印（巡簽人/地點/校正時間）；
+ * 照片時間差 >3 分鐘只註記不阻擋。capture=environment 強制現場拍照。 */
 
 function validateBeforePhoto() {
   if (!currentPoint()) { toast('⚠ 請先掃描或選擇點位'); return false; }
@@ -904,19 +1108,22 @@ function saveCurrentDraft(onDone) {
     status: state.editingStatus,
     note: $('pt-noteInput').value.trim(),
     photos: photos,
+    entryMethod: entryMethodFor(point.id),
     timeWarning: photos.map(function (p) { return p.timeWarning || ''; })
       .filter(function (w) { return w; }).join('；')
   }], function () {
     state.drafts[point.id] = {
       status: state.editingStatus,
       note: $('pt-noteInput').value.trim(),
-      photos: photos
+      photos: photos,
+      entryMethod: entryMethodFor(point.id)
     };
     if (onDone) onDone();
   }, '儲存中…');
 }
 
-/* ---------- 總檢視與送出 ---------- */
+/* ---------- 總檢視與送出 ----------
+ * 缺漏/照片異常紅框；強制送出須勾選確認＋填缺漏原因（Policy B）。 */
 
 function pointReviewState(point) {
   var draft = state.drafts[point.id];
@@ -954,6 +1161,7 @@ function renderReview() {
       var detail = review.missing
         ? escapeHtml(review.reason)
         : escapeHtml(draft.note || '（無備註）') + '　照片 ' + draft.photos.length + ' 張' +
+          (entryMethodFor(point.id) === ENTRY_MANUAL ? '<br>✋ 手動選擇（未掃 QR）' : '') +
           (draft.timeWarning ? '<br>⚠ ' + escapeHtml(draft.timeWarning) : '');
       return '<div class="review-item' + (review.missing ? ' missing' : '') + '">' +
         '<div class="title">' + escapeHtml(point.id) + ' ' + escapeHtml(point.name) + tag + '</div>' +
@@ -1027,7 +1235,10 @@ function submitReport() {
         $('pt-doneStatus').textContent = result.statusTag;
         $('pt-donePdf').textContent = result.pdfName;
         $('pt-doneMail').textContent = result.mailStatus;
+        state.lastResult = result;
+        $('pt-resultText').textContent = result.resultText || '';
         state.drafts = {};
+        state.entryMethods = {}; // 新一趟重新判定掃 QR／手動選擇
         state.thumbnails = {};
         state.thumbFailed = {};
         $('pt-missingConfirm').checked = false;
@@ -1038,6 +1249,73 @@ function submitReport() {
         toast('⚠ ' + (error && error.message ? error.message : '送出失敗，請重試'));
       });
   });
+}
+
+/* ---------- 分享文字／PDF（項目3/4） ----------
+ * 文字與 PDF 分開分享；不支援 Web Share 時退回複製文字／下載 PDF。 */
+function copyTextFallback(text) {
+  function done() { toast('📋 結果文字已複製，可貼到 LINE'); }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done).catch(function () { legacyCopy(); });
+  } else legacyCopy();
+  function legacyCopy() {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); done(); }
+    catch (err) { toast('⚠ 複製失敗，請長按結果文字手動複製'); }
+    document.body.removeChild(ta);
+  }
+}
+function shareResultText() {
+  var text = state.lastResult && state.lastResult.resultText;
+  if (!text) { toast('⚠ 尚無巡查結果可分享'); return; }
+  if (navigator.share) {
+    navigator.share({ title: '巡簽結果', text: text }).catch(function (err) {
+      if (err && err.name === 'AbortError') return; // 使用者取消分享
+      copyTextFallback(text);
+    });
+  } else copyTextFallback(text);
+}
+function shareResultPdf() {
+  var result = state.lastResult;
+  if (!result || !result.pdfFileId) { toast('⚠ 尚無 PDF 可分享'); return; }
+  setBusy(true, '取得 PDF 中…');
+  apiCall('getSubmittedPdfBase64', [result.pdfFileId]).then(function (data) {
+    setBusy(false);
+    var binary = atob(data.base64);
+    var bytes = new Uint8Array(binary.length);
+    for (var i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+    var blob = new Blob([bytes], { type: data.mimeType || 'application/pdf' });
+    var file = null;
+    try { file = new File([blob], data.fileName || result.pdfName, { type: 'application/pdf' }); } catch (err) {}
+    if (file && navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
+      navigator.share({ files: [file], title: data.fileName || result.pdfName })
+        .catch(function (err) {
+          if (err && err.name === 'AbortError') return;
+          downloadBlob(blob, data.fileName || result.pdfName);
+        });
+    } else {
+      downloadBlob(blob, data.fileName || result.pdfName);
+      toast('此瀏覽器不支援檔案分享，已改為下載 PDF');
+    }
+  }).catch(function (error) {
+    setBusy(false);
+    toast('⚠ ' + (error && error.message ? error.message : '取得 PDF 失敗'));
+  });
+}
+function downloadBlob(blob, fileName) {
+  var url = URL.createObjectURL(blob);
+  var link = document.createElement('a');
+  link.href = url;
+  link.download = fileName;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
 }
 
 /* ---------- 事件綁定 ---------- */
@@ -1055,6 +1333,16 @@ function bindEvents() {
   });
 
   $('pt-scanBtn').addEventListener('click', openScanner);
+  $('pt-torchBtn').addEventListener('click', function () {
+    if (!torchFeature) return;
+    torchOn = !torchOn;
+    torchFeature.apply(torchOn).then(function () {
+      $('pt-torchBtn').textContent = torchOn ? '🔦 關閉補光燈' : '🔦 開啟補光燈';
+    }).catch(function () {
+      torchOn = false;
+      toast('⚠ 補光燈開啟失敗，請改用拍照辨識');
+    });
+  });
   $('pt-scannerCloseBtn').addEventListener('click', closeScanner);
   $('pt-scanPhotoBtn').addEventListener('click', function () { $('pt-qrPhotoInput').click(); });
   $('pt-qrPhotoInput').addEventListener('change', function (event) {
@@ -1095,7 +1383,7 @@ function bindEvents() {
       var candidate = state.points[(index + i) % state.points.length];
       if (!isPointComplete(candidate.id)) { next = candidate; break; }
     }
-    if (next) selectPoint(next.id);
+    if (next) selectPoint(next.id, ENTRY_MANUAL); // 按「下一個點」屬手動選擇，紀錄加註
     else toast('✓ 所有點位都完成了，請前往總檢視送出');
   });
 
@@ -1108,6 +1396,8 @@ function bindEvents() {
   $('pt-missingConfirm').addEventListener('change', function () { updateSubmitButton(); });
   $('pt-missingReasonInput').addEventListener('input', function () { updateSubmitButton(); });
   $('pt-submitBtn').addEventListener('click', submitReport);
+  $('pt-shareTextBtn').addEventListener('click', shareResultText);
+  $('pt-sharePdfBtn').addEventListener('click', shareResultPdf);
   $('pt-newRoundBtn').addEventListener('click', loadInitData);
 }
 
@@ -1139,7 +1429,9 @@ var state = {
   token: '',
   points: [],
   recentLogs: [],
-  webAppUrl: ''
+  webAppUrl: '',
+  emails: [],            // 通知信箱列表（項目17），儲存時組分號字串
+  placardCanvases: {}    // pointId -> canvas，預覽/下載/批次列印共用同一張（項目1/15）
 };
 
 function $(id) { return document.getElementById(id); }
@@ -1198,7 +1490,8 @@ function renderQr(element, text, size) {
   });
 }
 
-/* ---------- 登入 ---------- */
+/* ---------- 登入 ----------
+ * token 存 sessionStorage（關分頁失效）；忘記密碼寄目前密碼到通知信箱。 */
 
 function showDashboard(show) {
   $('ad-loginCard').classList.toggle('hidden', show);
@@ -1236,7 +1529,11 @@ function loadDashboard() {
     try { savedUrl = localStorage.getItem('patrol_frontend_url') || ''; } catch (err) {}
     if (savedUrl.indexOf('script.google.com') >= 0) savedUrl = '';
     $('ad-webAppUrlInput').value = savedUrl || (location.origin + location.pathname);
-    $('ad-notifyEmailsInput').value = data.settings.notifyEmails || '';
+    state.emails = String(data.settings.notifyEmails || '')
+      .split(/[;；,，]/).map(function (e) { return e.trim(); })
+      .filter(function (e) { return e; });
+    renderEmails();
+    $('ad-managerInfoInput').value = data.settings.managerInfo || '';
     $('ad-retentionDaysInput').value = data.settings.retentionDays || 90;
     $('ad-newAccountInput').value = '';
     $('ad-newPasswordInput').value = '';
@@ -1250,14 +1547,16 @@ function loadDashboard() {
   });
 }
 
+/* 點位卡片：直接顯示完整巡簽牌預覽 canvas，下載/批次列印用同一張（項目1/15） */
 function renderPoints() {
   $('ad-noPointsHint').classList.toggle('hidden', state.points.length > 0);
+  state.placardCanvases = {};
   $('ad-pointList').innerHTML = state.points.map(function (point) {
     return '<div class="point-card">' +
-      '<div class="pid">' + escapeHtml(point.id) + '</div>' +
-      '<div class="pname">' + escapeHtml(point.name) + '</div>' +
-      '<div class="qr-box" data-qr-for="' + escapeHtml(point.id) + '"></div>' +
-      '<div class="pnote">' + escapeHtml(point.note || '') + '</div>' +
+      '<label class="print-check-row"><input type="checkbox" class="print-check" data-print-check="' +
+        escapeHtml(point.id) + '"> 勾選列印</label>' +
+      '<div class="placard-preview" data-placard-for="' + escapeHtml(point.id) + '">' +
+        '<span class="hint">巡簽牌產生中…</span></div>' +
       '<div class="point-actions">' +
         '<button type="button" class="btn-outline btn-small" data-edit-point="' +
           escapeHtml(point.id) + '">✏️ 編輯</button>' +
@@ -1269,8 +1568,13 @@ function renderPoints() {
   }).join('');
 
   state.points.forEach(function (point) {
-    var box = $('ad-pointList').querySelector('[data-qr-for="' + point.id + '"]');
-    if (box) renderQr(box, pointUrl(point.id), 170);
+    var box = $('ad-pointList').querySelector('[data-placard-for="' + point.id + '"]');
+    makePlacardCanvas(point).then(function (canvas) {
+      state.placardCanvases[point.id] = canvas;
+      if (box) { box.innerHTML = ''; box.appendChild(canvas); }
+    }).catch(function () {
+      if (box) box.innerHTML = '<span class="hint">巡簽牌產生失敗，請重新整理</span>';
+    });
   });
   $('ad-pointList').querySelectorAll('[data-edit-point]').forEach(function (btn) {
     btn.addEventListener('click', function () {
@@ -1285,14 +1589,15 @@ function renderPoints() {
   $('ad-pointList').querySelectorAll('[data-download-placard]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var pid = btn.getAttribute('data-download-placard');
-      var point = state.points.filter(function (p) { return p.id === pid; })[0];
+      var point = state.points.filter(function (pt) { return pt.id === pid; })[0];
       if (point) downloadPlacard(point);
     });
   });
-  renderPrintSigns();
 }
 
-/* ---------- 下載巡簽牌（Canvas 產生 PNG，可貼入 Word 列印） ---------- */
+/* ---------- 巡簽牌（Canvas 產生，預覽/下載/批次列印共用） ----------
+ * QR 容錯 H、中央疊徽章、編號小字在藍色帶右下角、通報文字固定；
+ * 地點/注意事項取自系統資料，改了要重印該張牌（QR 網址不變）。 */
 
 var BADGE_DATA_URI = 'data:image/jpeg;base64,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';
 
@@ -1315,9 +1620,11 @@ function wrapTextLines(ctx, text, maxWidth) {
   return lines.length ? lines : [''];
 }
 
-function downloadPlacard(point) {
+/* 產生巡簽牌 canvas：預覽、下載 PNG、批次列印 PDF 共用，確保所見即所得 */
+function makePlacardCanvas(point) {
+  return new Promise(function (resolve, reject) {
   var url = pointUrl(point.id);
-  if (!url) { toast('⚠ 尚未取得部署網址'); return; }
+  if (!url) { reject(new Error('尚未取得部署網址')); return; }
 
   // 先用 qrcodejs 在離屏 div 產生 QR（容錯 H，中央要疊徽章）
   var holder = document.createElement('div');
@@ -1346,11 +1653,27 @@ function downloadPlacard(point) {
 
   getQrSource(function (qrSource) {
     var badge = new Image();
-    badge.onload = function () { drawPlacard(point, qrSource, badge); };
-    badge.onerror = function () { drawPlacard(point, qrSource, null); };
+    badge.onload = function () { resolve(drawPlacard(point, qrSource, badge)); };
+    badge.onerror = function () { resolve(drawPlacard(point, qrSource, null)); };
     badge.src = BADGE_DATA_URI;
     if (holder.parentNode) holder.parentNode.removeChild(holder);
   });
+  });
+}
+
+function downloadPlacard(point) {
+  var cached = state.placardCanvases[point.id];
+  var promise = cached ? Promise.resolve(cached) : makePlacardCanvas(point);
+  promise.then(function (canvas) {
+    var link = document.createElement('a');
+    link.download = '巡簽牌_' + point.id + '_' +
+      String(point.name || '').replace(/[\\/:*?"<>|]/g, '') + '.png';
+    link.href = canvas.toDataURL('image/png');
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    toast('巡簽牌已下載');
+  }).catch(function () { toast('⚠ 巡簽牌產生失敗，請重新整理'); });
 }
 
 function drawPlacard(point, qrSource, badge) {
@@ -1370,7 +1693,7 @@ function drawPlacard(point, qrSource, badge) {
   var qrY = headerH + 70;
   var y = qrY + qrSize + 60;
   var nameLineH = 112;
-  var idH = 76;
+  var idH = 0; // 編號改放藍色帶右下角小字（項目5），下方不再佔一行
   var noteLineH = 68;
   var redLineH = 66;
   var footH = 80;
@@ -1393,7 +1716,12 @@ function drawPlacard(point, qrSource, badge) {
   ctx.font = 'bold 62px ' + FONT;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillText('海巡署偵防分署廳舍巡簽', W / 2, 36 + headerH / 2, W - 160);
+  ctx.fillText('海巡署偵防分署廳舍巡簽', W / 2, 36 + headerH / 2 - 16, W - 160);
+  // 巡查編號小字：藍色帶右下角、標題維持置中、不可超出外框（項目5）
+  ctx.font = 'bold 32px ' + FONT;
+  ctx.textAlign = 'right';
+  ctx.fillText('巡查編號：' + point.id, W - 64, 36 + headerH - 30);
+  ctx.textAlign = 'center';
 
   // QR
   if (qrSource) ctx.drawImage(qrSource, (W - qrSize) / 2, qrY, qrSize, qrSize);
@@ -1420,11 +1748,6 @@ function drawPlacard(point, qrSource, badge) {
     cy += nameLineH;
   });
 
-  ctx.fillStyle = '#8c8c8c';
-  ctx.font = 'bold 46px ' + FONT;
-  ctx.fillText('巡查編號：' + point.id, W / 2, cy + idH / 2);
-  cy += idH;
-
   if (noteLines.length) {
     ctx.fillStyle = '#5a5a5a';
     ctx.font = 'bold 50px ' + FONT;
@@ -1437,9 +1760,9 @@ function drawPlacard(point, qrSource, badge) {
 
   ctx.fillStyle = '#be1e1e';
   ctx.font = 'bold 52px ' + FONT;
-  ctx.fillText('巡簽如發現任何異常，', W / 2, cy + redLineH / 2);
+  ctx.fillText('巡簽如發現任何異常，請立即通報', W / 2, cy + redLineH / 2, textMax);
   cy += redLineH;
-  ctx.fillText('請立即通報 363000、363610', W / 2, cy + redLineH / 2);
+  ctx.fillText('警衛區隊（363000）、秘書室', W / 2, cy + redLineH / 2, textMax);
   cy += redLineH + 24;
 
   ctx.fillStyle = '#14468c';
@@ -1454,31 +1777,141 @@ function drawPlacard(point, qrSource, badge) {
   else ctx.rect(36, 36, W - 72, H - 72);
   ctx.stroke();
 
-  var link = document.createElement('a');
-  link.download = '巡簽牌_' + point.id + '_' +
-    String(point.name || '').replace(/[\\/:*?"<>|]/g, '') + '.png';
-  link.href = canvas.toDataURL('image/png');
-  document.body.appendChild(link);
-  link.click();
-  document.body.removeChild(link);
-  toast('巡簽牌已下載');
+  return canvas;
 }
 
-function renderPrintSigns() {
-  $('ad-printArea').innerHTML = state.points.map(function (point) {
-    return '<div class="sign">' +
-      '<div class="sign-id">' + escapeHtml(point.id) + '</div>' +
-      '<div class="sign-name">' + escapeHtml(point.name) + '</div>' +
-      '<div class="sign-qr" data-sign-qr-for="' + escapeHtml(point.id) + '"></div>' +
-      (point.note
-        ? '<div class="sign-note">📌 ' + escapeHtml(point.note) + '</div>' : '') +
-      '<div class="sign-foot">請用手機掃描 QR Code 進行巡簽</div>' +
-      '</div>';
-  }).join('');
-  state.points.forEach(function (point) {
-    var box = $('ad-printArea').querySelector('[data-sign-qr-for="' + point.id + '"]');
-    if (box) renderQr(box, pointUrl(point.id), 300);
+/* ---------- 批次列印巡簽牌 PDF（項目15） ----------
+ * A4 固定一頁 4 張（2x2）、每張寬度固定，勾少於 4 張不放大、超過換頁；
+ * 每張外圍虛線裁切線＋「沿虛線切割」。PDF 前端手寫組裝（JPEG 圖片頁），
+ * 不依賴外部函式庫，離線也能產生；列印請選實際大小 100%。 */
+function batchPrintPlacards() {
+  var checked = Array.prototype.slice.call(
+    document.querySelectorAll('[data-print-check]:checked'))
+    .map(function (el) { return el.getAttribute('data-print-check'); });
+  if (checked.length === 0) { toast('⚠ 請先勾選要列印的點位'); return; }
+  var points = checked.map(function (id) {
+    return state.points.filter(function (pt) { return pt.id === id; })[0];
+  }).filter(function (pt) { return pt; });
+  setBusy(true, '產生列印 PDF 中…');
+  Promise.all(points.map(function (point) {
+    return state.placardCanvases[point.id]
+      ? Promise.resolve(state.placardCanvases[point.id])
+      : makePlacardCanvas(point);
+  })).then(function (canvases) {
+    var pages = [];
+    for (var i = 0; i < canvases.length; i += 4) {
+      pages.push(composeA4Page(canvases.slice(i, i + 4)));
+    }
+    var blob = buildPdfFromJpegPages(pages);
+    setBusy(false);
+    var url = URL.createObjectURL(blob);
+    var link = document.createElement('a');
+    link.href = url;
+    link.download = '巡簽牌批次列印.pdf';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+    toast('🖨 已輸出 ' + points.length + ' 張巡簽牌 PDF（' + pages.length + ' 頁）');
+  }).catch(function () {
+    setBusy(false);
+    toast('⚠ 巡簽牌產生失敗，請重新整理後再試');
   });
+}
+
+/* A4 300dpi 頁面合成：2x2 固定格位，牌寬固定 1000px（約 8.5cm） */
+function composeA4Page(canvases) {
+  var PW = 2480, PH = 3508; // A4 @300dpi
+  var margin = 140, gapX = 100, gapY = 100;
+  var cellW = (PW - margin * 2 - gapX) / 2;   // 1050
+  var cellH = (PH - margin * 2 - gapY) / 2;   // 1564
+  var page = document.createElement('canvas');
+  page.width = PW;
+  page.height = PH;
+  var ctx = page.getContext('2d');
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, PW, PH);
+  canvases.forEach(function (placard, index) {
+    var col = index % 2;
+    var row = Math.floor(index / 2);
+    var cellX = margin + col * (cellW + gapX);
+    var cellY = margin + row * (cellH + gapY);
+    var labelH = 56;
+    var drawW = 1000; // 固定寬度，勾幾張都一樣大
+    var drawH = drawW * placard.height / placard.width;
+    var maxH = cellH - labelH - 24;
+    if (drawH > maxH) { drawW = drawW * maxH / drawH; drawH = maxH; }
+    var x = cellX + (cellW - drawW) / 2;
+    var y = cellY + labelH + (maxH - drawH) / 2;
+    ctx.fillStyle = '#666666';
+    ctx.font = '40px "Microsoft JhengHei","Noto Sans TC",sans-serif';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('✂ 沿虛線切割', x, cellY + labelH / 2);
+    ctx.drawImage(placard, x, y, drawW, drawH);
+    // 虛線裁切線（牌外圍留 12px）
+    ctx.strokeStyle = '#888888';
+    ctx.lineWidth = 3;
+    ctx.setLineDash([18, 14]);
+    ctx.strokeRect(x - 12, y - 12, drawW + 24, drawH + 24);
+    ctx.setLineDash([]);
+  });
+  var dataUrl = page.toDataURL('image/jpeg', 0.88);
+  var binary = atob(dataUrl.split(',')[1]);
+  var bytes = new Uint8Array(binary.length);
+  for (var i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+  return { jpeg: bytes, width: PW, height: PH };
+}
+
+/* 最小 PDF 組裝：每頁一張 JPEG（DCTDecode），A4 595.28x841.89pt */
+function buildPdfFromJpegPages(pages) {
+  var encoder = new TextEncoder();
+  var chunks = [];
+  var offsets = [];
+  var length = 0;
+  function push(data) {
+    var bytes = typeof data === 'string' ? encoder.encode(data) : data;
+    chunks.push(bytes);
+    length += bytes.length;
+  }
+  function obj(num, body) {
+    offsets[num] = length;
+    push(num + ' 0 obj\n');
+    if (typeof body === 'function') body(); else push(body);
+    push('\nendobj\n');
+  }
+  push('%PDF-1.4\n');
+  var pageObjNums = pages.map(function (_, i) { return 3 + i * 3; });
+  obj(1, '<< /Type /Catalog /Pages 2 0 R >>');
+  obj(2, '<< /Type /Pages /Kids [' +
+    pageObjNums.map(function (n) { return n + ' 0 R'; }).join(' ') +
+    '] /Count ' + pages.length + ' >>');
+  pages.forEach(function (page, i) {
+    var pageNum = 3 + i * 3;
+    var contentNum = pageNum + 1;
+    var imageNum = pageNum + 2;
+    obj(pageNum, '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] ' +
+      '/Resources << /XObject << /Im0 ' + imageNum + ' 0 R >> >> ' +
+      '/Contents ' + contentNum + ' 0 R >>');
+    var content = 'q 595.28 0 0 841.89 0 0 cm /Im0 Do Q';
+    obj(contentNum, '<< /Length ' + content.length + ' >>\nstream\n' + content + '\nendstream');
+    obj(imageNum, function () {
+      push('<< /Type /XObject /Subtype /Image /Width ' + page.width +
+        ' /Height ' + page.height + ' /ColorSpace /DeviceRGB ' +
+        '/BitsPerComponent 8 /Filter /DCTDecode /Length ' + page.jpeg.length + ' >>\nstream\n');
+      push(page.jpeg);
+      push('\nendstream');
+    });
+  });
+  var xrefPos = length;
+  var total = 3 + pages.length * 3;
+  push('xref\n0 ' + total + '\n');
+  push('0000000000 65535 f \n');
+  for (var n = 1; n < total; n++) {
+    push(('0000000000' + offsets[n]).slice(-10) + ' 00000 n \n');
+  }
+  push('trailer\n<< /Size ' + total + ' /Root 1 0 R >>\nstartxref\n' + xrefPos + '\n%%EOF');
+  return new Blob(chunks, { type: 'application/pdf' });
 }
 
 function statusTagClass(status) {
@@ -1493,6 +1926,10 @@ function renderLogs() {
     var detail = [log.abnormalSummary, log.missingReason]
       .filter(function (s) { return s; }).join('；');
     return '<tr>' +
+      '<td>' + (log.pdfFileId
+        ? '<input type="checkbox" class="log-check" data-log-check="' +
+          escapeHtml(log.pdfFileId) + '">'
+        : '—') + '</td>' +
       '<td>' + escapeHtml(log.submittedAt) + '</td>' +
       '<td>' + escapeHtml(log.patrolName) + '</td>' +
       '<td><span class="tag ' + statusTagClass(log.status) + '">' +
@@ -1504,6 +1941,10 @@ function renderLogs() {
         ? '<button type="button" class="btn-outline btn-small" data-download-pdf="' +
           escapeHtml(log.pdfFileId) + '">⬇ PDF</button>'
         : '—') + '</td>' +
+      '<td>' + (log.pdfFileId
+        ? '<button type="button" class="btn-danger btn-small" data-delete-log="' +
+          escapeHtml(log.pdfFileId) + '">🗑 刪除</button>'
+        : '—') + '</td>' +
       '</tr>';
   }).join('');
   $('ad-logTableBody').querySelectorAll('[data-download-pdf]').forEach(function (btn) {
@@ -1511,16 +1952,32 @@ function renderLogs() {
       downloadPdf(btn.getAttribute('data-download-pdf'));
     });
   });
+  $('ad-logTableBody').querySelectorAll('[data-delete-log]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      deleteLogs([btn.getAttribute('data-delete-log')]);
+    });
+  });
 }
 
-/* ---------- 點位 CRUD ---------- */
+/* 刪除紀錄（項目2）：單筆/批次共用，紀錄列與 PDF 一起刪（PDF 移回收桶） */
+function deleteLogs(pdfFileIds) {
+  if (!pdfFileIds.length) { toast('⚠ 請先勾選要刪除的紀錄'); return; }
+  if (!window.confirm('確定要刪除 ' + pdfFileIds.length +
+      ' 筆紀錄嗎？紀錄與 PDF 會一起刪除（PDF 移回收桶，30 天內可救回）。')) return;
+  runServer('deleteRecentLogs', [state.token, pdfFileIds], function (result) {
+    toast('🗑 已刪除 ' + result.deletedRows + ' 筆紀錄');
+    loadDashboard();
+  }, '刪除紀錄中…');
+}
+
+/* ---------- 點位 CRUD ----------
+ * 編輯走單點 savePoint；新增走批次 savePointsBatch（項目16）。 */
 
 function resetPointForm() {
   $('ad-pointIdInput').value = '';
   $('ad-pointNameInput').value = '';
   $('ad-pointNoteInput').value = '';
-  $('ad-savePointBtn').textContent = '➕ 新增點位';
-  $('ad-cancelEditBtn').classList.add('hidden');
+  $('ad-editBox').classList.add('hidden');
 }
 
 function startEditPoint(pointId) {
@@ -1530,7 +1987,7 @@ function startEditPoint(pointId) {
   $('ad-pointNameInput').value = point.name;
   $('ad-pointNoteInput').value = point.note || '';
   $('ad-savePointBtn').textContent = '💾 儲存修改（' + point.id + '）';
-  $('ad-cancelEditBtn').classList.remove('hidden');
+  $('ad-editBox').classList.remove('hidden');
   $('ad-pointNameInput').focus();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -1560,7 +2017,8 @@ function deletePoint(pointId) {
   }, '刪除點位中…');
 }
 
-/* ---------- PDF 下載與設定 ---------- */
+/* ---------- PDF 下載與設定 ----------
+ * PDF 經後端 token 驗證串流，Drive 維持私密；設定儲存只送有值欄位。 */
 
 function downloadPdf(fileId) {
   runServer('downloadPdfBase64', [state.token, fileId], function (result) {
@@ -1579,6 +2037,169 @@ function downloadPdf(fileId) {
   }, '下載 PDF 中…');
 }
 
+/* ---------- 批次新增點位（項目16） ---------- */
+function addBatchRow(name, note) {
+  var rows = $('ad-batchRows');
+  var index = rows.children.length + 1;
+  var div = document.createElement('div');
+  div.className = 'batch-row';
+  div.innerHTML =
+    '<div class="row-head"><span>點位 ' + index + '</span>' +
+    '<button type="button" class="btn-danger btn-small" data-remove-row>移除本列</button></div>' +
+    '<label class="field">地點名稱</label>' +
+    '<input type="text" data-batch-name placeholder="例如：1F 大廳">' +
+    '<label class="field">重點提示／注意事項</label>' +
+    '<textarea data-batch-note placeholder="例如：檢查消防栓壓力表是否在綠色範圍"></textarea>';
+  div.querySelector('[data-batch-name]').value = name || '';
+  div.querySelector('[data-batch-note]').value = note || '';
+  div.querySelector('[data-remove-row]').addEventListener('click', function () {
+    if (rows.children.length <= 1) { toast('⚠ 至少保留一列'); return; }
+    rows.removeChild(div);
+    renumberBatchRows();
+  });
+  rows.appendChild(div);
+  renumberBatchRows();
+}
+function renumberBatchRows() {
+  Array.prototype.forEach.call($('ad-batchRows').children, function (row, i) {
+    row.querySelector('.row-head span').textContent = '點位 ' + (i + 1);
+  });
+}
+function submitBatchPoints() {
+  var rows = Array.prototype.slice.call($('ad-batchRows').children);
+  var points = rows.map(function (row) {
+    return {
+      name: row.querySelector('[data-batch-name]').value.trim(),
+      note: row.querySelector('[data-batch-note]').value.trim()
+    };
+  });
+  var filled = points.filter(function (pt) { return pt.name; });
+  if (filled.length === 0) { toast('⚠ 請至少填一個地點名稱'); return; }
+  if (filled.length < points.length &&
+      !window.confirm('有 ' + (points.length - filled.length) +
+        ' 列地點名稱空白，將略過不建立，確定送出？')) return;
+  runServer('savePointsBatch', [state.token, filled], function (result) {
+    var ok = result.results.filter(function (r) { return r.success; });
+    var failed = result.results.filter(function (r) { return !r.success; });
+    toast('✅ 已新增 ' + ok.length + ' 個點位' +
+      (ok.length ? '（' + ok.map(function (r) { return r.id; }).join('、') + '）' : '') +
+      (failed.length ? '；失敗 ' + failed.length + ' 列' : ''));
+    $('ad-batchRows').innerHTML = '';
+    if (failed.length) {
+      failed.forEach(function (r) { addBatchRow(filled[r.index].name, filled[r.index].note); });
+    } else addBatchRow();
+    loadDashboard();
+  }, '新增點位中…');
+}
+
+/* ---------- 通知信箱列表（項目17） ----------
+ * 只顯示已設定信箱；勾選單/批次刪除；按「修改」才可編輯（文字不可直接點）；
+ * 新增/修改/刪除即時儲存（updateSettings 只送 notifyEmails）。 */
+function renderEmails() {
+  $('ad-noEmailsHint').classList.toggle('hidden', state.emails.length > 0);
+  $('ad-emailList').innerHTML = state.emails.map(function (email, i) {
+    return '<div class="email-row" data-email-row="' + i + '">' +
+      '<input type="checkbox" class="email-check" data-email-check="' + i + '">' +
+      '<span class="email-text">' + escapeHtml(email) + '</span>' +
+      '<button type="button" class="btn-outline btn-small" data-edit-email="' + i + '">修改</button>' +
+      '</div>';
+  }).join('');
+  $('ad-emailList').querySelectorAll('[data-edit-email]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      startEditEmail(Number(btn.getAttribute('data-edit-email')));
+    });
+  });
+}
+function startEditEmail(index) {
+  var row = $('ad-emailList').querySelector('[data-email-row="' + index + '"]');
+  if (!row) return;
+  row.innerHTML =
+    '<input type="text" data-email-edit-input value="' + escapeHtml(state.emails[index]) + '">' +
+    '<button type="button" class="btn-primary btn-small" data-email-save>儲存</button>' +
+    '<button type="button" class="btn-outline btn-small" data-email-cancel>取消</button>';
+  var input = row.querySelector('[data-email-edit-input]');
+  input.focus();
+  row.querySelector('[data-email-cancel]').addEventListener('click', renderEmails);
+  row.querySelector('[data-email-save]').addEventListener('click', function () {
+    var value = input.value.trim();
+    if (!isValidEmail(value)) { toast('⚠ 信箱格式不正確'); input.focus(); return; }
+    if (state.emails.some(function (e, i) { return i !== index && e === value; })) {
+      toast('⚠ 這個信箱已存在'); return;
+    }
+    var old = state.emails[index];
+    state.emails[index] = value;
+    persistEmails(function () { toast('✅ 信箱已修改'); }, function () {
+      state.emails[index] = old; renderEmails();
+    });
+  });
+}
+function isValidEmail(email) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+function persistEmails(onOk, onFail) {
+  runServer('updateSettings', [state.token, {
+    notifyEmails: state.emails.join(';')
+  }], function () {
+    renderEmails();
+    if (onOk) onOk();
+  }, '儲存信箱中…', function (message) {
+    toast('⚠ ' + message);
+    if (onFail) onFail();
+  });
+}
+function addEmail() {
+  var value = $('ad-newEmailInput').value.trim();
+  if (!isValidEmail(value)) { toast('⚠ 請輸入正確信箱格式'); $('ad-newEmailInput').focus(); return; }
+  if (state.emails.indexOf(value) >= 0) { toast('⚠ 這個信箱已存在'); return; }
+  state.emails.push(value);
+  persistEmails(function () {
+    $('ad-newEmailInput').value = '';
+    toast('✅ 信箱已新增');
+  }, function () { state.emails.pop(); renderEmails(); });
+}
+function deleteCheckedEmails() {
+  var checked = Array.prototype.slice.call(
+    document.querySelectorAll('[data-email-check]:checked'))
+    .map(function (el) { return Number(el.getAttribute('data-email-check')); });
+  if (checked.length === 0) { toast('⚠ 請先勾選要刪除的信箱'); return; }
+  if (!window.confirm('確定要刪除勾選的 ' + checked.length + ' 個通知信箱嗎？')) return;
+  var backup = state.emails.slice();
+  state.emails = state.emails.filter(function (_, i) { return checked.indexOf(i) < 0; });
+  persistEmails(function () { toast('🗑 信箱已刪除'); }, function () {
+    state.emails = backup; renderEmails();
+  });
+}
+
+/* ---------- 複製 AI 交接內容（項目13） ---------- */
+function copyHandover() {
+  runServer('getAiHandover', [state.token], function (result) {
+    var text = result.content || '';
+    function done() { toast('📋 AI 交接內容已複製，可直接貼給接手者的 AI'); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function () { legacyCopyHandover(text, done); });
+    } else legacyCopyHandover(text, done);
+  }, '取得交接內容中…');
+}
+function legacyCopyHandover(text, done) {
+  var ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); done(); }
+  catch (err) { toast('⚠ 複製失敗，請換瀏覽器再試'); }
+  document.body.removeChild(ta);
+}
+
+/* ---------- 忘記密碼（項目14） ---------- */
+function forgotPassword() {
+  if (!window.confirm('將把目前管理密碼寄到通知信箱，確定？')) return;
+  runServer('requestPasswordReminder', [], function (result) {
+    toast(result.success ? '📧 ' + result.message : '⚠ ' + result.message);
+  }, '寄送中…');
+}
+
 function saveSettings() {
   var days = parseInt($('ad-retentionDaysInput').value, 10);
   if (isNaN(days) || days < 15) {
@@ -1587,7 +2208,8 @@ function saveSettings() {
     return;
   }
   runServer('updateSettings', [state.token, {
-    notifyEmails: $('ad-notifyEmailsInput').value.trim(),
+    notifyEmails: state.emails.join(';'),
+    managerInfo: $('ad-managerInfoInput').value.trim(),
     retentionDays: days,
     newAccount: $('ad-newAccountInput').value.trim(),
     newPassword: $('ad-newPasswordInput').value
@@ -1607,15 +2229,22 @@ function bindEvents() {
   $('ad-logoutBtn').addEventListener('click', logout);
   $('ad-savePointBtn').addEventListener('click', savePoint);
   $('ad-cancelEditBtn').addEventListener('click', resetPointForm);
-  $('ad-printSignsBtn').addEventListener('click', function () {
-    if (state.points.length === 0) { toast('⚠ 尚無點位可列印'); return; }
-    if (!$('ad-webAppUrlInput').value.trim()) {
-      toast('⚠ 尚未取得部署網址，QR Code 無法產生');
-      return;
-    }
-    renderPrintSigns();
-    window.print();
+  $('ad-addBatchRowBtn').addEventListener('click', function () { addBatchRow(); });
+  $('ad-submitBatchBtn').addEventListener('click', submitBatchPoints);
+  $('ad-batchPrintBtn').addEventListener('click', batchPrintPlacards);
+  $('ad-deleteLogsBtn').addEventListener('click', function () {
+    var checked = Array.prototype.slice.call(
+      document.querySelectorAll('[data-log-check]:checked'))
+      .map(function (el) { return el.getAttribute('data-log-check'); });
+    deleteLogs(checked);
   });
+  $('ad-addEmailBtn').addEventListener('click', addEmail);
+  $('ad-newEmailInput').addEventListener('keydown', function (event) {
+    if (event.key === 'Enter') addEmail();
+  });
+  $('ad-deleteEmailsBtn').addEventListener('click', deleteCheckedEmails);
+  $('ad-copyHandoverBtn').addEventListener('click', copyHandover);
+  $('ad-forgotBtn').addEventListener('click', forgotPassword);
   $('ad-webAppUrlInput').addEventListener('change', function () {
     try {
       localStorage.setItem('patrol_frontend_url', $('ad-webAppUrlInput').value.trim());
@@ -1627,7 +2256,9 @@ function bindEvents() {
 }
 
 (function init() {
+  $('ad-lastUpdated').textContent = '最後更新：' + LAST_UPDATED;
   bindEvents();
+  addBatchRow();
   var savedToken = '';
   try { savedToken = sessionStorage.getItem('patrol_admin_token') || ''; } catch (err) {}
   if (savedToken) {
