@@ -1,0 +1,1463 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>海巡署偵防分署廳舍巡簽系統</title>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+  body { margin: 0; background: #f2f5f9; }
+  .hidden { display: none !important; }
+#patrolApp, #patrolApp * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+#patrolApp {
+    margin: 0; padding: 0 0 40px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC",
+      "PingFang TC", "Microsoft JhengHei", sans-serif;
+    background: #f2f5f9; color: #1c2733; font-size: 17px; line-height: 1.5;
+  }
+#patrolApp header {
+    background: #155e9c; color: #fff; padding: 16px;
+    position: sticky; top: 0; z-index: 20;
+    box-shadow: 0 2px 8px rgba(0,0,0,.18);
+  }
+#patrolApp header h1 { margin: 0; font-size: 22px; }
+#patrolApp header .sub { font-size: 14px; opacity: .9; margin-top: 2px; }
+#patrolApp main { max-width: 640px; margin: 0 auto; padding: 14px; }
+#patrolApp .card {
+    background: #fff; border-radius: 14px; padding: 16px; margin-bottom: 14px;
+    box-shadow: 0 1px 4px rgba(20,40,60,.10);
+  }
+#patrolApp .card h2 { margin: 0 0 10px; font-size: 19px; }
+#patrolApp .hidden { display: none !important; }
+#patrolApp label.field { display: block; font-weight: 700; margin: 12px 0 6px; }
+#patrolApp input[type="text"], #patrolApp textarea {
+    width: 100%; font-size: 18px; padding: 13px; border: 2px solid #c3d0dd;
+    border-radius: 10px; background: #fff; color: inherit; font-family: inherit;
+  }
+#patrolApp textarea { min-height: 84px; resize: vertical; }
+#patrolApp input:focus, #patrolApp textarea:focus { outline: none; border-color: #155e9c; }
+#patrolApp button {
+    font-family: inherit; font-size: 18px; font-weight: 700; cursor: pointer;
+    border: none; border-radius: 12px; padding: 15px 18px; min-height: 56px;
+  }
+#patrolApp button:disabled { opacity: .45; cursor: not-allowed; }
+#patrolApp .btn-primary { background: #155e9c; color: #fff; width: 100%; }
+#patrolApp .btn-green { background: #1e8a4c; color: #fff; width: 100%; }
+#patrolApp .btn-outline {
+    background: #fff; color: #155e9c; border: 2px solid #155e9c; width: 100%;
+  }
+#patrolApp .btn-row { display: flex; gap: 10px; margin-top: 12px; }
+#patrolApp .btn-row > button { flex: 1; }
+#patrolApp .banner {
+    background: #fff4d6; border: 2px solid #e0a800; border-radius: 12px;
+    padding: 14px; margin-bottom: 14px; font-size: 16px;
+  }
+#patrolApp .banner strong { color: #8a6400; }
+#patrolApp .hint { color: #5a6b7a; font-size: 15px; }
+#patrolApp .point-grid { display: flex; flex-wrap: wrap; gap: 9px; }
+#patrolApp .point-chip {
+    border: 2px solid #c3d0dd; background: #fff; border-radius: 999px;
+    padding: 10px 15px; font-size: 16px; font-weight: 700; min-height: 48px;
+  }
+#patrolApp .point-chip.current { border-color: #155e9c; background: #e3eef8; }
+#patrolApp .point-chip.done-normal { border-color: #1e8a4c; color: #14663a; }
+#patrolApp .point-chip.done-abnormal { border-color: #d64545; color: #b02a2a; }
+#patrolApp .status-row { display: flex; gap: 10px; }
+#patrolApp .status-btn {
+    flex: 1; background: #eef2f7; color: #43566a; border: 3px solid transparent;
+    font-size: 20px; min-height: 64px;
+  }
+#patrolApp .status-btn.selected-normal { background: #e2f4e9; border-color: #1e8a4c; color: #14663a; }
+#patrolApp .status-btn.selected-abnormal { background: #fde8e8; border-color: #d64545; color: #b02a2a; }
+#patrolApp .note-box {
+    background: #fff8e6; border-left: 5px solid #e0a800; border-radius: 8px;
+    padding: 10px 12px; margin: 10px 0; white-space: pre-wrap;
+  }
+#patrolApp .photo-grid { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+#patrolApp .photo-item { position: relative; width: 31%; min-width: 96px; }
+#patrolApp .photo-item img {
+    width: 100%; height: 110px; object-fit: cover; border-radius: 10px;
+    background: #dde5ee; display: block;
+  }
+#patrolApp .photo-item .del {
+    position: absolute; top: 5px; right: 5px; width: 38px; height: 38px;
+    min-height: 38px; padding: 0; border-radius: 50%;
+    background: rgba(180,30,30,.92); color: #fff; font-size: 18px; line-height: 1;
+  }
+#patrolApp .photo-item .warn {
+    font-size: 13px; color: #b02a2a; margin-top: 4px; line-height: 1.35;
+  }
+#patrolApp .review-item {
+    border: 2px solid #d7e1ec; border-radius: 12px; padding: 12px; margin-bottom: 10px;
+  }
+#patrolApp .review-item.missing { border-color: #d64545; background: #fff5f5; }
+#patrolApp .review-item .title { font-weight: 800; font-size: 18px; }
+#patrolApp .tag {
+    display: inline-block; padding: 2px 10px; border-radius: 999px;
+    font-size: 14px; font-weight: 800; vertical-align: middle; margin-left: 6px;
+  }
+#patrolApp .tag-normal { background: #e2f4e9; color: #14663a; }
+#patrolApp .tag-abnormal { background: #fde8e8; color: #b02a2a; }
+#patrolApp .tag-missing { background: #d64545; color: #fff; }
+#patrolApp .confirm-row {
+    display: flex; gap: 10px; align-items: flex-start; margin: 12px 0;
+    font-size: 17px; font-weight: 700;
+  }
+#patrolApp .confirm-row input { width: 26px; height: 26px; flex: none; margin-top: 2px; }
+#patrolApp #pt-busy {
+    position: fixed; inset: 0; background: rgba(15,30,45,.55); z-index: 50;
+    display: flex; align-items: center; justify-content: center;
+  }
+#patrolApp #pt-busy .box {
+    background: #fff; border-radius: 14px; padding: 22px 28px;
+    font-size: 18px; font-weight: 700; text-align: center; max-width: 86vw;
+  }
+#patrolApp #pt-toast {
+    position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%);
+    background: #1c2733; color: #fff; padding: 13px 20px; border-radius: 999px;
+    font-size: 16px; font-weight: 700; z-index: 60; max-width: 92vw;
+    text-align: center; box-shadow: 0 4px 14px rgba(0,0,0,.3);
+  }
+#patrolApp .done-icon { font-size: 64px; text-align: center; }
+#patrolApp .done-title { text-align: center; font-size: 24px; font-weight: 800; margin: 6px 0; }
+#patrolApp .kv { margin: 8px 0; word-break: break-all; }
+#patrolApp .kv b { color: #43566a; }
+#adminApp, #adminApp * { box-sizing: border-box; }
+#adminApp {
+    margin: 0; padding: 0 0 48px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC",
+      "PingFang TC", "Microsoft JhengHei", sans-serif;
+    background: #f2f5f9; color: #1c2733; font-size: 16px; line-height: 1.55;
+  }
+#adminApp header {
+    background: #155e9c; color: #fff; padding: 16px 20px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    flex-wrap: wrap;
+  }
+#adminApp header h1 { margin: 0; font-size: 22px; }
+#adminApp main { max-width: 980px; margin: 0 auto; padding: 16px; }
+#adminApp .card {
+    background: #fff; border-radius: 14px; padding: 18px; margin-bottom: 16px;
+    box-shadow: 0 1px 4px rgba(20,40,60,.10);
+  }
+#adminApp .card h2 { margin: 0 0 12px; font-size: 19px; }
+#adminApp .hidden { display: none !important; }
+#adminApp label.field { display: block; font-weight: 700; margin: 12px 0 6px; }
+#adminApp input[type="text"], #adminApp input[type="password"], #adminApp input[type="number"], #adminApp textarea {
+    width: 100%; font-size: 16px; padding: 11px 12px; border: 2px solid #c3d0dd;
+    border-radius: 10px; background: #fff; color: inherit; font-family: inherit;
+  }
+#adminApp textarea { min-height: 72px; resize: vertical; }
+#adminApp input:focus, #adminApp textarea:focus { outline: none; border-color: #155e9c; }
+#adminApp button {
+    font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer;
+    border: none; border-radius: 10px; padding: 12px 18px; min-height: 48px;
+  }
+#adminApp button:disabled { opacity: .45; cursor: not-allowed; }
+#adminApp .btn-primary { background: #155e9c; color: #fff; }
+#adminApp .btn-outline { background: #fff; color: #155e9c; border: 2px solid #155e9c; }
+#adminApp .btn-danger { background: #fff; color: #b02a2a; border: 2px solid #d64545; }
+#adminApp .btn-small { padding: 8px 13px; min-height: 42px; font-size: 15px; }
+#adminApp .btn-row { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+#adminApp .hint { color: #5a6b7a; font-size: 14px; }
+#adminApp .point-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+#adminApp .point-card {
+    border: 2px solid #d7e1ec; border-radius: 12px; padding: 14px; text-align: center;
+  }
+#adminApp .point-card .pid { color: #5a6b7a; font-weight: 800; letter-spacing: .06em; }
+#adminApp .point-card .pname { font-size: 19px; font-weight: 800; margin: 2px 0 8px; }
+#adminApp .point-card .pnote { color: #43566a; font-size: 14px; white-space: pre-wrap; min-height: 22px; }
+#adminApp .qr-box { display: flex; justify-content: center; margin: 10px 0; }
+#adminApp .qr-box img, #adminApp .qr-box canvas { border: 1px solid #e1e9f2; }
+#adminApp .point-actions { display: flex; gap: 8px; justify-content: center; margin-top: 10px; }
+#adminApp .table-wrap { overflow-x: auto; }
+#adminApp table { border-collapse: collapse; width: 100%; min-width: 760px; }
+#adminApp th, #adminApp td { border-bottom: 1px solid #e1e9f2; padding: 9px 8px; text-align: left; vertical-align: top; }
+#adminApp th { background: #eef2f7; white-space: nowrap; }
+#adminApp .tag {
+    display: inline-block; padding: 1px 9px; border-radius: 999px;
+    font-size: 13px; font-weight: 800; white-space: nowrap;
+  }
+#adminApp .tag-normal { background: #e2f4e9; color: #14663a; }
+#adminApp .tag-abnormal { background: #fde8e8; color: #b02a2a; }
+#adminApp .tag-missing { background: #fff4d6; color: #8a6400; }
+#adminApp #ad-busy {
+    position: fixed; inset: 0; background: rgba(15,30,45,.55); z-index: 50;
+    display: flex; align-items: center; justify-content: center;
+  }
+#adminApp #ad-busy .box {
+    background: #fff; border-radius: 14px; padding: 20px 26px;
+    font-size: 17px; font-weight: 700; text-align: center; max-width: 86vw;
+  }
+#adminApp #ad-toast {
+    position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%);
+    background: #1c2733; color: #fff; padding: 12px 20px; border-radius: 999px;
+    font-size: 15px; font-weight: 700; z-index: 60; max-width: 92vw; text-align: center;
+    box-shadow: 0 4px 14px rgba(0,0,0,.3);
+  }
+#adminApp #ad-loginCard { max-width: 420px; margin: 40px auto; }
+#adminApp #ad-printArea { display: none; }
+@media print {
+    #adminApp { background: #fff; padding: 0; }
+    #adminApp header, #adminApp main, #adminApp #ad-busy, #adminApp #ad-toast, #patrolApp { display: none !important; }
+    #adminApp #ad-printArea { display: block; }
+    #adminApp .sign {
+      page-break-after: always; text-align: center; padding: 48px 24px;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    }
+    #adminApp .sign:last-child { page-break-after: auto; }
+    #adminApp .sign .sign-id { font-size: 20px; color: #555; letter-spacing: .12em; font-weight: 700; }
+    #adminApp .sign .sign-name { font-size: 42px; font-weight: 900; margin: 8px 0 24px; }
+    #adminApp .sign .sign-qr { display: flex; justify-content: center; }
+    #adminApp .sign .sign-note {
+      font-size: 20px; margin-top: 26px; white-space: pre-wrap; line-height: 1.6;
+    }
+    #adminApp .sign .sign-foot { margin-top: 30px; font-size: 16px; color: #555; }
+  }
+</style>
+</head>
+<body>
+<div id="patrolApp" class="hidden">
+
+<header>
+  <h1>🏢 海巡署偵防分署廳舍巡簽</h1>
+  <div class="sub" id="pt-headerSub">掃描點位 QR Code 開始巡簽</div>
+</header>
+
+<main>
+  <div id="pt-lineBanner" class="banner hidden">
+    <strong>⚠ 您正在 LINE 內開啟本頁。</strong><br>
+    相機與拍照功能可能受限，請點右上角「⋯」→「用預設瀏覽器開啟」，
+    再繼續巡簽。
+  </div>
+
+  <!-- 姓名 -->
+  <section id="pt-nameCard" class="card">
+    <h2>👤 巡簽人員</h2>
+    <label class="field" for="pt-nameInput">您的姓名</label>
+    <input type="text" id="pt-nameInput" placeholder="例如：王小明" autocomplete="name">
+    <p class="hint">姓名會記住在這支手機，下次不用再輸入；未送出的進度也會自動接續。</p>
+    <button class="btn-primary" id="pt-startBtn">開始巡簽</button>
+  </section>
+
+  <!-- 巡簽編輯 -->
+  <section id="pt-editView" class="hidden">
+    <div class="card">
+      <h2>📍 巡查點位 <span class="hint" id="pt-progressText"></span></h2>
+      <div class="point-grid" id="pt-pointGrid"></div>
+      <div class="btn-row">
+        <button class="btn-outline" id="pt-scanBtn">📷 掃描 QR Code</button>
+      </div>
+      <div id="pt-scanFallback" class="hidden">
+        <p class="hint">改用拍照辨識：對準 QR Code 拍一張照片即可。</p>
+        <button class="btn-outline" id="pt-scanPhotoBtn">📸 拍照辨識 QR Code</button>
+      </div>
+      <p class="hint">也可以直接點上方點位名稱手動選擇。</p>
+    </div>
+
+    <div class="card" id="pt-pointCard">
+      <h2 id="pt-pointTitle">請先掃描或選擇點位</h2>
+      <div id="pt-pointNote" class="note-box hidden"></div>
+
+      <label class="field">巡查狀態</label>
+      <div class="status-row">
+        <button class="status-btn" id="pt-statusNormalBtn" type="button">✅ 正常</button>
+        <button class="status-btn" id="pt-statusAbnormalBtn" type="button">⚠️ 異常</button>
+      </div>
+
+      <label class="field" for="pt-noteInput">異常及備註 <span id="pt-noteRequired" class="hidden" style="color:#b02a2a">（異常必填）</span></label>
+      <textarea id="pt-noteInput" placeholder="異常時請寫明狀況，例如：3F 走廊燈不亮"></textarea>
+
+      <label class="field">現場照片 <span class="hint" id="pt-photoCount"></span></label>
+      <div class="photo-grid" id="pt-photoGrid"></div>
+      <div class="btn-row">
+        <button class="btn-outline" id="pt-addPhotoBtn" type="button">📸 拍照（每點 1–5 張）</button>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn-primary" id="pt-savePointBtn" type="button">💾 儲存本點</button>
+        <button class="btn-outline" id="pt-nextPointBtn" type="button">下一個點 ➜</button>
+      </div>
+    </div>
+
+    <button class="btn-green" id="pt-goReviewBtn" type="button">✔ 全部巡完，前往總檢視送出</button>
+  </section>
+
+  <!-- 總檢視 -->
+  <section id="pt-reviewView" class="hidden">
+    <div class="card">
+      <h2>🔍 總檢視</h2>
+      <p class="hint" id="pt-reviewSummary"></p>
+      <div id="pt-reviewList"></div>
+    </div>
+
+    <div class="card hidden" id="pt-missingCard" style="border:2px solid #d64545">
+      <h2 style="color:#b02a2a">⚠ 有點位未完成</h2>
+      <p>紅框點位尚未巡簽或照片異常。建議返回補巡；若確定要強制送出，
+        必須勾選確認並填寫缺漏原因（會印在 PDF 與通知信上）。</p>
+      <label class="confirm-row">
+        <input type="checkbox" id="pt-missingConfirm">
+        <span>我確認在有缺漏的情況下強制送出</span>
+      </label>
+      <label class="field" for="pt-missingReasonInput">缺漏原因（必填）</label>
+      <textarea id="pt-missingReasonInput" placeholder="例如：B1 機房上鎖，鑰匙在管理室"></textarea>
+    </div>
+
+    <button class="btn-green" id="pt-submitBtn" type="button">📨 送出巡簽紀錄</button>
+    <div class="btn-row">
+      <button class="btn-outline" id="pt-backEditBtn" type="button">⬅ 返回繼續巡簽</button>
+    </div>
+  </section>
+
+  <!-- 完成 -->
+  <section id="pt-doneView" class="card hidden">
+    <div class="done-icon">✅</div>
+    <div class="done-title">巡簽送出完成</div>
+    <div class="kv"><b>整體狀態：</b><span id="pt-doneStatus"></span></div>
+    <div class="kv"><b>PDF 檔名：</b><span id="pt-donePdf"></span></div>
+    <div class="kv"><b>通知信：</b><span id="pt-doneMail"></span></div>
+    <div class="btn-row">
+      <button class="btn-primary" id="pt-newRoundBtn" type="button">開始新一趟巡簽</button>
+    </div>
+  </section>
+</main>
+
+<input type="file" id="pt-cameraInput" accept="image/*" capture="environment" class="hidden">
+<input type="file" id="pt-qrPhotoInput" accept="image/*" capture="environment" class="hidden">
+
+<div id="pt-busy" class="hidden"><div class="box" id="pt-busyText">處理中…</div></div>
+<div id="pt-toast" class="hidden"></div>
+
+
+<div id="pt-scannerOverlay" class="hidden" style="position:fixed;inset:0;background:rgba(10,20,30,.92);z-index:70;padding:20px;overflow:auto">
+  <h2 style="color:#fff;text-align:center">📷 對準點位 QR Code</h2>
+  <div id="pt-scannerReader" style="max-width:520px;margin:0 auto;background:#fff;border-radius:12px;overflow:hidden"></div>
+  <p style="color:#dbe6f2;text-align:center">掃到後會自動回到巡簽頁面。若相機無法開啟，請允許相機權限，或關閉改用拍照辨識。</p>
+  <div style="max-width:520px;margin:0 auto">
+    <button class="btn-outline" id="pt-scannerCloseBtn" type="button">✕ 關閉掃碼</button>
+  </div>
+</div>
+
+</div>
+<div id="adminApp" class="hidden">
+
+<header>
+  <h1>🏢 海巡署偵防分署廳舍巡簽系統管理後台</h1>
+  <button id="ad-logoutBtn" class="btn-outline btn-small hidden" type="button">登出</button>
+</header>
+
+<main>
+  <!-- 登入 -->
+  <section id="ad-loginCard" class="card">
+    <h2>🔐 管理員登入</h2>
+    <label class="field" for="ad-loginAccount">帳號</label>
+    <input type="text" id="ad-loginAccount" autocomplete="username" placeholder="admin">
+    <label class="field" for="ad-loginPassword">密碼</label>
+    <input type="password" id="ad-loginPassword" autocomplete="current-password">
+    <div class="btn-row">
+      <button class="btn-primary" id="ad-loginBtn" type="button" style="flex:1">登入</button>
+    </div>
+    <p class="hint">登入後可在下方「系統設定」變更帳號與密碼。</p>
+  </section>
+
+  <div id="ad-dashboard" class="hidden">
+    <!-- 點位管理 -->
+    <section class="card">
+      <h2>📍 巡查點位</h2>
+      <label class="field" for="ad-webAppUrlInput">巡簽網址（QR Code 會連到這裡）</label>
+      <input type="text" id="ad-webAppUrlInput" placeholder="前端巡簽網站網址（自動帶入本頁網址）">
+      <p class="hint">QR Code 只帶點位代碼（?id=P01），日後修改地點名稱或注意事項，
+        不需要重印牆上的立牌。</p>
+
+      <input type="hidden" id="ad-pointIdInput">
+      <label class="field" for="ad-pointNameInput">地點名稱</label>
+      <input type="text" id="ad-pointNameInput" placeholder="例如：1F 大廳">
+      <label class="field" for="ad-pointNoteInput">重點提示／注意事項</label>
+      <textarea id="ad-pointNoteInput" placeholder="例如：檢查消防栓壓力表是否在綠色範圍"></textarea>
+      <div class="btn-row">
+        <button class="btn-primary" id="ad-savePointBtn" type="button">➕ 新增點位</button>
+        <button class="btn-outline hidden" id="ad-cancelEditBtn" type="button">取消編輯</button>
+        <button class="btn-outline" id="ad-printSignsBtn" type="button">🖨 列印全部立牌</button>
+      </div>
+
+      <div style="height:14px"></div>
+      <div class="point-list" id="ad-pointList"></div>
+      <p class="hint hidden" id="ad-noPointsHint">尚無點位，請先在上方新增第一個點位。</p>
+    </section>
+
+    <!-- 近 15 天紀錄 -->
+    <section class="card">
+      <h2>🗂 近 15 天巡簽紀錄</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>送出時間</th><th>巡簽人員</th><th>狀態</th><th>點數</th>
+              <th>異常摘要／缺漏原因</th><th>IP</th><th>PDF</th>
+            </tr>
+          </thead>
+          <tbody id="ad-logTableBody"></tbody>
+        </table>
+      </div>
+      <p class="hint hidden" id="ad-noLogsHint">近 15 天尚無巡簽紀錄。</p>
+    </section>
+
+    <!-- 系統設定 -->
+    <section class="card">
+      <h2>⚙️ 系統設定</h2>
+      <label class="field" for="ad-notifyEmailsInput">通知信箱（多個以分號 ; 分隔）</label>
+      <input type="text" id="ad-notifyEmailsInput" placeholder="manager@example.com; guard@example.com">
+      <p class="hint">巡簽完成時會寄送 PDF 到這些信箱。免費 Gmail 每日上限 100 收件人次。</p>
+
+      <label class="field" for="ad-retentionDaysInput">PDF 保留天數（最低 15）</label>
+      <input type="number" id="ad-retentionDaysInput" min="15" step="1">
+
+      <label class="field" for="ad-newAccountInput">管理帳號（留空不變更）</label>
+      <input type="text" id="ad-newAccountInput" autocomplete="username">
+      <label class="field" for="ad-newPasswordInput">管理密碼（留空不變更）</label>
+      <input type="password" id="ad-newPasswordInput" autocomplete="new-password">
+
+      <div class="btn-row">
+        <button class="btn-primary" id="ad-saveSettingsBtn" type="button">💾 儲存設定</button>
+        <button class="btn-outline" id="ad-refreshBtn" type="button">🔄 重新整理</button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<div id="ad-printArea"></div>
+<div id="ad-busy" class="hidden"><div class="box" id="ad-busyText">處理中…</div></div>
+<div id="ad-toast" class="hidden"></div>
+
+
+</div>
+<script>
+/* ===== 後端 API 網址（集中一處，重新部署換網址時只改這裡） ===== */
+var API_URL = 'https://script.google.com/macros/s/AKfycbzTJvCpejRR_zzIiruIvPORlEZhNoatXJAT1qasUfCe7w1L8HGiFUpgl59YODB7zuSpCQ/exec';
+
+function apiCall(action, args) {
+  return fetch(API_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({ action: action, args: args || [] })
+  }).then(function (response) {
+    return response.text();
+  }).then(function (text) {
+    var data;
+    try { data = JSON.parse(text); } catch (err) {
+      throw new Error('伺服器回覆異常，請重試');
+    }
+    if (!data.success) throw new Error(data.error || '操作失敗，請重試');
+    return data.result;
+  });
+}
+
+/* ===== 路由：?page=admin 管理後台，?id=P01 巡簽點位 ===== */
+var IS_ADMIN = new URLSearchParams(location.search).get('page') === 'admin';
+document.title = IS_ADMIN
+  ? '海巡署偵防分署廳舍巡簽系統管理後台'
+  : '海巡署偵防分署廳舍巡簽';
+document.getElementById(IS_ADMIN ? 'adminApp' : 'patrolApp')
+  .classList.remove('hidden');
+</script>
+<script>
+(function () {
+if (IS_ADMIN) return;
+
+var INITIAL_POINT_ID = new URLSearchParams(location.search).get('id') || '';
+
+var state = {
+  patrolName: '',
+  points: [],
+  drafts: {},          // pointId -> {status, note, photos, timeWarning}
+  currentPointId: INITIAL_POINT_ID || '',
+  serverOffsetMs: 0,   // 伺服器時間 - 本機時間
+  thumbnails: {},      // fileId -> dataUrl
+  thumbFailed: {},     // fileId -> true
+  editingStatus: '正常'
+};
+
+function $(id) { return document.getElementById(id); }
+
+function escapeHtml(text) {
+  return String(text == null ? '' : text)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+var toastTimer = null;
+function toast(message) {
+  var el = $('pt-toast');
+  el.textContent = message;
+  el.classList.remove('hidden');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { el.classList.add('hidden'); }, 3200);
+}
+
+function setBusy(show, text) {
+  $('pt-busyText').textContent = text || '處理中…';
+  $('pt-busy').classList.toggle('hidden', !show);
+}
+
+function serverNow() { return new Date(Date.now() + state.serverOffsetMs); }
+
+function formatDateTime(date) {
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  return date.getFullYear() + '-' + pad(date.getMonth() + 1) + '-' + pad(date.getDate()) +
+    ' ' + pad(date.getHours()) + ':' + pad(date.getMinutes()) + ':' + pad(date.getSeconds());
+}
+
+function currentPoint() {
+  for (var i = 0; i < state.points.length; i++) {
+    if (state.points[i].id === state.currentPointId) return state.points[i];
+  }
+  return null;
+}
+
+function currentDraft() {
+  return state.drafts[state.currentPointId] || null;
+}
+
+function isPointComplete(pointId) {
+  var draft = state.drafts[pointId];
+  if (!draft) return false;
+  if (draft.status !== '正常' && draft.status !== '異常') return false;
+  if (!draft.photos || draft.photos.length < 1) return false;
+  if (draft.status === '異常' && !String(draft.note || '').trim()) return false;
+  return true;
+}
+
+function runServer(functionName, args, onSuccess, busyText) {
+  setBusy(true, busyText);
+  apiCall(functionName, args).then(function (result) {
+    setBusy(false);
+    onSuccess(result);
+  }).catch(function (error) {
+    setBusy(false);
+    toast('⚠ ' + (error && error.message ? error.message : '操作失敗，請重試'));
+  });
+}
+
+/* ---------- 初始化與草稿續巡 ---------- */
+
+function loadInitData() {
+  runServer('getPatrolInitData', [state.patrolName, state.currentPointId], function (data) {
+    state.serverOffsetMs = data.serverTimeMs - Date.now();
+    state.points = data.points || [];
+    state.drafts = {};
+    (data.drafts || []).forEach(function (draft) {
+      state.drafts[draft.pointId] = draft;
+    });
+    if (data.currentPointId) state.currentPointId = data.currentPointId;
+    if (!currentPoint() && state.points.length > 0) {
+      var firstIncomplete = state.points.filter(function (p) {
+        return !isPointComplete(p.id);
+      })[0];
+      state.currentPointId = (firstIncomplete || state.points[0]).id;
+    }
+    $('pt-nameCard').classList.add('hidden');
+    $('pt-doneView').classList.add('hidden');
+    $('pt-reviewView').classList.add('hidden');
+    $('pt-editView').classList.remove('hidden');
+    $('pt-headerSub').textContent = '巡簽人員：' + state.patrolName;
+    renderEditView();
+    if (state.points.length === 0) {
+      toast('⚠ 尚未設定巡查點位，請先請管理人員到後台新增點位');
+    }
+  }, '載入巡簽資料…');
+}
+
+function renderEditView() {
+  renderPointGrid();
+  var point = currentPoint();
+  var draft = currentDraft();
+  if (!point) {
+    $('pt-pointTitle').textContent = '請先掃描或選擇點位';
+    $('pt-pointNote').classList.add('hidden');
+    return;
+  }
+  $('pt-pointTitle').textContent = point.id + '　' + point.name;
+  if (point.note) {
+    $('pt-pointNote').textContent = '📌 重點提示：' + point.note;
+    $('pt-pointNote').classList.remove('hidden');
+  } else {
+    $('pt-pointNote').classList.add('hidden');
+  }
+  state.editingStatus = draft && draft.status ? draft.status : '正常';
+  $('pt-noteInput').value = draft ? (draft.note || '') : '';
+  renderStatusButtons();
+  renderPhotos();
+}
+
+function renderPointGrid() {
+  var doneCount = state.points.filter(function (p) { return isPointComplete(p.id); }).length;
+  $('pt-progressText').textContent = state.points.length
+    ? '（已完成 ' + doneCount + ' / ' + state.points.length + '）' : '';
+  $('pt-pointGrid').innerHTML = state.points.map(function (point) {
+    var draft = state.drafts[point.id];
+    var icon = '○';
+    var cls = 'point-chip';
+    if (isPointComplete(point.id)) {
+      if (draft.status === '異常') { icon = '⚠'; cls += ' done-abnormal'; }
+      else { icon = '✓'; cls += ' done-normal'; }
+    }
+    if (point.id === state.currentPointId) cls += ' current';
+    return '<button type="button" class="' + cls + '" data-point-id="' +
+      escapeHtml(point.id) + '">' + icon + ' ' + escapeHtml(point.id) + ' ' +
+      escapeHtml(point.name) + '</button>';
+  }).join('');
+  var chips = $('pt-pointGrid').querySelectorAll('[data-point-id]');
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      selectPoint(chip.getAttribute('data-point-id'));
+    });
+  });
+}
+
+function selectPoint(pointId) {
+  state.currentPointId = pointId;
+  renderEditView();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderStatusButtons() {
+  $('pt-statusNormalBtn').className = 'status-btn' +
+    (state.editingStatus === '正常' ? ' selected-normal' : '');
+  $('pt-statusAbnormalBtn').className = 'status-btn' +
+    (state.editingStatus === '異常' ? ' selected-abnormal' : '');
+  $('pt-noteRequired').classList.toggle('hidden', state.editingStatus !== '異常');
+}
+
+function renderPhotos() {
+  var draft = currentDraft();
+  var photos = draft && draft.photos ? draft.photos : [];
+  $('pt-photoCount').textContent = '（' + photos.length + ' / 5 張）';
+  $('pt-addPhotoBtn').disabled = photos.length >= 5;
+  $('pt-photoGrid').innerHTML = photos.map(function (photo) {
+    var src = state.thumbnails[photo.fileId] || '';
+    return '<div class="photo-item">' +
+      '<img alt="巡簽照片" src="' + escapeHtml(src) + '">' +
+      '<button type="button" class="del" data-delete-photo="' +
+        escapeHtml(photo.fileId) + '" aria-label="刪除照片">✕</button>' +
+      (photo.timeWarning
+        ? '<div class="warn">⚠ ' + escapeHtml(photo.timeWarning) + '</div>' : '') +
+      '</div>';
+  }).join('');
+  $('pt-photoGrid').querySelectorAll('[data-delete-photo]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      deletePhoto(btn.getAttribute('data-delete-photo'));
+    });
+  });
+  loadThumbnails(photos.map(function (p) { return p.fileId; }), renderPhotosQuiet);
+}
+
+function renderPhotosQuiet() {
+  var draft = currentDraft();
+  var photos = draft && draft.photos ? draft.photos : [];
+  var items = $('pt-photoGrid').querySelectorAll('.photo-item img');
+  photos.forEach(function (photo, index) {
+    if (items[index] && state.thumbnails[photo.fileId]) {
+      items[index].src = state.thumbnails[photo.fileId];
+    }
+  });
+}
+
+function loadThumbnails(fileIds, done) {
+  var missing = fileIds.filter(function (id) {
+    return id && state.thumbnails[id] === undefined && !state.thumbFailed[id];
+  });
+  if (missing.length === 0) { if (done) done(); return; }
+  apiCall('getPhotoThumbnailsBatch', [missing]).then(function (result) {
+    missing.forEach(function (id) {
+      if (result && result[id]) state.thumbnails[id] = result[id];
+      else state.thumbFailed[id] = true;
+    });
+    if (done) done();
+  }).catch(function () {
+    missing.forEach(function (id) { state.thumbFailed[id] = true; });
+    if (done) done();
+  });
+}
+
+/* ---------- 掃碼（頂層頁 html5-qrcode + postMessage；被擋則拍照 jsQR 解碼） ---------- */
+
+function parsePointIdFromScan(text) {
+  var raw = String(text || '').trim();
+  try {
+    var url = new URL(raw);
+    var id = url.searchParams.get('id');
+    if (id) return id.trim();
+  } catch (err) {
+    // 不是網址時往下比對代碼格式
+  }
+  var match = raw.match(/\bP\d+\b/i);
+  return match ? match[0].toUpperCase() : '';
+}
+
+function handleScannedText(text) {
+  var pointId = parsePointIdFromScan(text);
+  if (!pointId) {
+    toast('⚠ 無法辨識這個 QR Code，請確認是巡簽點位立牌');
+    return;
+  }
+  var exists = state.points.some(function (p) { return p.id === pointId; });
+  if (!exists) {
+    toast('⚠ 找不到點位 ' + pointId + '，可能立牌已停用');
+    return;
+  }
+  selectPoint(pointId);
+  toast('📍 已切換到 ' + pointId);
+}
+
+var qrScanner = null;
+function closeScanner() {
+  $('pt-scannerOverlay').classList.add('hidden');
+  if (qrScanner) {
+    var s = qrScanner;
+    qrScanner = null;
+    s.stop().catch(function () {});
+  }
+}
+function openScanner() {
+  if (!window.Html5Qrcode) {
+    $('pt-scanFallback').classList.remove('hidden');
+    toast('掃碼元件載入失敗，請改用下方「拍照辨識」');
+    return;
+  }
+  $('pt-scannerOverlay').classList.remove('hidden');
+  qrScanner = new Html5Qrcode('pt-scannerReader');
+  qrScanner.start({ facingMode: 'environment' }, { fps: 10, qrbox: 250 },
+    function (decodedText) {
+      closeScanner();
+      handleScannedText(decodedText);
+    }, function () {}
+  ).catch(function () {
+    closeScanner();
+    $('pt-scanFallback').classList.remove('hidden');
+    toast('相機開啟失敗，請允許相機權限，或改用下方「拍照辨識」');
+  });
+}
+
+function decodeQrFromPhoto(file) {
+  setBusy(true, '辨識 QR Code 中…');
+  var img = new Image();
+  var objectUrl = URL.createObjectURL(file);
+  img.onload = function () {
+    try {
+      var maxSide = 1600;
+      var scale = Math.min(1, maxSide / Math.max(img.naturalWidth, img.naturalHeight));
+      var canvas = document.createElement('canvas');
+      canvas.width = Math.round(img.naturalWidth * scale);
+      canvas.height = Math.round(img.naturalHeight * scale);
+      var ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      var imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      var result = window.jsQR
+        ? window.jsQR(imageData.data, canvas.width, canvas.height)
+        : null;
+      setBusy(false);
+      URL.revokeObjectURL(objectUrl);
+      if (result && result.data) handleScannedText(result.data);
+      else toast('⚠ 照片中找不到 QR Code，請靠近一點重拍');
+    } catch (err) {
+      setBusy(false);
+      URL.revokeObjectURL(objectUrl);
+      toast('⚠ QR Code 辨識失敗，請重試');
+    }
+  };
+  img.onerror = function () {
+    setBusy(false);
+    URL.revokeObjectURL(objectUrl);
+    toast('⚠ 照片讀取失敗，請重試');
+  };
+  img.src = objectUrl;
+}
+
+/* ---------- 拍照、浮水印、上傳 ---------- */
+
+function validateBeforePhoto() {
+  if (!currentPoint()) { toast('⚠ 請先掃描或選擇點位'); return false; }
+  var draft = currentDraft();
+  var count = draft && draft.photos ? draft.photos.length : 0;
+  if (count >= 5) { toast('⚠ 每個點位最多 5 張照片'); return false; }
+  if (state.editingStatus === '異常' && !$('pt-noteInput').value.trim()) {
+    toast('⚠ 狀態為異常時，請先填寫異常及備註再拍照');
+    $('pt-noteInput').focus();
+    return false;
+  }
+  return true;
+}
+
+function processPhotoFile(file) {
+  var point = currentPoint();
+  var correctedNow = serverNow();
+  var diffMinutes = Math.abs(correctedNow.getTime() - file.lastModified) / 60000;
+  var timeWarning = diffMinutes > 3
+    ? '照片時間與伺服器時間差約 ' + Math.round(diffMinutes) + ' 分鐘，請查核'
+    : '';
+
+  setBusy(true, '處理照片中…');
+  var img = new Image();
+  var objectUrl = URL.createObjectURL(file);
+  img.onload = function () {
+    try {
+      var maxWidth = 1000;
+      var scale = Math.min(1, maxWidth / img.naturalWidth);
+      var canvas = document.createElement('canvas');
+      canvas.width = Math.round(img.naturalWidth * scale);
+      canvas.height = Math.round(img.naturalHeight * scale);
+      var ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+      // 底部半透明黑條浮水印：巡簽人、地點、伺服器對時校正時間
+      var watermark = '巡簽人：' + state.patrolName + '｜地點：' + point.id + ' ' +
+        point.name + '｜' + formatDateTime(correctedNow);
+      var fontSize = Math.max(15, Math.round(canvas.width * 0.034));
+      ctx.font = 'bold ' + fontSize + 'px sans-serif';
+      while (ctx.measureText(watermark).width > canvas.width - 20 && fontSize > 11) {
+        fontSize -= 1;
+        ctx.font = 'bold ' + fontSize + 'px sans-serif';
+      }
+      var barHeight = fontSize + 18;
+      ctx.fillStyle = 'rgba(0,0,0,0.55)';
+      ctx.fillRect(0, canvas.height - barHeight, canvas.width, barHeight);
+      ctx.fillStyle = '#ffffff';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(watermark, 10, canvas.height - barHeight / 2);
+
+      var dataUrl = canvas.toDataURL('image/jpeg', 0.72);
+      URL.revokeObjectURL(objectUrl);
+      uploadPhoto(dataUrl, timeWarning);
+    } catch (err) {
+      setBusy(false);
+      URL.revokeObjectURL(objectUrl);
+      toast('⚠ 照片處理失敗，請重拍');
+    }
+  };
+  img.onerror = function () {
+    setBusy(false);
+    URL.revokeObjectURL(objectUrl);
+    toast('⚠ 照片讀取失敗，請重拍');
+  };
+  img.src = objectUrl;
+}
+
+function uploadPhoto(dataUrl, timeWarning) {
+  var point = currentPoint();
+  runServer('uploadDraftPhoto', [{
+    patrolName: state.patrolName,
+    pointId: point.id,
+    pointName: point.name,
+    base64Data: dataUrl,
+    timeWarning: timeWarning
+  }], function (result) {
+    var draft = currentDraft() || { status: state.editingStatus, note: '', photos: [] };
+    draft.photos = draft.photos || [];
+    draft.photos.push({
+      fileId: result.fileId,
+      uploadedAt: result.uploadedAt,
+      timeWarning: result.timeWarning || ''
+    });
+    state.drafts[point.id] = draft;
+    state.thumbnails[result.fileId] = dataUrl;
+    saveCurrentDraft(function () {
+      renderEditView();
+      toast('📸 照片已儲存（' + draft.photos.length + ' / 5）');
+    });
+  }, '上傳照片中…');
+}
+
+function deletePhoto(fileId) {
+  var point = currentPoint();
+  if (!point) return;
+  if (!window.confirm('確定要刪除這張照片嗎？')) return;
+  runServer('deleteDraftPhoto', [state.patrolName, point.id, fileId], function () {
+    var draft = currentDraft();
+    if (draft && draft.photos) {
+      draft.photos = draft.photos.filter(function (p) { return p.fileId !== fileId; });
+    }
+    delete state.thumbnails[fileId];
+    delete state.thumbFailed[fileId];
+    renderEditView();
+    toast('照片已刪除');
+  }, '刪除照片中…');
+}
+
+function saveCurrentDraft(onDone) {
+  var point = currentPoint();
+  var draft = currentDraft();
+  var photos = draft && draft.photos ? draft.photos : [];
+  if (state.editingStatus === '異常' && !$('pt-noteInput').value.trim()) {
+    toast('⚠ 狀態為異常時，必須填寫異常及備註');
+    return;
+  }
+  if (photos.length < 1) {
+    toast('⚠ 每個點位至少需要 1 張照片，請先拍照');
+    return;
+  }
+  runServer('savePointDraft', [{
+    patrolName: state.patrolName,
+    pointId: point.id,
+    status: state.editingStatus,
+    note: $('pt-noteInput').value.trim(),
+    photos: photos,
+    timeWarning: photos.map(function (p) { return p.timeWarning || ''; })
+      .filter(function (w) { return w; }).join('；')
+  }], function () {
+    state.drafts[point.id] = {
+      status: state.editingStatus,
+      note: $('pt-noteInput').value.trim(),
+      photos: photos
+    };
+    if (onDone) onDone();
+  }, '儲存中…');
+}
+
+/* ---------- 總檢視與送出 ---------- */
+
+function pointReviewState(point) {
+  var draft = state.drafts[point.id];
+  if (!isPointComplete(point.id)) {
+    return { missing: true, reason: '未完成巡簽' };
+  }
+  var failed = draft.photos.some(function (p) { return state.thumbFailed[p.fileId]; });
+  if (failed) {
+    return { missing: true, reason: '照片異常（縮圖讀取失敗）' };
+  }
+  return { missing: false, reason: '' };
+}
+
+function renderReview() {
+  var allPhotoIds = [];
+  state.points.forEach(function (point) {
+    var draft = state.drafts[point.id];
+    if (draft && draft.photos) {
+      draft.photos.forEach(function (p) { allPhotoIds.push(p.fileId); });
+    }
+  });
+  setBusy(true, '檢查照片中…');
+  loadThumbnails(allPhotoIds, function () {
+    setBusy(false);
+    var missingCount = 0;
+    $('pt-reviewList').innerHTML = state.points.map(function (point) {
+      var draft = state.drafts[point.id];
+      var review = pointReviewState(point);
+      if (review.missing) missingCount++;
+      var tag = review.missing
+        ? '<span class="tag tag-missing">缺漏</span>'
+        : (draft.status === '異常'
+          ? '<span class="tag tag-abnormal">異常</span>'
+          : '<span class="tag tag-normal">正常</span>');
+      var detail = review.missing
+        ? escapeHtml(review.reason)
+        : escapeHtml(draft.note || '（無備註）') + '　照片 ' + draft.photos.length + ' 張' +
+          (draft.timeWarning ? '<br>⚠ ' + escapeHtml(draft.timeWarning) : '');
+      return '<div class="review-item' + (review.missing ? ' missing' : '') + '">' +
+        '<div class="title">' + escapeHtml(point.id) + ' ' + escapeHtml(point.name) + tag + '</div>' +
+        '<div>' + detail + '</div></div>';
+    }).join('');
+    $('pt-reviewSummary').textContent = '共 ' + state.points.length + ' 個點位，' +
+      (missingCount > 0 ? '其中 ' + missingCount + ' 個缺漏（紅框）。' : '全部完成，可以送出。');
+    $('pt-missingCard').classList.toggle('hidden', missingCount === 0);
+    updateSubmitButton(missingCount);
+    $('pt-editView').classList.add('hidden');
+    $('pt-reviewView').classList.remove('hidden');
+    window.scrollTo({ top: 0 });
+  });
+}
+
+function missingCountNow() {
+  return state.points.filter(function (p) { return pointReviewState(p).missing; }).length;
+}
+
+function updateSubmitButton(missingCount) {
+  if (missingCount === undefined) missingCount = missingCountNow();
+  var ready = missingCount === 0 ||
+    ($('pt-missingConfirm').checked && $('pt-missingReasonInput').value.trim().length > 0);
+  $('pt-submitBtn').disabled = !ready;
+  $('pt-submitBtn').textContent = missingCount > 0
+    ? '📨 強制送出（含缺漏）' : '📨 送出巡簽紀錄';
+}
+
+function fetchClientIp() {
+  return new Promise(function (resolve) {
+    var done = false;
+    var timer = setTimeout(function () {
+      if (!done) { done = true; resolve('無法取得'); }
+    }, 3000);
+    try {
+      fetch('https://api.ipify.org?format=json')
+        .then(function (response) { return response.json(); })
+        .then(function (data) {
+          if (!done) {
+            done = true;
+            clearTimeout(timer);
+            resolve(data && data.ip ? String(data.ip) : '無法取得');
+          }
+        })
+        .catch(function () {
+          if (!done) { done = true; clearTimeout(timer); resolve('無法取得'); }
+        });
+    } catch (err) {
+      if (!done) { done = true; clearTimeout(timer); resolve('無法取得'); }
+    }
+  });
+}
+
+function submitReport() {
+  var missing = missingCountNow();
+  var missingReason = $('pt-missingReasonInput').value.trim();
+  if (missing > 0 && (!$('pt-missingConfirm').checked || !missingReason)) {
+    toast('⚠ 有缺漏時必須勾選確認並填寫缺漏原因');
+    return;
+  }
+  setBusy(true, '送出中，產生 PDF 需要一點時間…');
+  fetchClientIp().then(function (clientIp) {
+    apiCall('submitPatrolReport', [{
+        patrolName: state.patrolName,
+        clientIp: clientIp,
+        missingReason: missing > 0 ? missingReason : ''
+      }]).then(function (result) {
+        setBusy(false);
+        $('pt-reviewView').classList.add('hidden');
+        $('pt-doneView').classList.remove('hidden');
+        $('pt-doneStatus').textContent = result.statusTag;
+        $('pt-donePdf').textContent = result.pdfName;
+        $('pt-doneMail').textContent = result.mailStatus;
+        state.drafts = {};
+        state.thumbnails = {};
+        state.thumbFailed = {};
+        $('pt-missingConfirm').checked = false;
+        $('pt-missingReasonInput').value = '';
+        window.scrollTo({ top: 0 });
+      }).catch(function (error) {
+        setBusy(false);
+        toast('⚠ ' + (error && error.message ? error.message : '送出失敗，請重試'));
+      });
+  });
+}
+
+/* ---------- 事件綁定 ---------- */
+
+function bindEvents() {
+  $('pt-startBtn').addEventListener('click', function () {
+    var name = $('pt-nameInput').value.trim();
+    if (!name) { toast('⚠ 請輸入姓名'); $('pt-nameInput').focus(); return; }
+    state.patrolName = name;
+    try { localStorage.setItem('patrol_user_name', name); } catch (err) {}
+    loadInitData();
+  });
+  $('pt-nameInput').addEventListener('keydown', function (event) {
+    if (event.key === 'Enter') $('pt-startBtn').click();
+  });
+
+  $('pt-scanBtn').addEventListener('click', openScanner);
+  $('pt-scannerCloseBtn').addEventListener('click', closeScanner);
+  $('pt-scanPhotoBtn').addEventListener('click', function () { $('pt-qrPhotoInput').click(); });
+  $('pt-qrPhotoInput').addEventListener('change', function (event) {
+    var file = event.target.files && event.target.files[0];
+    event.target.value = '';
+    if (file) decodeQrFromPhoto(file);
+  });
+
+  $('pt-statusNormalBtn').addEventListener('click', function () {
+    state.editingStatus = '正常';
+    renderStatusButtons();
+  });
+  $('pt-statusAbnormalBtn').addEventListener('click', function () {
+    state.editingStatus = '異常';
+    renderStatusButtons();
+    $('pt-noteInput').focus();
+  });
+
+  $('pt-addPhotoBtn').addEventListener('click', function () {
+    if (validateBeforePhoto()) $('pt-cameraInput').click();
+  });
+  $('pt-cameraInput').addEventListener('change', function (event) {
+    var file = event.target.files && event.target.files[0];
+    event.target.value = '';
+    if (file && validateBeforePhoto()) processPhotoFile(file);
+  });
+
+  $('pt-savePointBtn').addEventListener('click', function () {
+    saveCurrentDraft(function () {
+      renderEditView();
+      toast('💾 本點已儲存');
+    });
+  });
+  $('pt-nextPointBtn').addEventListener('click', function () {
+    var index = state.points.findIndex(function (p) { return p.id === state.currentPointId; });
+    var next = null;
+    for (var i = 1; i <= state.points.length; i++) {
+      var candidate = state.points[(index + i) % state.points.length];
+      if (!isPointComplete(candidate.id)) { next = candidate; break; }
+    }
+    if (next) selectPoint(next.id);
+    else toast('✓ 所有點位都完成了，請前往總檢視送出');
+  });
+
+  $('pt-goReviewBtn').addEventListener('click', renderReview);
+  $('pt-backEditBtn').addEventListener('click', function () {
+    $('pt-reviewView').classList.add('hidden');
+    $('pt-editView').classList.remove('hidden');
+    renderEditView();
+  });
+  $('pt-missingConfirm').addEventListener('change', function () { updateSubmitButton(); });
+  $('pt-missingReasonInput').addEventListener('input', function () { updateSubmitButton(); });
+  $('pt-submitBtn').addEventListener('click', submitReport);
+  $('pt-newRoundBtn').addEventListener('click', loadInitData);
+}
+
+/* ---------- 啟動 ---------- */
+
+(function init() {
+  if (/Line\//i.test(navigator.userAgent)) {
+    $('pt-lineBanner').classList.remove('hidden');
+  }
+  bindEvents();
+  var savedName = '';
+  try { savedName = localStorage.getItem('patrol_user_name') || ''; } catch (err) {}
+  if (savedName) {
+    $('pt-nameInput').value = savedName;
+    state.patrolName = savedName;
+    loadInitData();
+  } else {
+    $('pt-nameInput').focus();
+  }
+})();
+
+})();
+</script>
+<script>
+(function () {
+if (!IS_ADMIN) return;
+
+var state = {
+  token: '',
+  points: [],
+  recentLogs: [],
+  webAppUrl: ''
+};
+
+function $(id) { return document.getElementById(id); }
+
+function escapeHtml(text) {
+  return String(text == null ? '' : text)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+var toastTimer = null;
+function toast(message) {
+  var el = $('ad-toast');
+  el.textContent = message;
+  el.classList.remove('hidden');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { el.classList.add('hidden'); }, 3400);
+}
+
+function setBusy(show, text) {
+  $('ad-busyText').textContent = text || '處理中…';
+  $('ad-busy').classList.toggle('hidden', !show);
+}
+
+function runServer(functionName, args, onSuccess, busyText, onFailure) {
+  setBusy(true, busyText);
+  apiCall(functionName, args).then(function (result) {
+    setBusy(false);
+    onSuccess(result);
+  }).catch(function (error) {
+    setBusy(false);
+    var message = error && error.message ? error.message : '操作失敗，請重試';
+    if (onFailure) onFailure(message);
+    else toast('⚠ ' + message);
+  });
+}
+
+function pointUrl(pointId) {
+  var base = $('ad-webAppUrlInput').value.trim() || state.webAppUrl;
+  if (!base) return '';
+  var separator = base.indexOf('?') >= 0 ? '&' : '?';
+  return base + separator + 'id=' + encodeURIComponent(pointId);
+}
+
+function renderQr(element, text, size) {
+  element.innerHTML = '';
+  if (!text) {
+    element.innerHTML = '<span class="hint">尚未取得部署網址</span>';
+    return;
+  }
+  new QRCode(element, {
+    text: text,
+    width: size,
+    height: size,
+    correctLevel: QRCode.CorrectLevel.M
+  });
+}
+
+/* ---------- 登入 ---------- */
+
+function showDashboard(show) {
+  $('ad-loginCard').classList.toggle('hidden', show);
+  $('ad-dashboard').classList.toggle('hidden', !show);
+  $('ad-logoutBtn').classList.toggle('hidden', !show);
+}
+
+function login() {
+  var account = $('ad-loginAccount').value.trim();
+  var password = $('ad-loginPassword').value;
+  if (!account || !password) { toast('⚠ 請輸入帳號與密碼'); return; }
+  runServer('adminLogin', [account, password], function (result) {
+    if (!result.success) { toast('⚠ ' + result.message); return; }
+    state.token = result.token;
+    try { sessionStorage.setItem('patrol_admin_token', state.token); } catch (err) {}
+    $('ad-loginPassword').value = '';
+    loadDashboard();
+  }, '登入中…');
+}
+
+function logout() {
+  state.token = '';
+  try { sessionStorage.removeItem('patrol_admin_token'); } catch (err) {}
+  showDashboard(false);
+}
+
+/* ---------- 資料載入與呈現 ---------- */
+
+function loadDashboard() {
+  runServer('getAdminDashboard', [state.token], function (data) {
+    state.points = data.points || [];
+    state.recentLogs = data.recentLogs || [];
+    state.webAppUrl = data.webAppUrl || '';
+    var savedUrl = '';
+    try { savedUrl = localStorage.getItem('patrol_frontend_url') || ''; } catch (err) {}
+    if (savedUrl.indexOf('script.google.com') >= 0) savedUrl = '';
+    $('ad-webAppUrlInput').value = savedUrl || (location.origin + location.pathname);
+    $('ad-notifyEmailsInput').value = data.settings.notifyEmails || '';
+    $('ad-retentionDaysInput').value = data.settings.retentionDays || 90;
+    $('ad-newAccountInput').value = '';
+    $('ad-newPasswordInput').value = '';
+    $('ad-newAccountInput').placeholder = '目前帳號：' + (data.settings.adminUser || 'admin');
+    showDashboard(true);
+    renderPoints();
+    renderLogs();
+  }, '載入後台資料…', function (message) {
+    toast('⚠ ' + message);
+    logout();
+  });
+}
+
+function renderPoints() {
+  $('ad-noPointsHint').classList.toggle('hidden', state.points.length > 0);
+  $('ad-pointList').innerHTML = state.points.map(function (point) {
+    return '<div class="point-card">' +
+      '<div class="pid">' + escapeHtml(point.id) + '</div>' +
+      '<div class="pname">' + escapeHtml(point.name) + '</div>' +
+      '<div class="qr-box" data-qr-for="' + escapeHtml(point.id) + '"></div>' +
+      '<div class="pnote">' + escapeHtml(point.note || '') + '</div>' +
+      '<div class="point-actions">' +
+        '<button type="button" class="btn-outline btn-small" data-edit-point="' +
+          escapeHtml(point.id) + '">✏️ 編輯</button>' +
+        '<button type="button" class="btn-danger btn-small" data-delete-point="' +
+          escapeHtml(point.id) + '">🗑 刪除</button>' +
+      '</div></div>';
+  }).join('');
+
+  state.points.forEach(function (point) {
+    var box = $('ad-pointList').querySelector('[data-qr-for="' + point.id + '"]');
+    if (box) renderQr(box, pointUrl(point.id), 170);
+  });
+  $('ad-pointList').querySelectorAll('[data-edit-point]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      startEditPoint(btn.getAttribute('data-edit-point'));
+    });
+  });
+  $('ad-pointList').querySelectorAll('[data-delete-point]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      deletePoint(btn.getAttribute('data-delete-point'));
+    });
+  });
+  renderPrintSigns();
+}
+
+function renderPrintSigns() {
+  $('ad-printArea').innerHTML = state.points.map(function (point) {
+    return '<div class="sign">' +
+      '<div class="sign-id">' + escapeHtml(point.id) + '</div>' +
+      '<div class="sign-name">' + escapeHtml(point.name) + '</div>' +
+      '<div class="sign-qr" data-sign-qr-for="' + escapeHtml(point.id) + '"></div>' +
+      (point.note
+        ? '<div class="sign-note">📌 ' + escapeHtml(point.note) + '</div>' : '') +
+      '<div class="sign-foot">請用手機掃描 QR Code 進行巡簽</div>' +
+      '</div>';
+  }).join('');
+  state.points.forEach(function (point) {
+    var box = $('ad-printArea').querySelector('[data-sign-qr-for="' + point.id + '"]');
+    if (box) renderQr(box, pointUrl(point.id), 300);
+  });
+}
+
+function statusTagClass(status) {
+  if (status === '正常') return 'tag-normal';
+  if (status === '異常' || status === '異常且缺漏') return 'tag-abnormal';
+  return 'tag-missing';
+}
+
+function renderLogs() {
+  $('ad-noLogsHint').classList.toggle('hidden', state.recentLogs.length > 0);
+  $('ad-logTableBody').innerHTML = state.recentLogs.map(function (log) {
+    var detail = [log.abnormalSummary, log.missingReason]
+      .filter(function (s) { return s; }).join('；');
+    return '<tr>' +
+      '<td>' + escapeHtml(log.submittedAt) + '</td>' +
+      '<td>' + escapeHtml(log.patrolName) + '</td>' +
+      '<td><span class="tag ' + statusTagClass(log.status) + '">' +
+        escapeHtml(log.status) + '</span></td>' +
+      '<td>' + log.completedCount + ' / ' + log.totalCount + '</td>' +
+      '<td>' + escapeHtml(detail || '—') + '</td>' +
+      '<td>' + escapeHtml(log.clientIp || '—') + '</td>' +
+      '<td>' + (log.pdfFileId
+        ? '<button type="button" class="btn-outline btn-small" data-download-pdf="' +
+          escapeHtml(log.pdfFileId) + '">⬇ PDF</button>'
+        : '—') + '</td>' +
+      '</tr>';
+  }).join('');
+  $('ad-logTableBody').querySelectorAll('[data-download-pdf]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      downloadPdf(btn.getAttribute('data-download-pdf'));
+    });
+  });
+}
+
+/* ---------- 點位 CRUD ---------- */
+
+function resetPointForm() {
+  $('ad-pointIdInput').value = '';
+  $('ad-pointNameInput').value = '';
+  $('ad-pointNoteInput').value = '';
+  $('ad-savePointBtn').textContent = '➕ 新增點位';
+  $('ad-cancelEditBtn').classList.add('hidden');
+}
+
+function startEditPoint(pointId) {
+  var point = state.points.filter(function (p) { return p.id === pointId; })[0];
+  if (!point) return;
+  $('ad-pointIdInput').value = point.id;
+  $('ad-pointNameInput').value = point.name;
+  $('ad-pointNoteInput').value = point.note || '';
+  $('ad-savePointBtn').textContent = '💾 儲存修改（' + point.id + '）';
+  $('ad-cancelEditBtn').classList.remove('hidden');
+  $('ad-pointNameInput').focus();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function savePoint() {
+  var name = $('ad-pointNameInput').value.trim();
+  if (!name) { toast('⚠ 請輸入地點名稱'); $('ad-pointNameInput').focus(); return; }
+  runServer('savePoint', [state.token, {
+    id: $('ad-pointIdInput').value.trim(),
+    name: name,
+    note: $('ad-pointNoteInput').value.trim()
+  }], function (result) {
+    toast('✅ 點位 ' + result.id + ' 已儲存');
+    resetPointForm();
+    loadDashboard();
+  }, '儲存點位中…');
+}
+
+function deletePoint(pointId) {
+  var point = state.points.filter(function (p) { return p.id === pointId; })[0];
+  var label = point ? point.id + ' ' + point.name : pointId;
+  if (!window.confirm('確定要刪除點位「' + label + '」嗎？牆上的 QR 立牌也會失效。')) return;
+  runServer('deletePoint', [state.token, pointId], function () {
+    toast('🗑 點位已刪除');
+    resetPointForm();
+    loadDashboard();
+  }, '刪除點位中…');
+}
+
+/* ---------- PDF 下載與設定 ---------- */
+
+function downloadPdf(fileId) {
+  runServer('downloadPdfBase64', [state.token, fileId], function (result) {
+    var binary = atob(result.base64);
+    var bytes = new Uint8Array(binary.length);
+    for (var i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+    var blob = new Blob([bytes], { type: result.mimeType || 'application/pdf' });
+    var url = URL.createObjectURL(blob);
+    var link = document.createElement('a');
+    link.href = url;
+    link.download = result.fileName || '巡簽紀錄.pdf';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+  }, '下載 PDF 中…');
+}
+
+function saveSettings() {
+  var days = parseInt($('ad-retentionDaysInput').value, 10);
+  if (isNaN(days) || days < 15) {
+    toast('⚠ PDF 保留天數最低 15 天');
+    $('ad-retentionDaysInput').focus();
+    return;
+  }
+  runServer('updateSettings', [state.token, {
+    notifyEmails: $('ad-notifyEmailsInput').value.trim(),
+    retentionDays: days,
+    newAccount: $('ad-newAccountInput').value.trim(),
+    newPassword: $('ad-newPasswordInput').value
+  }], function () {
+    toast('✅ 設定已儲存');
+    loadDashboard();
+  }, '儲存設定中…');
+}
+
+/* ---------- 事件綁定與啟動 ---------- */
+
+function bindEvents() {
+  $('ad-loginBtn').addEventListener('click', login);
+  $('ad-loginPassword').addEventListener('keydown', function (event) {
+    if (event.key === 'Enter') login();
+  });
+  $('ad-logoutBtn').addEventListener('click', logout);
+  $('ad-savePointBtn').addEventListener('click', savePoint);
+  $('ad-cancelEditBtn').addEventListener('click', resetPointForm);
+  $('ad-printSignsBtn').addEventListener('click', function () {
+    if (state.points.length === 0) { toast('⚠ 尚無點位可列印'); return; }
+    if (!$('ad-webAppUrlInput').value.trim()) {
+      toast('⚠ 尚未取得部署網址，QR Code 無法產生');
+      return;
+    }
+    renderPrintSigns();
+    window.print();
+  });
+  $('ad-webAppUrlInput').addEventListener('change', function () {
+    try {
+      localStorage.setItem('patrol_frontend_url', $('ad-webAppUrlInput').value.trim());
+    } catch (err) {}
+    renderPoints();
+  });
+  $('ad-saveSettingsBtn').addEventListener('click', saveSettings);
+  $('ad-refreshBtn').addEventListener('click', loadDashboard);
+}
+
+(function init() {
+  bindEvents();
+  var savedToken = '';
+  try { savedToken = sessionStorage.getItem('patrol_admin_token') || ''; } catch (err) {}
+  if (savedToken) {
+    state.token = savedToken;
+    loadDashboard();
+  } else {
+    $('ad-loginAccount').focus();
+  }
+})();
+
+})();
+</script>
+</body>
+</html>
