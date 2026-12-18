@@ -259,6 +259,93 @@
 /* 後台：首次設定提醒橫幅（信箱未設定/初始密碼） */
 #adminApp .setup-banner { background:#fff3cd; border:3px solid #e6a700; color:#7a5200;
   border-radius:14px; padding:16px 18px; margin-bottom:16px; font-weight:800; font-size:17px; line-height:1.6; }
+
+/* ===== 17項改版樣式：頁籤/捲軸/資訊面板/查詢/處置/結果預覽 ===== */
+.scroll-box { max-height: 46vh; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+#patrolApp .point-grid { max-height: 30vh; overflow-y: auto; padding: 2px; }
+#patrolApp .point-chip.unresolved { border-color:#d64545; box-shadow: inset 0 0 0 1px #d64545; }
+#patrolApp .unresolved-mark { color:#b02a2a; font-weight:800; font-size:13px; }
+#patrolApp .common-list { max-height: 26vh; overflow-y:auto; margin:0; padding-left:22px; }
+#patrolApp .common-list li { margin:6px 0; white-space:pre-wrap; word-break:break-word; }
+#patrolApp .reminder-box { background:#fff5f5; border:2px solid #d64545; border-radius:12px; padding:12px; margin:12px 0; }
+#patrolApp .reminder-box h3 { margin:0 0 8px; color:#b02a2a; font-size:18px; }
+#patrolApp .reminder-events { max-height:32vh; overflow-y:auto; background:#fff; border:1px solid #f0c9c9; border-radius:10px; padding:10px 12px; }
+#patrolApp .reminder-events .ev { padding:8px 0; border-bottom:1px solid #f3e2e2; white-space:pre-wrap; word-break:break-word; }
+#patrolApp .reminder-events .ev:last-child { border-bottom:none; }
+#patrolApp .ev-meta { color:#43566a; font-weight:800; font-size:15px; }
+#patrolApp .disposition-option { display:flex; gap:10px; align-items:flex-start; background:#fff; border:2px solid #d7e1ec; border-radius:12px; padding:12px; margin:8px 0; font-weight:700; cursor:pointer; }
+#patrolApp .disposition-option input { width:24px; height:24px; flex:none; margin-top:2px; }
+#patrolApp .disposition-option.selected { border-color:#155e9c; background:#e3eef8; }
+#patrolApp #pt-dispositionNoteInput { margin:4px 0 8px; }
+#patrolApp .result-text { max-height:52vh; overflow-y:auto; }
+#patrolApp .result-tabs { display:flex; gap:10px; margin:14px 0 10px; }
+#patrolApp .result-tab { flex:1; background:#e3eef8; color:#155e9c; }
+#patrolApp .result-tab.active { background:#155e9c; color:#fff; }
+#patrolApp #pt-resultPdfFrame { width:100%; height:58vh; border:1px solid #d7e1ec; border-radius:10px; background:#fff; }
+#patrolApp #pt-reviewList { max-height:56vh; overflow-y:auto; }
+.modal-overlay { position:fixed; inset:0; background:rgba(15,30,45,.6); z-index:80; display:flex; align-items:center; justify-content:center; padding:16px; }
+.modal-overlay.hidden { display:none !important; }
+.modal-box { background:#fff; border-radius:16px; padding:18px; width:100%; max-width:640px; max-height:88vh; display:flex; flex-direction:column; box-shadow:0 10px 34px rgba(0,0,0,.35); }
+.modal-box h2 { margin:0 0 10px; font-size:20px; }
+.modal-scroll { overflow-y:auto; max-height:56vh; }
+.modal-box textarea.modal-text { width:100%; min-height:44vh; max-height:56vh; overflow-y:auto; font-size:16px; padding:12px; border:2px solid #c3d0dd; border-radius:10px; font-family:inherit; white-space:pre-wrap; }
+.modal-actions { display:flex; gap:10px; margin-top:12px; flex-wrap:wrap; }
+.modal-actions > button { flex:1; }
+#adminApp .admin-tabs { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px; align-items:stretch; }
+#adminApp .admin-tab { flex:1 1 18%; background:#e3eef8; color:#155e9c; padding:12px 6px; min-height:52px; font-size:16px; }
+#adminApp .admin-tab.active { background:#155e9c; color:#fff; }
+#adminApp .admin-tab-refresh { flex:0 0 auto; background:#fff; color:#155e9c; border:2px solid #155e9c; }
+#adminApp input[type="date"] { width:100%; font-size:16px; padding:11px 12px; border:2px solid #c3d0dd; border-radius:10px; background:#fff; color:inherit; font-family:inherit; }
+#adminApp .search-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px 12px; }
+#adminApp .search-grid label.field { margin-top:4px; }
+#adminApp .record-list { max-height:58vh; overflow-y:auto; -webkit-overflow-scrolling:touch; padding-right:2px; }
+#adminApp .record-item { border:2px solid #d7e1ec; border-radius:12px; padding:12px; margin-bottom:10px; }
+#adminApp .record-head { display:flex; gap:10px; align-items:flex-start; }
+#adminApp .record-head input[type="checkbox"] { width:24px; height:24px; flex:none; margin-top:2px; }
+#adminApp .record-title { font-weight:800; font-size:17px; flex:1; word-break:break-word; }
+#adminApp .record-meta { color:#43566a; margin:6px 0 0 34px; white-space:pre-wrap; word-break:break-word; }
+#adminApp .record-actions { display:flex; gap:8px; flex-wrap:wrap; margin:10px 0 0 34px; }
+#adminApp .pager { display:flex; align-items:center; justify-content:center; gap:14px; margin:12px 0; font-weight:800; }
+#adminApp .overview-top { display:flex; gap:18px; align-items:center; flex-wrap:wrap; }
+#adminApp .donut { width:190px; height:190px; border-radius:50%; flex:none; display:flex; align-items:center; justify-content:center; margin:0 auto; }
+#adminApp .donut-inner { width:118px; height:118px; border-radius:50%; background:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
+#adminApp .donut-pct { font-size:32px; font-weight:900; color:#155e9c; line-height:1.1; }
+#adminApp .overview-kv { flex:1; min-width:230px; }
+#adminApp .overview-kv .kv-row { display:flex; justify-content:space-between; gap:14px; padding:8px 0; border-bottom:1px solid #e1e9f2; }
+#adminApp .overview-kv .kv-row b { text-align:right; }
+#adminApp .stat-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:14px; }
+#adminApp .stat-box { border:2px solid #d7e1ec; border-radius:12px; padding:14px; }
+#adminApp .stat-box .stat-label { color:#5a6b7a; font-weight:700; }
+#adminApp .stat-box .stat-value { font-size:28px; font-weight:900; color:#155e9c; }
+#adminApp .capacity-warning { background:#fff3cd; border:3px solid #e6a700; color:#7a5200; border-radius:12px; padding:14px; font-weight:800; margin-bottom:14px; white-space:pre-wrap; }
+#adminApp .unresolved-list { max-height:40vh; overflow-y:auto; }
+#adminApp .unresolved-item { padding:10px 0; border-bottom:1px solid #e1e9f2; white-space:pre-wrap; word-break:break-word; }
+#adminApp .unresolved-item:last-child { border-bottom:none; }
+#adminApp .point-list { max-height:72vh; overflow-y:auto; padding:2px; }
+#adminApp #ad-emailList, #adminApp #ad-commonList { max-height:36vh; overflow-y:auto; padding-right:2px; }
+#adminApp #ad-batchRows { max-height:56vh; overflow-y:auto; padding-right:2px; }
+#adminApp .common-row { display:flex; gap:10px; align-items:flex-start; margin-bottom:8px; }
+#adminApp .common-row textarea { flex:1; min-height:52px; }
+#adminApp .tag-unresolved { background:#fde8e8; color:#b02a2a; }
+#adminApp .tag-recovered { background:#e2f4e9; color:#14663a; }
+/* 電腦版：同版型，只放大文字/方框/內容寬（項目10） */
+@media (min-width: 900px) {
+  #patrolApp { font-size:19px; }
+  #patrolApp main { max-width:840px; padding:22px; }
+  #patrolApp header h1 { font-size:27px; }
+  #patrolApp .card { padding:22px; }
+  #patrolApp .card h2 { font-size:22px; }
+  #patrolApp button { font-size:20px; min-height:62px; }
+  #patrolApp input[type="text"], #patrolApp textarea { font-size:20px; padding:16px; }
+  #adminApp { font-size:18px; }
+  #adminApp main { max-width:1180px; padding:22px; }
+  #adminApp header h1 { font-size:27px; }
+  #adminApp .card { padding:24px; }
+  #adminApp .card h2 { font-size:22px; }
+  #adminApp button { font-size:18px; min-height:54px; }
+  #adminApp .admin-tab { font-size:19px; min-height:60px; }
+  #adminApp input[type="text"], #adminApp input[type="password"], #adminApp input[type="number"], #adminApp input[type="date"], #adminApp textarea { font-size:18px; padding:14px; }
+}
 </style>
 </head>
 <body>
@@ -293,6 +380,11 @@
 
   <!-- 巡簽編輯 -->
   <section id="pt-editView" class="hidden">
+    <!-- 共通指令（項目11）：管理者後台統一下達，有指令才顯示，捲軸不截斷 -->
+    <div class="card hidden" id="pt-commonCard">
+      <h2>📋 共通指令</h2>
+      <ol class="common-list" id="pt-commonList"></ol>
+    </div>
     <div class="card">
       <h2>📍 巡查點位 <span class="hint" id="pt-progressText"></span></h2>
       <div class="point-grid" id="pt-pointGrid"></div>
@@ -309,11 +401,37 @@
     <div class="card" id="pt-pointCard">
       <h2 id="pt-pointTitle">請先掃描或選擇點位</h2>
       <div id="pt-pointNote" class="note-box hidden"></div>
+      <div class="btn-row" style="margin:8px 0">
+        <button class="btn-outline" id="pt-abnormalHistoryBtn" type="button">🗂 異常紀錄（點擊才查詢）</button>
+      </div>
 
+      <!-- 未恢復異常提醒＋本次處置（項目3）：選到未恢復點位才查詢顯示 -->
+      <div id="pt-reminderBox" class="reminder-box hidden">
+        <h3>⚠ 上一班異常提醒（尚未恢復）</h3>
+        <div class="reminder-events" id="pt-reminderEvents">查詢中…</div>
+        <label class="field">本次處置（逐項核對後選擇，未選不可儲存本點）</label>
+        <label class="disposition-option" data-disposition-option="已恢復正常">
+          <input type="radio" name="pt-disposition" value="已恢復正常">
+          <span>已恢復正常（逐項核對確認已改善）</span>
+        </label>
+        <label class="disposition-option" data-disposition-option="尚未恢復，無新增異常">
+          <input type="radio" name="pt-disposition" value="尚未恢復，無新增異常">
+          <span>尚未恢復，無新增異常</span>
+        </label>
+        <label class="disposition-option" data-disposition-option="其他特殊狀況">
+          <input type="radio" name="pt-disposition" value="其他特殊狀況">
+          <span>其他特殊狀況</span>
+        </label>
+        <input type="text" id="pt-dispositionNoteInput" class="hidden"
+          placeholder="其他特殊狀況補充說明（必填）">
+      </div>
+
+      <div id="pt-statusWrap">
       <label class="field">巡查狀態</label>
       <div class="status-row">
         <button class="status-btn" id="pt-statusNormalBtn" type="button">✅ 正常</button>
         <button class="status-btn" id="pt-statusAbnormalBtn" type="button">⚠️ 異常</button>
+      </div>
       </div>
 
       <label class="field" for="pt-noteInput">異常及備註 <span id="pt-noteRequired" class="hidden" style="color:#b02a2a">（異常必填）</span></label>
@@ -367,11 +485,17 @@
     <div class="kv"><b>整體狀態：</b><span id="pt-doneStatus"></span></div>
     <div class="kv"><b>PDF 檔名：</b><span id="pt-donePdf"></span></div>
     <div class="kv"><b>通知信：</b><span id="pt-doneMail"></span></div>
-    <label class="field">巡查結果（與通知信相同）</label>
+    <label class="field">巡查結果預覽（文字與通知信相同；PDF 點頁籤才載入）</label>
     <pre class="result-text" id="pt-resultText"></pre>
+    <iframe id="pt-resultPdfFrame" class="hidden" title="巡簽 PDF 預覽"></iframe>
+    <p class="hint hidden" id="pt-resultPdfHint">PDF 預覽載入中…若瀏覽器無法內嵌顯示，請按下方分享 PDF 下載查看。</p>
+    <!-- 文字/PDF 切換列在分享鈕上方，分享鈕一顆依頁籤分享（項目15） -->
+    <div class="result-tabs">
+      <button class="result-tab active" id="pt-resultTextTab" type="button">文字</button>
+      <button class="result-tab" id="pt-resultPdfTab" type="button">PDF</button>
+    </div>
     <div class="btn-row">
-      <button class="btn-primary" id="pt-shareTextBtn" type="button">📤 分享文字結果</button>
-      <button class="btn-outline" id="pt-sharePdfBtn" type="button">📄 分享 PDF</button>
+      <button class="btn-primary" id="pt-shareBtn" type="button">📤 分享文字</button>
     </div>
     <div class="btn-row">
       <button class="btn-primary" id="pt-newRoundBtn" type="button">開始新一趟巡簽</button>
@@ -388,6 +512,17 @@
 <div id="pt-busy" class="hidden"><div class="box" id="pt-busyText">處理中…</div></div>
 <div id="pt-toast" class="hidden"></div>
 
+
+<!-- 歷史異常 modal（點擊異常紀錄才查詢，捲軸顯示近N筆） -->
+<div id="pt-historyModal" class="modal-overlay hidden">
+  <div class="modal-box">
+    <h2 id="pt-historyTitle">🗂 異常紀錄</h2>
+    <div class="modal-scroll" id="pt-historyList">查詢中…</div>
+    <div class="modal-actions">
+      <button class="btn-outline" id="pt-historyCloseBtn" type="button">關閉</button>
+    </div>
+  </div>
+</div>
 
 <div id="pt-scannerOverlay" class="hidden" style="position:fixed;inset:0;background:rgba(10,20,30,.92);z-index:70;padding:20px;overflow:auto">
   <h2 style="color:#fff;text-align:center">📷 對準點位 QR Code</h2>
@@ -432,12 +567,51 @@
 
   <div id="ad-dashboard" class="hidden">
     <div id="ad-setupBanner" class="setup-banner hidden"></div>
+    <!-- 五頁籤：點頁籤或左右滑切頁；頁籤懶載入，切到才呼叫 API（項目6/13） -->
+    <nav class="admin-tabs" id="ad-tabs">
+      <button type="button" class="admin-tab active" data-admin-tab="overview">資訊面板</button>
+      <button type="button" class="admin-tab" data-admin-tab="points">點位管理</button>
+      <button type="button" class="admin-tab" data-admin-tab="records">巡簽紀錄</button>
+      <button type="button" class="admin-tab" data-admin-tab="abnormal">異常紀錄</button>
+      <button type="button" class="admin-tab" data-admin-tab="settings">系統設定</button>
+      <button type="button" class="admin-tab-refresh" id="ad-refreshTabBtn" title="重新整理本頁">🔄</button>
+    </nav>
+    <p class="hint" style="margin:-6px 0 12px">可點頁籤，也可左右滑切換頁面。</p>
+
+    <!-- 資訊面板（項目8）：容量圓餅圖＋基本資料＋未恢復清單 -->
+    <section class="card" id="ad-tab-overview">
+      <h2>📊 資訊面板</h2>
+      <div id="ad-capacityWarning" class="capacity-warning hidden"></div>
+      <div class="overview-top">
+        <div class="donut" id="ad-donut" style="background:conic-gradient(#e67e22 0%, #d7e3f0 0)">
+          <div class="donut-inner">
+            <div class="donut-pct" id="ad-donutPct">—</div>
+            <div class="hint">已使用</div>
+          </div>
+        </div>
+        <div class="overview-kv">
+          <div class="kv-row"><span>容量上限</span><b id="ad-ovLimit">—</b></div>
+          <div class="kv-row"><span>已使用</span><b id="ad-ovUsed">—</b></div>
+          <div class="kv-row"><span>剩餘</span><b id="ad-ovRemain">—</b></div>
+          <div class="kv-row"><span>保留天數</span><b id="ad-ovRetention">—</b></div>
+        </div>
+      </div>
+      <div class="stat-grid">
+        <div class="stat-box"><div class="stat-label">目前點位</div><div class="stat-value" id="ad-ovPoints">—</div></div>
+        <div class="stat-box"><div class="stat-label">已巡簽</div><div class="stat-value" id="ad-ovPatrolDays">—</div></div>
+        <div class="stat-box"><div class="stat-label">異常未恢復</div><div class="stat-value" id="ad-ovUnresolved">—</div></div>
+        <div class="stat-box"><div class="stat-label">已有紀錄</div><div class="stat-value" id="ad-ovRecordDays">—</div></div>
+      </div>
+      <h2 style="margin-top:18px;color:#b02a2a">⚠ 異常未恢復清單</h2>
+      <div class="unresolved-list" id="ad-unresolvedList"><p class="hint">載入中…</p></div>
+    </section>
+
     <!-- 點位管理 -->
-    <section class="card">
+    <section class="card hidden" id="ad-tab-points">
       <h2>📍 巡查點位</h2>
       <label class="field" for="ad-webAppUrlInput">巡簽網址（QR Code 會連到這裡）</label>
       <input type="text" id="ad-webAppUrlInput" placeholder="前端巡簽網站網址（自動帶入本頁網址）">
-      <p class="hint">QR Code 只帶點位代碼（?id=P01），日後修改地點名稱或注意事項，
+      <p class="hint">QR Code 只帶點位編號（?id=CGIB0001；舊編號 P01 仍可解析），日後修改地點名稱或注意事項，
         不需要重印牆上的立牌。</p>
 
       <!-- 編輯既有點位（按點位卡片「編輯」才出現） -->
@@ -470,28 +644,68 @@
       <p class="hint hidden" id="ad-noPointsHint">尚無點位，請先在上方新增第一個點位。</p>
     </section>
 
-    <!-- 近 15 天紀錄 -->
-    <section class="card">
-      <h2>🗂 近 15 天巡簽紀錄</h2>
-      <div class="btn-row" style="margin:0 0 10px">
-        <button class="btn-danger btn-small" id="ad-deleteLogsBtn" type="button">🗑 刪除勾選紀錄</button>
+    <!-- 巡簽紀錄（項目2/9）：進頁顯示近10天（browse，每10天一頁），查詢每10筆一頁 -->
+    <section class="card hidden" id="ad-tab-records">
+      <h2>🗂 巡簽紀錄</h2>
+      <p class="hint" id="ad-recordsHint">進頁先顯示近 10 天；查詢條件皆可留空、任一即可查，多條件同時符合（AND）。</p>
+      <div class="search-grid">
+        <div><label class="field" for="ad-recFrom">起始日期</label>
+          <input type="date" id="ad-recFrom"></div>
+        <div><label class="field" for="ad-recTo">結束日期</label>
+          <input type="date" id="ad-recTo"></div>
+        <div><label class="field" for="ad-recPerson">巡簽人關鍵字</label>
+          <input type="text" id="ad-recPerson" placeholder="例如：王"></div>
+        <div><label class="field" for="ad-recPoint">巡簽點編號</label>
+          <input type="text" id="ad-recPoint" placeholder="例如：CGIB0001"></div>
       </div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>勾選</th><th>送出時間</th><th>巡簽人員</th><th>狀態</th><th>點數</th>
-              <th>異常摘要／缺漏原因</th><th>IP</th><th>PDF</th><th>刪除</th>
-            </tr>
-          </thead>
-          <tbody id="ad-logTableBody"></tbody>
-        </table>
+      <div class="btn-row">
+        <button class="btn-primary" id="ad-recSearchBtn" type="button" style="flex:1">🔍 查詢</button>
+        <button class="btn-outline" id="ad-recClearBtn" type="button" style="flex:1">清除條件（回近10天）</button>
       </div>
-      <p class="hint hidden" id="ad-noLogsHint">近 15 天尚無巡簽紀錄。</p>
+      <div style="height:12px"></div>
+      <div class="record-list" id="ad-recordList"><p class="hint">尚未載入。</p></div>
+      <div class="pager">
+        <button class="btn-outline btn-small" id="ad-recPrevBtn" type="button">‹ 上一頁</button>
+        <span id="ad-recPageInfo">第 1 / 1 頁</span>
+        <button class="btn-outline btn-small" id="ad-recNextBtn" type="button">下一頁 ›</button>
+      </div>
+      <div class="btn-row" style="margin:0">
+        <button class="btn-danger" id="ad-deleteLogsBtn" type="button" style="flex:1">🗑 刪除勾選紀錄</button>
+      </div>
+    </section>
+
+    <!-- 異常紀錄（項目5）：永久保存含已刪除點位；進頁空白，查詢才撈，每10筆一頁 -->
+    <section class="card hidden" id="ad-tab-abnormal">
+      <h2>⚠️ 異常紀錄</h2>
+      <p class="hint">永久保存，不受保留天數清理，含已刪除點位。請至少填一項查詢條件再按查詢（多條件 AND）。</p>
+      <div class="search-grid">
+        <div><label class="field" for="ad-abFrom">起始日期</label>
+          <input type="date" id="ad-abFrom"></div>
+        <div><label class="field" for="ad-abTo">結束日期</label>
+          <input type="date" id="ad-abTo"></div>
+        <div><label class="field" for="ad-abPerson">巡簽人關鍵字</label>
+          <input type="text" id="ad-abPerson" placeholder="例如：王"></div>
+        <div><label class="field" for="ad-abPoint">巡簽點編號</label>
+          <input type="text" id="ad-abPoint" placeholder="例如：CGIB0001"></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn-primary" id="ad-abSearchBtn" type="button" style="flex:1">🔍 查詢</button>
+        <button class="btn-outline" id="ad-abClearBtn" type="button" style="flex:1">清除條件</button>
+      </div>
+      <div style="height:12px"></div>
+      <div class="record-list" id="ad-abnormalList"><p class="hint">尚未查詢，請填條件後按「查詢」。</p></div>
+      <div class="pager">
+        <button class="btn-outline btn-small" id="ad-abPrevBtn" type="button">‹ 上一頁</button>
+        <span id="ad-abPageInfo">第 1 / 1 頁</span>
+        <button class="btn-outline btn-small" id="ad-abNextBtn" type="button">下一頁 ›</button>
+      </div>
+      <div class="btn-row" style="margin:0">
+        <button class="btn-danger" id="ad-deleteAbnormalBtn" type="button" style="flex:1">🗑 刪除勾選紀錄（雙重確認）</button>
+      </div>
     </section>
 
     <!-- 系統設定 -->
-    <section class="card">
+    <section class="card hidden" id="ad-tab-settings">
       <h2>⚙️ 系統設定</h2>
       <label class="field">巡簽結果通知信箱（已設定的才會列出）</label>
       <p class="hint">巡簽完成後的結果通知（PDF）寄到這些信箱；忘記密碼等系統信一律寄管理者信箱，不寄這裡。</p>
@@ -507,12 +721,32 @@
       </div>
       <p class="hint">巡簽完成時會寄送結果通知 PDF 到這些信箱。免費 Gmail 每日上限 100 收件人次。</p>
 
+      <label class="field" for="ad-managerEmailInput">管理者信箱（忘記密碼等系統信寄這裡）</label>
+      <input type="text" id="ad-managerEmailInput" placeholder="manager@example.com">
+      <p class="hint">系統信（忘記密碼）寄管理者信箱；巡簽結果通知寄上方通知信箱，兩者分開。</p>
+
       <label class="field" for="ad-managerInfoInput">管理者資訊（顯示在巡簽頁下方）</label>
       <input type="text" id="ad-managerInfoInput" placeholder="例如：系統問題聯絡：秘書室 分機 xxxxxx">
       <p class="hint">換承辦人改這裡就好，不用重印巡簽牌；請勿填個人手機。</p>
 
-      <label class="field" for="ad-retentionDaysInput">PDF 保留天數（最低 15）</label>
+      <label class="field" for="ad-retentionDaysInput">PDF 保留天數（預設 365，最低 15）</label>
       <input type="number" id="ad-retentionDaysInput" min="15" step="1">
+      <p class="hint">超過保留天數的巡簽 PDF 自動清除（循環覆寫）；異常紀錄永久保存不受影響。</p>
+
+      <label class="field">共通指令（巡簽頁顯示，管理者統一下達）</label>
+      <div id="ad-commonList"></div>
+      <p class="hint hidden" id="ad-noCommonHint">尚未設定共通指令。</p>
+      <div class="btn-row" style="margin-top:6px">
+        <button class="btn-outline btn-small" id="ad-addCommonBtn" type="button">＋ 新增一條共通指令</button>
+      </div>
+      <p class="hint">在欄位內直接修改文字、按刪除移除該條；改完請按下方「儲存設定」才生效。</p>
+
+      <label class="field" for="ad-historyLimitInput">巡簽者頁面歷史異常顯示筆數（預設 10，上限 50）</label>
+      <input type="number" id="ad-historyLimitInput" min="1" max="50" step="1">
+
+      <label class="field" for="ad-capacityGbInput">容量上限（GB，預設 10）</label>
+      <input type="number" id="ad-capacityGbInput" min="1" step="1">
+      <p class="hint">資訊面板圓餅圖以上限計算使用比例，接近上限會提前警告。</p>
 
       <label class="field" for="ad-newAccountInput">管理帳號（留空不變更）</label>
       <input type="text" id="ad-newAccountInput" autocomplete="username">
@@ -527,6 +761,20 @@
     </section>
   </div>
 </main>
+
+<!-- 分享文字 modal：捲軸＋全選＋複製全部＋分享 -->
+<div id="ad-textModal" class="modal-overlay hidden">
+  <div class="modal-box">
+    <h2>📄 巡查文字紀錄</h2>
+    <textarea class="modal-text" id="ad-textModalArea" readonly></textarea>
+    <div class="modal-actions">
+      <button class="btn-outline" id="ad-textSelectBtn" type="button">全選</button>
+      <button class="btn-outline" id="ad-textCopyBtn" type="button">複製全部</button>
+      <button class="btn-primary" id="ad-textShareBtn" type="button">分享</button>
+      <button class="btn-outline" id="ad-textCloseBtn" type="button">關閉</button>
+    </div>
+  </div>
+</div>
 
 <div id="ad-printArea"></div>
 <div id="ad-busy" class="hidden"><div class="box" id="ad-busyText">處理中…</div></div>
@@ -556,7 +804,42 @@ function apiCall(action, args) {
 }
 
 /* 最後更新日期（項目11）：每次改版同步更新這裡與 Code.gs 的 LAST_UPDATED */
-var LAST_UPDATED = '2026-12-17';
+var LAST_UPDATED = '2026-12-18';
+
+/* ===== 民國年＋24小時制（項目4）：前端所有日期顯示一律民國年含年份 =====
+ * 後端若已回民國年字串（含「年」）原樣顯示；西元日期字串/Date 轉民國年。 */
+function rocPad(n) { return (n < 10 ? '0' : '') + n; }
+function formatRocDateTime(value, withSeconds) {
+  if (value == null || value === '') return '—';
+  if (typeof value === 'string' && value.indexOf('年') >= 0) return value;
+  var d = null;
+  if (value instanceof Date) d = value;
+  else {
+    var m = String(value).match(/(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})(?:[ T](\d{1,2}):(\d{2})(?::(\d{2}))?)?/);
+    if (m) {
+      d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]),
+        Number(m[4] || 0), Number(m[5] || 0), Number(m[6] || 0));
+      if (!m[4]) return (d.getFullYear() - 1911) + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日';
+    } else {
+      d = new Date(value);
+      if (isNaN(d.getTime())) return String(value);
+    }
+  }
+  var base = (d.getFullYear() - 1911) + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日' +
+    ' ' + rocPad(d.getHours()) + ':' + rocPad(d.getMinutes());
+  return withSeconds ? base + ':' + rocPad(d.getSeconds()) : base;
+}
+function formatRocDate(value) {
+  if (value == null || value === '') return '—';
+  if (typeof value === 'string' && value.indexOf('年') >= 0) {
+    return value.replace(/\s+\d{1,2}:\d{2}(:\d{2})?$/, '');
+  }
+  var m = String(value).match(/(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})/);
+  if (m) return (Number(m[1]) - 1911) + '年' + Number(m[2]) + '月' + Number(m[3]) + '日';
+  var d = value instanceof Date ? value : new Date(value);
+  if (isNaN(d.getTime())) return String(value);
+  return (d.getFullYear() - 1911) + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日';
+}
 
 /* ===== TIP 泡泡（項目18）：按鈕旁 ⓘ 點按跳出說明、再點消失 =====
  * 用法：在按鈕後放 <button class="tip-btn" data-tip="說明文字">ⓘ</button>，
@@ -570,8 +853,10 @@ var TIP_MAP = {
   'pt-nextPointBtn': '跳到下一個尚未完成的點位。',
   'pt-goReviewBtn': '檢查全部點位完成狀況，確認後送出巡簽紀錄。',
   'pt-submitBtn': '送出後產生 PDF 並寄通知信；有缺漏時須勾選確認並填缺漏原因。',
-  'pt-shareTextBtn': '用手機系統分享把巡查結果文字傳到 LINE 等 App；不支援時自動複製文字。',
-  'pt-sharePdfBtn': '用手機系統分享把巡簽 PDF 檔案傳出去；不支援時自動下載 PDF。',
+  'pt-shareBtn': '依目前頁籤分享：文字頁分享結果文字、PDF 頁分享 PDF 檔案；不支援時自動複製文字或下載 PDF。',
+  'pt-resultTextTab': '預覽巡查結果文字（與通知信相同），可上下捲動。',
+  'pt-resultPdfTab': '預覽巡簽 PDF；點此頁籤才向後端取得 PDF，不預先載入。',
+  'pt-abnormalHistoryBtn': '查詢本點位歷次異常紀錄（點擊才查詢，顯示近設定筆數）。',
   'pt-torchBtn': '昏暗處開啟手機補光燈照亮 QR Code（僅部分裝置支援）。',
   'ad-loginBtn': '登入管理後台設定點位、信箱與查看紀錄。',
   'ad-forgotBtn': '系統信：把目前管理密碼寄到管理者信箱（巡簽帳號本身；10 分鐘僅寄一次），不寄巡簽結果通知信箱。登入後請立即更改密碼。',
@@ -579,10 +864,24 @@ var TIP_MAP = {
   'ad-submitBatchBtn': '把上方所有列一次送出建立點位，編號自動產生。',
   'ad-batchPrintBtn': '勾選點位卡片後輸出 A4 PDF，一頁固定 4 張，沿虛線切割護貝。',
   'ad-deleteLogsBtn': '刪除勾選的巡簽紀錄，紀錄列與 PDF 一起刪（PDF 移回收桶）。',
+  'ad-refreshTabBtn': '重新整理目前頁籤資料（強制重新查詢）。',
+  'ad-recSearchBtn': '依日期區間、巡簽人關鍵字、巡簽點編號查詢（至少填一項，多條件 AND），每10筆一頁。',
+  'ad-recClearBtn': '清除查詢條件，回到近10天瀏覽（每10天一頁）。',
+  'ad-abSearchBtn': '查詢異常紀錄（至少填一項，多條件 AND），每10筆一頁，含已刪除點位。',
+  'ad-abClearBtn': '清除異常紀錄查詢條件。',
+  'ad-deleteAbnormalBtn': '刪除勾選的異常紀錄，需雙重確認才會真的刪除。',
+  'ad-addCommonBtn': '新增一條共通指令欄位；填好後按下方「儲存設定」才會顯示在巡簽頁。',
+  'ad-recPrevBtn': '上一頁巡簽紀錄。', 'ad-recNextBtn': '下一頁巡簽紀錄。',
+  'ad-abPrevBtn': '上一頁異常紀錄。', 'ad-abNextBtn': '下一頁異常紀錄。',
+  'ad-textSelectBtn': '全選文字紀錄，方便手動複製。',
+  'ad-textCopyBtn': '複製全部文字紀錄。',
+  'ad-textShareBtn': '用系統分享把文字紀錄傳到 LINE 等 App；不支援時自動複製。',
+  'ad-textCloseBtn': '關閉文字紀錄視窗。',
+  'pt-historyCloseBtn': '關閉異常紀錄視窗。',
   'ad-deleteEmailsBtn': '刪除勾選的巡簽結果通知信箱（單筆或多筆）；至少保留一個，巡簽結果通知要寄到這裡。',
   'ad-addEmailBtn': '新增一個巡簽結果通知信箱，巡簽完成後結果通知 PDF 會寄到這裡（系統信寄管理者信箱）。',
-  'ad-saveSettingsBtn': '儲存保留天數、管理者資訊與帳號密碼變更。',
-  'ad-refreshBtn': '重新載入後台資料（點位、紀錄、設定）。',
+  'ad-saveSettingsBtn': '儲存有變更的設定（信箱、管理者資訊、共通指令、保留天數、歷史異常筆數、容量上限、帳號密碼）。',
+  'ad-refreshBtn': '重新載入後台資料並強制重新查詢目前頁籤。',
   'ad-copyHandoverBtn': '複製完整 AI 交接文件，貼給接手者的 AI 即可維護本系統（需登入後台）。',
   'ad-logoutBtn': '登出管理後台。'
 };
@@ -627,7 +926,7 @@ var TIP_MAP = {
   });
 })();
 
-/* ===== 路由：?page=admin 管理後台，?id=P01 巡簽點位 ===== */
+/* ===== 路由：?page=admin 管理後台，?id=CGIB0001 巡簽點位（舊 P01 仍可解析） ===== */
 var IS_ADMIN = new URLSearchParams(location.search).get('page') === 'admin';
 document.title = IS_ADMIN
   ? '海巡署偵防分署廳舍巡簽系統管理後台'
@@ -652,6 +951,11 @@ var state = {
   editingStatus: '正常',
   entryMethods: {},    // pointId -> '掃描 QR' | '手動選擇（未掃 QR）'（項目8）
   managerInfo: '',     // 後台設定的管理者資訊（項目7）
+  commonInstructions: [], // 共通指令（項目11，管理者統一下達）
+  unresolvedPointIds: [], // 未恢復異常點位編號（項目3標記）
+  reminderCache: {},   // pointId -> getPointAbnormalReminder 結果（避免重撈）
+  disposition: '',     // 目前點位本次處置（未恢復點位三選一）
+  resultTab: 'text',   // 結果頁預覽頁籤 text|pdf（項目15）
   lastResult: null     // 送出結果 {resultText, pdfFileId, pdfName}，分享用（項目3/4）
 };
 var ENTRY_QR = '掃描 QR';
@@ -688,9 +992,12 @@ function setBusy(show, text) {
 function serverNow() { return new Date(Date.now() + state.serverOffsetMs); }
 
 function formatDateTime(date) {
-  function pad(n) { return (n < 10 ? '0' : '') + n; }
-  return date.getFullYear() + '-' + pad(date.getMonth() + 1) + '-' + pad(date.getDate()) +
-    ' ' + pad(date.getHours()) + ':' + pad(date.getMinutes()) + ':' + pad(date.getSeconds());
+  // 浮水印時間：民國年含年份＋24小時制（項目4）
+  return formatRocDateTime(date, true);
+}
+
+function isUnresolved(pointId) {
+  return state.unresolvedPointIds.indexOf(pointId) >= 0;
 }
 
 function currentPoint() {
@@ -709,6 +1016,14 @@ function isPointComplete(pointId) {
   if (!draft) return false;
   if (draft.status !== '正常' && draft.status !== '異常') return false;
   if (!draft.photos || draft.photos.length < 1) return false;
+  if (isUnresolved(pointId)) {
+    // 未恢復點位必須選處置；其他特殊狀況須填補充說明（項目3）
+    if (!draft.disposition) return false;
+    if (draft.disposition === '其他特殊狀況' &&
+        !String(draft.dispositionNote || '').trim()) return false;
+    // 尚未恢復／其他特殊狀況已由處置說明，不再強制異常備註
+    return true;
+  }
   if (draft.status === '異常' && !String(draft.note || '').trim()) return false;
   return true;
 }
@@ -736,12 +1051,20 @@ function loadInitData() {
       state.drafts[draft.pointId] = draft;
     });
     if (data.currentPointId) state.currentPointId = data.currentPointId;
+    state.commonInstructions = data.commonInstructions || [];
+    state.unresolvedPointIds = data.unresolvedPointIds || [];
+    state.reminderCache = {};
+    renderCommonInstructions();
     state.managerInfo = data.managerInfo || '';
     $('pt-managerInfo').textContent = state.managerInfo;
     $('pt-managerInfo').classList.toggle('hidden', !state.managerInfo);
-    // 由 QR 網址（?id=）進入的點位記為掃描 QR；無參數自動選的點位記為手動選擇
-    if (INITIAL_POINT_ID && state.points.some(function (pt) { return pt.id === INITIAL_POINT_ID; })) {
-      state.entryMethods[INITIAL_POINT_ID] = ENTRY_QR;
+    // 由 QR 網址（?id=）進入的點位記為掃描 QR（舊編號已由後端 currentPointId 解析成 CGIB）；
+    // 無參數自動選的點位記為手動選擇
+    if (INITIAL_POINT_ID && currentPoint()) {
+      state.entryMethods[state.currentPointId] = ENTRY_QR;
+    }
+    if (!INITIAL_POINT_ID && currentPoint() && !state.drafts[state.currentPointId]) {
+      state.entryMethods[state.currentPointId] = ENTRY_MANUAL;
     }
     if (!currentPoint() && state.points.length > 0) {
       var firstIncomplete = state.points.filter(function (p) {
@@ -764,6 +1087,115 @@ function loadInitData() {
   }, '載入巡簽資料…');
 }
 
+function renderCommonInstructions() {
+  var list = state.commonInstructions || [];
+  $('pt-commonCard').classList.toggle('hidden', list.length === 0);
+  $('pt-commonList').innerHTML = list.map(function (text) {
+    return '<li>' + escapeHtml(text) + '</li>';
+  }).join('');
+}
+
+/* 異常事件列 HTML（提醒/歷史共用）：含民國年時間與巡簽人員，捲軸不截斷 */
+function abnormalEventHtml(ev, label) {
+  var meta = formatRocDateTime(ev.occurredAt || ev.firstAt || '') +
+    (ev.patrolName || ev.firstPerson ? '　' + escapeHtml(ev.patrolName || ev.firstPerson) : '');
+  var type = label || ev.eventType || '';
+  var content = ev.content || ev.firstContent || '';
+  var extra = '';
+  if (ev.status) extra += '（' + escapeHtml(abnormalStatusText(ev.status)) + '）';
+  if (ev.recoveredAt) extra += '<br>恢復：' + formatRocDateTime(ev.recoveredAt) +
+    (ev.recoveredBy ? '　' + escapeHtml(ev.recoveredBy) : '');
+  if (ev.durationText) extra += '<br>持續：' + escapeHtml(ev.durationText);
+  return '<div class="ev"><div class="ev-meta">' + escapeHtml(meta) + '</div>' +
+    (type ? escapeHtml(type) + '：' : '') + escapeHtml(content) + extra + '</div>';
+}
+function abnormalStatusText(status) {
+  if (status === 'unresolved' || status === 'open' || status === '未恢復') return '未恢復';
+  if (status === 'recovered' || status === 'closed' || status === '已恢復') return '已恢復';
+  return String(status || '');
+}
+
+/* 選到未恢復點位才呼叫 getPointAbnormalReminder（快取避免重撈，項目3/13） */
+function loadReminder(pointId) {
+  var box = $('pt-reminderEvents');
+  function render(data) {
+    if (state.currentPointId !== pointId) return;
+    if (!data || !data.unresolved) {
+      // 後端判定已無未恢復異常：移除標記，回到一般正常/異常
+      state.unresolvedPointIds = state.unresolvedPointIds.filter(function (id) {
+        return id !== pointId;
+      });
+      $('pt-reminderBox').classList.add('hidden');
+      $('pt-statusWrap').classList.remove('hidden');
+      renderPointGrid();
+      return;
+    }
+    var html = abnormalEventHtml({
+      occurredAt: data.firstAt, patrolName: data.firstPerson, content: data.firstContent
+    }, '第一次異常');
+    (data.events || []).forEach(function (ev) {
+      // 避免與第一次異常重複列出
+      if (ev.content === data.firstContent && ev.patrolName === data.firstPerson &&
+          String(ev.occurredAt) === String(data.firstAt)) return;
+      html += abnormalEventHtml(ev, ev.eventType || '補充');
+    });
+    box.innerHTML = html;
+  }
+  if (state.reminderCache[pointId]) { render(state.reminderCache[pointId]); return; }
+  box.textContent = '查詢上一班異常中…';
+  apiCall('getPointAbnormalReminder', [pointId]).then(function (data) {
+    state.reminderCache[pointId] = data;
+    render(data);
+  }).catch(function (error) {
+    if (state.currentPointId !== pointId) return;
+    box.textContent = '⚠ 異常提醒查詢失敗（' +
+      (error && error.message ? error.message : '請重試') +
+      '），請仍依下方三選一選擇本次處置。';
+  });
+}
+
+function renderDisposition() {
+  var radios = document.querySelectorAll('input[name="pt-disposition"]');
+  radios.forEach(function (radio) { radio.checked = radio.value === state.disposition; });
+  document.querySelectorAll('[data-disposition-option]').forEach(function (label) {
+    label.classList.toggle('selected',
+      label.getAttribute('data-disposition-option') === state.disposition);
+  });
+  $('pt-dispositionNoteInput').classList.toggle('hidden',
+    state.disposition !== '其他特殊狀況');
+}
+
+/* 處置決定狀態：已恢復正常=正常，其餘兩者=異常（項目3） */
+function applyDisposition(value) {
+  state.disposition = value;
+  if (value === '已恢復正常') state.editingStatus = '正常';
+  else if (value) state.editingStatus = '異常';
+  renderDisposition();
+  renderStatusButtons();
+}
+
+/* 異常紀錄按鈕：點擊才呼叫 getPointAbnormalHistory，不預載（項目3-補充4） */
+function openAbnormalHistory() {
+  var point = currentPoint();
+  if (!point) { toast('⚠ 請先掃描或選擇點位'); return; }
+  $('pt-historyTitle').textContent = '🗂 ' + point.id + ' ' + point.name + ' 異常紀錄';
+  $('pt-historyList').textContent = '查詢中…';
+  $('pt-historyModal').classList.remove('hidden');
+  apiCall('getPointAbnormalHistory', [point.id]).then(function (data) {
+    var items = (data && data.items) || [];
+    if (data && data.limit) {
+      $('pt-historyTitle').textContent = '🗂 ' + point.id + ' ' + point.name +
+        ' 異常紀錄（近 ' + data.limit + ' 筆）';
+    }
+    $('pt-historyList').innerHTML = items.length
+      ? items.map(function (ev) { return abnormalEventHtml(ev); }).join('')
+      : '<p class="hint">本點位尚無異常紀錄。</p>';
+  }).catch(function (error) {
+    $('pt-historyList').textContent = '⚠ 查詢失敗：' +
+      (error && error.message ? error.message : '請重試');
+  });
+}
+
 function renderEditView() {
   renderPointGrid();
   var point = currentPoint();
@@ -771,6 +1203,7 @@ function renderEditView() {
   if (!point) {
     $('pt-pointTitle').textContent = '請先掃描或選擇點位';
     $('pt-pointNote').classList.add('hidden');
+    $('pt-reminderBox').classList.add('hidden');
     return;
   }
   $('pt-pointTitle').textContent = point.id + '　' + point.name;
@@ -782,6 +1215,18 @@ function renderEditView() {
   }
   state.editingStatus = draft && draft.status ? draft.status : '正常';
   $('pt-noteInput').value = draft ? (draft.note || '') : '';
+  state.disposition = draft && draft.disposition ? draft.disposition : '';
+  $('pt-dispositionNoteInput').value = draft ? (draft.dispositionNote || '') : '';
+  if (isUnresolved(point.id)) {
+    $('pt-reminderBox').classList.remove('hidden');
+    $('pt-statusWrap').classList.add('hidden'); // 狀態由處置決定，不另選正常/異常
+    if (state.disposition) applyDisposition(state.disposition);
+    else renderDisposition();
+    loadReminder(point.id);
+  } else {
+    $('pt-reminderBox').classList.add('hidden');
+    $('pt-statusWrap').classList.remove('hidden');
+  }
   renderStatusButtons();
   renderPhotos();
 }
@@ -799,9 +1244,12 @@ function renderPointGrid() {
       else { icon = '✓'; cls += ' done-normal'; }
     }
     if (point.id === state.currentPointId) cls += ' current';
+    var unresolved = isUnresolved(point.id);
+    if (unresolved) cls += ' unresolved';
     return '<button type="button" class="' + cls + '" data-point-id="' +
       escapeHtml(point.id) + '">' + icon + ' ' + escapeHtml(point.id) + ' ' +
-      escapeHtml(point.name) + '</button>';
+      escapeHtml(point.name) +
+      (unresolved ? ' <span class="unresolved-mark">⚠未恢復</span>' : '') + '</button>';
   }).join('');
   var chips = $('pt-pointGrid').querySelectorAll('[data-point-id]');
   chips.forEach(function (chip) {
@@ -823,7 +1271,9 @@ function renderStatusButtons() {
     (state.editingStatus === '正常' ? ' selected-normal' : '');
   $('pt-statusAbnormalBtn').className = 'status-btn' +
     (state.editingStatus === '異常' ? ' selected-abnormal' : '');
-  $('pt-noteRequired').classList.toggle('hidden', state.editingStatus !== '異常');
+  var noteRequired = state.editingStatus === '異常' &&
+    !(isUnresolved(state.currentPointId) && state.disposition);
+  $('pt-noteRequired').classList.toggle('hidden', !noteRequired);
 }
 
 function renderPhotos() {
@@ -888,7 +1338,8 @@ function parsePointIdFromScan(text) {
   } catch (err) {
     // 不是網址時往下比對代碼格式
   }
-  var match = raw.match(/\bP\d+\b/i);
+  // 接受新編號 CGIB0001 與舊編號 P01（項目12）
+  var match = raw.match(/\bCGIB\d{4}\b/i) || raw.match(/\bP\d+\b/i);
   return match ? match[0].toUpperCase() : '';
 }
 
@@ -898,11 +1349,20 @@ function handleScannedText(text) {
     toast('⚠ 無法辨識這個 QR Code，請確認是巡簽點位立牌');
     return;
   }
-  var exists = state.points.some(function (p) { return p.id === pointId; });
-  if (!exists) {
+  var found = state.points.filter(function (pt) {
+    return pt.id === pointId || pt.oldId === pointId ||
+      pt.legacyId === pointId || pt.previousId === pointId;
+  })[0];
+  if (!found && /^P\d+$/.test(pointId)) {
+    // 舊牌 P01 對應新編號 CGIB0001（序號相同）；進頁時後端 currentPointId 亦會解析
+    var cgib = 'CGIB' + ('0000' + parseInt(pointId.slice(1), 10)).slice(-4);
+    found = state.points.filter(function (pt) { return pt.id === cgib; })[0];
+  }
+  if (!found) {
     toast('⚠ 找不到點位 ' + pointId + '，可能立牌已停用');
     return;
   }
+  pointId = found.id;
   selectPoint(pointId, ENTRY_QR);
   toast('📍 已切換到 ' + pointId);
 }
@@ -997,7 +1457,18 @@ function validateBeforePhoto() {
   var draft = currentDraft();
   var count = draft && draft.photos ? draft.photos.length : 0;
   if (count >= 5) { toast('⚠ 每個點位最多 5 張照片'); return false; }
-  if (state.editingStatus === '異常' && !$('pt-noteInput').value.trim()) {
+  if (isUnresolved(state.currentPointId) && !state.disposition) {
+    toast('⚠ 本點位有未恢復異常，請先選擇本次處置再拍照');
+    return false;
+  }
+  if (state.disposition === '其他特殊狀況' &&
+      !$('pt-dispositionNoteInput').value.trim()) {
+    toast('⚠ 請填寫其他特殊狀況補充說明');
+    $('pt-dispositionNoteInput').focus();
+    return false;
+  }
+  if (state.editingStatus === '異常' && !state.disposition &&
+      !$('pt-noteInput').value.trim()) {
     toast('⚠ 狀態為異常時，請先填寫異常及備註再拍照');
     $('pt-noteInput').focus();
     return false;
@@ -1068,7 +1539,7 @@ function uploadPhoto(dataUrl, timeWarning) {
     base64Data: dataUrl,
     timeWarning: timeWarning
   }], function (result) {
-    var draft = currentDraft() || { status: state.editingStatus, note: '', photos: [] };
+    var draft = currentDraft() || { status: state.editingStatus, note: '', photos: [], disposition: state.disposition, dispositionNote: $('pt-dispositionNoteInput').value.trim() };
     draft.photos = draft.photos || [];
     draft.photos.push({
       fileId: result.fileId,
@@ -1104,7 +1575,18 @@ function saveCurrentDraft(onDone) {
   var point = currentPoint();
   var draft = currentDraft();
   var photos = draft && draft.photos ? draft.photos : [];
-  if (state.editingStatus === '異常' && !$('pt-noteInput').value.trim()) {
+  if (isUnresolved(point.id) && !state.disposition) {
+    toast('⚠ 本點位有未恢復異常，請先選擇本次處置（已恢復／尚未恢復／其他）');
+    return;
+  }
+  if (state.disposition === '其他特殊狀況' &&
+      !$('pt-dispositionNoteInput').value.trim()) {
+    toast('⚠ 請填寫其他特殊狀況補充說明');
+    $('pt-dispositionNoteInput').focus();
+    return;
+  }
+  if (state.editingStatus === '異常' && !state.disposition &&
+      !$('pt-noteInput').value.trim()) {
     toast('⚠ 狀態為異常時，必須填寫異常及備註');
     return;
   }
@@ -1119,6 +1601,9 @@ function saveCurrentDraft(onDone) {
     note: $('pt-noteInput').value.trim(),
     photos: photos,
     entryMethod: entryMethodFor(point.id),
+    disposition: isUnresolved(point.id) ? state.disposition : '',
+    dispositionNote: isUnresolved(point.id)
+      ? $('pt-dispositionNoteInput').value.trim() : '',
     timeWarning: photos.map(function (p) { return p.timeWarning || ''; })
       .filter(function (w) { return w; }).join('；')
   }], function () {
@@ -1126,7 +1611,10 @@ function saveCurrentDraft(onDone) {
       status: state.editingStatus,
       note: $('pt-noteInput').value.trim(),
       photos: photos,
-      entryMethod: entryMethodFor(point.id)
+      entryMethod: entryMethodFor(point.id),
+      disposition: isUnresolved(point.id) ? state.disposition : '',
+      dispositionNote: isUnresolved(point.id)
+        ? $('pt-dispositionNoteInput').value.trim() : ''
     };
     if (onDone) onDone();
   }, '儲存中…');
@@ -1170,7 +1658,10 @@ function renderReview() {
           : '<span class="tag tag-normal">正常</span>');
       var detail = review.missing
         ? escapeHtml(review.reason)
-        : escapeHtml(draft.note || '（無備註）') + '　照片 ' + draft.photos.length + ' 張' +
+        : escapeHtml(draft.note || '（無備註）') +
+          (draft.disposition ? '<br>處置：' + escapeHtml(draft.disposition) +
+            (draft.dispositionNote ? '（' + escapeHtml(draft.dispositionNote) + '）' : '') : '') +
+          '　照片 ' + draft.photos.length + ' 張' +
           (entryMethodFor(point.id) === ENTRY_MANUAL ? '<br>✋ 手動選擇（未掃 QR）' : '') +
           (draft.timeWarning ? '<br>⚠ ' + escapeHtml(draft.timeWarning) : '');
       return '<div class="review-item' + (review.missing ? ' missing' : '') + '">' +
@@ -1247,6 +1738,7 @@ function submitReport() {
         $('pt-doneMail').textContent = result.mailStatus;
         state.lastResult = result;
         $('pt-resultText').textContent = result.resultText || '';
+        switchResultTab('text'); // PDF 不預載，點 PDF 頁籤才撈（項目15）
         state.drafts = {};
         state.entryMethods = {}; // 新一趟重新判定掃 QR／手動選擇
         state.thumbnails = {};
@@ -1290,11 +1782,19 @@ function shareResultText() {
     });
   } else copyTextFallback(text);
 }
+function fetchResultPdf() {
+  var result = state.lastResult;
+  if (result && result._pdfData) return Promise.resolve(result._pdfData);
+  return apiCall('getSubmittedPdfBase64', [result.pdfFileId]).then(function (data) {
+    result._pdfData = data;
+    return data;
+  });
+}
 function shareResultPdf() {
   var result = state.lastResult;
   if (!result || !result.pdfFileId) { toast('⚠ 尚無 PDF 可分享'); return; }
   setBusy(true, '取得 PDF 中…');
-  apiCall('getSubmittedPdfBase64', [result.pdfFileId]).then(function (data) {
+  fetchResultPdf().then(function (data) {
     setBusy(false);
     var binary = atob(data.base64);
     var bytes = new Uint8Array(binary.length);
@@ -1326,6 +1826,41 @@ function downloadBlob(blob, fileName) {
   link.click();
   link.remove();
   setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+}
+
+/* 結果頁文字/PDF 預覽頁籤＋一顆分享鈕依頁籤分享（項目15） */
+function switchResultTab(tab) {
+  state.resultTab = tab;
+  $('pt-resultTextTab').classList.toggle('active', tab === 'text');
+  $('pt-resultPdfTab').classList.toggle('active', tab === 'pdf');
+  $('pt-resultText').classList.toggle('hidden', tab !== 'text');
+  $('pt-resultPdfFrame').classList.toggle('hidden', tab !== 'pdf');
+  $('pt-shareBtn').textContent = tab === 'pdf' ? '📄 分享 PDF' : '📤 分享文字';
+  if (tab !== 'pdf') { $('pt-resultPdfHint').classList.add('hidden'); return; }
+  var result = state.lastResult;
+  if (!result || !result.pdfFileId) {
+    $('pt-resultPdfHint').textContent = '⚠ 尚無 PDF 可預覽';
+    $('pt-resultPdfHint').classList.remove('hidden');
+    return;
+  }
+  if (result._pdfData) { showResultPdfPreview(result._pdfData); return; }
+  $('pt-resultPdfFrame').src = 'about:blank';
+  $('pt-resultPdfHint').textContent = 'PDF 預覽載入中…';
+  $('pt-resultPdfHint').classList.remove('hidden');
+  fetchResultPdf().then(function (data) {
+    if (state.resultTab === 'pdf') showResultPdfPreview(data);
+  }).catch(function (error) {
+    $('pt-resultPdfHint').textContent = '⚠ PDF 預覽載入失敗：' +
+      (error && error.message ? error.message : '請重試');
+    $('pt-resultPdfHint').classList.remove('hidden');
+  });
+}
+function showResultPdfPreview(data) {
+  $('pt-resultPdfFrame').src =
+    'data:' + (data.mimeType || 'application/pdf') + ';base64,' + data.base64;
+  $('pt-resultPdfHint').textContent =
+    '若瀏覽器無法內嵌顯示 PDF，請按下方分享 PDF 下載查看。';
+  $('pt-resultPdfHint').classList.remove('hidden');
 }
 
 /* ---------- 事件綁定 ---------- */
@@ -1406,8 +1941,18 @@ function bindEvents() {
   $('pt-missingConfirm').addEventListener('change', function () { updateSubmitButton(); });
   $('pt-missingReasonInput').addEventListener('input', function () { updateSubmitButton(); });
   $('pt-submitBtn').addEventListener('click', submitReport);
-  $('pt-shareTextBtn').addEventListener('click', shareResultText);
-  $('pt-sharePdfBtn').addEventListener('click', shareResultPdf);
+  $('pt-resultTextTab').addEventListener('click', function () { switchResultTab('text'); });
+  $('pt-resultPdfTab').addEventListener('click', function () { switchResultTab('pdf'); });
+  $('pt-shareBtn').addEventListener('click', function () {
+    if (state.resultTab === 'pdf') shareResultPdf(); else shareResultText();
+  });
+  $('pt-abnormalHistoryBtn').addEventListener('click', openAbnormalHistory);
+  $('pt-historyCloseBtn').addEventListener('click', function () {
+    $('pt-historyModal').classList.add('hidden');
+  });
+  document.querySelectorAll('input[name="pt-disposition"]').forEach(function (radio) {
+    radio.addEventListener('change', function () { applyDisposition(radio.value); });
+  });
   $('pt-newRoundBtn').addEventListener('click', loadInitData);
 }
 
@@ -1438,11 +1983,19 @@ if (!IS_ADMIN) return;
 var state = {
   token: '',
   points: [],
-  recentLogs: [],
   webAppUrl: '',
   emails: [],            // 巡簽結果通知信箱列表（項目17），儲存時組分號字串
-  isDefaultPassword: false, // 密碼仍為初始 123456（後端 getAdminDashboard 回報）
-  placardCanvases: {}    // pointId -> canvas，預覽/下載/批次列印共用同一張（項目1/15）
+  isDefaultPassword: false, // 密碼仍為初始密碼（後端 getAdminDashboard 回報，前端不放密碼）
+  placardCanvases: {},   // pointId -> canvas，預覽/下載/批次列印共用同一張（項目1/15）
+  currentTab: 'overview',
+  tabLoaded: {},         // 頁籤懶載入旗標：已載入不重撈，重新整理強制（項目13）
+  overview: null,        // getAdminOverview 結果
+  settingsSnapshot: null,// 設定快照，儲存只傳變更欄位（項目13）
+  commonInstructions: [],// 共通指令編輯中列表（項目11）
+  records: { mode: 'browse', page: 1, totalPages: 1, total: 0, items: [], query: null },
+  abnormal: { page: 1, totalPages: 1, total: 0, items: [], query: null, searched: false },
+  textModalText: '',     // 分享文字 modal 目前文字
+  pointsDirty: false     // 點位卡片待重繪（切到點位管理才產生巡簽牌）
 };
 
 function $(id) { return document.getElementById(id); }
@@ -1519,14 +2072,91 @@ function login() {
     state.token = result.token;
     try { sessionStorage.setItem('patrol_admin_token', state.token); } catch (err) {}
     $('ad-loginPassword').value = '';
-    loadDashboard();
+    loadDashboard(true);
   }, '登入中…');
 }
 
 function logout() {
   state.token = '';
   try { sessionStorage.removeItem('patrol_admin_token'); } catch (err) {}
+  state.tabLoaded = {};
+  state.overview = null;
+  state.records = { mode: 'browse', page: 1, totalPages: 1, total: 0, items: [], query: null };
+  state.abnormal = { page: 1, totalPages: 1, total: 0, items: [], query: null, searched: false };
   showDashboard(false);
+}
+
+/* ---------- 五頁籤＋左右滑＋懶載入（項目6/13） ---------- */
+var ADMIN_TABS = ['overview', 'points', 'records', 'abnormal', 'settings'];
+function switchAdminTab(tab) {
+  if (ADMIN_TABS.indexOf(tab) < 0) tab = 'overview';
+  state.currentTab = tab;
+  document.querySelectorAll('[data-admin-tab]').forEach(function (btn) {
+    btn.classList.toggle('active', btn.getAttribute('data-admin-tab') === tab);
+  });
+  ADMIN_TABS.forEach(function (name) {
+    $('ad-tab-' + name).classList.toggle('hidden', name !== tab);
+  });
+  loadTabIfNeeded(tab, false);
+}
+function loadTabIfNeeded(tab, force) {
+  if (tab === 'points' && state.pointsDirty && state.currentTab === 'points') {
+    state.pointsDirty = false;
+    state.tabLoaded.points = true;
+    renderPoints();
+    return;
+  }
+  if (!force && state.tabLoaded[tab]) return; // 已載入不重撈
+  if (tab === 'overview') loadOverview();
+  else if (tab === 'records') loadRecords(state.records.page);
+  else if (tab === 'abnormal') {
+    if (state.abnormal.searched) loadAbnormal(state.abnormal.page);
+    else state.tabLoaded.abnormal = true; // 進頁空白不撈，查詢才撈（項目9-補充5）
+  }
+  else if (tab === 'points') {
+    state.tabLoaded.points = true;
+    if (state.pointsDirty) { state.pointsDirty = false; renderPoints(); }
+  }
+  // settings 資料來自 getAdminDashboard，不另呼叫 API
+  else state.tabLoaded[tab] = true;
+}
+function invalidateTabs(tabs) {
+  tabs.forEach(function (tab) { state.tabLoaded[tab] = false; });
+}
+function refreshCurrentTab() {
+  var tab = state.currentTab;
+  if (tab === 'points' || tab === 'settings') { loadDashboard(); return; }
+  if (tab === 'abnormal' && !state.abnormal.searched) {
+    toast('異常紀錄尚未查詢，請先填條件查詢'); return;
+  }
+  state.tabLoaded[tab] = false;
+  loadTabIfNeeded(tab, true);
+}
+/* 左右滑切頁：水平明顯才換，不干擾上下捲與輸入框/textarea/select */
+function bindSwipe() {
+  var startX = 0, startY = 0, tracking = false;
+  var area = $('ad-dashboard');
+  area.addEventListener('touchstart', function (event) {
+    if (event.touches.length !== 1) { tracking = false; return; }
+    var t = event.target;
+    if (t.closest && t.closest('input, textarea, select, .modal-overlay')) {
+      tracking = false; return;
+    }
+    startX = event.touches[0].clientX;
+    startY = event.touches[0].clientY;
+    tracking = true;
+  }, { passive: true });
+  area.addEventListener('touchend', function (event) {
+    if (!tracking) return;
+    tracking = false;
+    var touch = event.changedTouches[0];
+    var dx = touch.clientX - startX;
+    var dy = touch.clientY - startY;
+    if (Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 1.8) return;
+    var index = ADMIN_TABS.indexOf(state.currentTab);
+    var next = dx < 0 ? index + 1 : index - 1; // 左滑下一頁、右滑上一頁
+    if (next >= 0 && next < ADMIN_TABS.length) switchAdminTab(ADMIN_TABS[next]);
+  }, { passive: true });
 }
 
 /* ---------- 資料載入與呈現 ---------- */
@@ -1541,10 +2171,9 @@ function updateSetupBanner() {
   banner.classList.toggle('hidden', msgs.length === 0);
 }
 
-function loadDashboard() {
+function loadDashboard(isInitial) {
   runServer('getAdminDashboard', [state.token], function (data) {
     state.points = data.points || [];
-    state.recentLogs = data.recentLogs || [];
     state.webAppUrl = data.webAppUrl || '';
     var savedUrl = '';
     try { savedUrl = localStorage.getItem('patrol_frontend_url') || ''; } catch (err) {}
@@ -1554,16 +2183,25 @@ function loadDashboard() {
       .split(/[;；,，]/).map(function (e) { return e.trim(); })
       .filter(function (e) { return e; });
     state.isDefaultPassword = !!data.settings.isDefaultPassword;
+    $('ad-managerEmailInput').value = data.settings.managerEmail || '';
+    $('ad-managerInfoInput').value = data.settings.managerInfo || '';
+    $('ad-retentionDaysInput').value = data.settings.retentionDays || 365;
+    state.commonInstructions = (data.settings.commonInstructions || []).slice();
+    renderCommonInstructions();
+    $('ad-historyLimitInput').value = data.settings.historyAbnormalLimit || 10;
+    $('ad-capacityGbInput').value = data.settings.capacityLimitGb || 10;
+    state.settingsSnapshot = snapshotSettings();
     renderEmails();
     updateSetupBanner();
-    $('ad-managerInfoInput').value = data.settings.managerInfo || '';
-    $('ad-retentionDaysInput').value = data.settings.retentionDays || 90;
     $('ad-newAccountInput').value = '';
     $('ad-newPasswordInput').value = '';
     $('ad-newAccountInput').placeholder = '目前帳號：' + (data.settings.adminUser || 'admin');
     showDashboard(true);
-    renderPoints();
-    renderLogs();
+    state.tabLoaded.points = true;
+    state.tabLoaded.settings = true;
+    state.pointsDirty = true; // 巡簽牌 canvas 切到點位管理才產生（懶載入）
+    if (isInitial) switchAdminTab('overview');
+    else loadTabIfNeeded(state.currentTab, false);
   }, '載入後台資料…', function (message) {
     toast('⚠ ' + message);
     logout();
@@ -1574,8 +2212,14 @@ function loadDashboard() {
 function renderPoints() {
   $('ad-noPointsHint').classList.toggle('hidden', state.points.length > 0);
   state.placardCanvases = {};
+  var unresolvedIds = state.overview && state.overview.unresolvedPoints
+    ? state.overview.unresolvedPoints.map(function (item) { return item.pointId; }) : [];
   $('ad-pointList').innerHTML = state.points.map(function (point) {
+    var unresolved = point.unresolved || unresolvedIds.indexOf(point.id) >= 0;
     return '<div class="point-card">' +
+      '<div class="pid">' + escapeHtml(point.id) +
+      (unresolved ? ' <span class="tag tag-unresolved">⚠未恢復</span>' : '') + '</div>' +
+      '<div class="pname">' + escapeHtml(point.name) + '</div>' +
       '<label class="print-check-row"><input type="checkbox" class="print-check" data-print-check="' +
         escapeHtml(point.id) + '"> 勾選列印</label>' +
       '<div class="placard-preview" data-placard-for="' + escapeHtml(point.id) + '">' +
@@ -1942,55 +2586,295 @@ function statusTagClass(status) {
   if (status === '異常' || status === '異常且缺漏') return 'tag-abnormal';
   return 'tag-missing';
 }
+function abnormalStatusText(status) {
+  if (status === 'unresolved' || status === 'open' || status === '未恢復') return '未恢復';
+  if (status === 'recovered' || status === 'closed' || status === '已恢復') return '已恢復';
+  return String(status || '—');
+}
 
-function renderLogs() {
-  $('ad-noLogsHint').classList.toggle('hidden', state.recentLogs.length > 0);
-  $('ad-logTableBody').innerHTML = state.recentLogs.map(function (log) {
-    var detail = [log.abnormalSummary, log.missingReason]
-      .filter(function (s) { return s; }).join('；');
-    return '<tr>' +
-      '<td>' + (log.pdfFileId
-        ? '<input type="checkbox" class="log-check" data-log-check="' +
-          escapeHtml(log.pdfFileId) + '">'
-        : '—') + '</td>' +
-      '<td>' + escapeHtml(log.submittedAt) + '</td>' +
-      '<td>' + escapeHtml(log.patrolName) + '</td>' +
-      '<td><span class="tag ' + statusTagClass(log.status) + '">' +
-        escapeHtml(log.status) + '</span></td>' +
-      '<td>' + log.completedCount + ' / ' + log.totalCount + '</td>' +
-      '<td>' + escapeHtml(detail || '—') + '</td>' +
-      '<td>' + escapeHtml(log.clientIp || '—') + '</td>' +
-      '<td>' + (log.pdfFileId
-        ? '<button type="button" class="btn-outline btn-small" data-download-pdf="' +
-          escapeHtml(log.pdfFileId) + '">⬇ PDF</button>'
-        : '—') + '</td>' +
-      '<td>' + (log.pdfFileId
-        ? '<button type="button" class="btn-danger btn-small" data-delete-log="' +
-          escapeHtml(log.pdfFileId) + '">🗑 刪除</button>'
-        : '—') + '</td>' +
-      '</tr>';
-  }).join('');
-  $('ad-logTableBody').querySelectorAll('[data-download-pdf]').forEach(function (btn) {
+/* ---------- 資訊面板（項目7/8）：圓餅圖＋容量＋未恢復清單 ---------- */
+function formatGb(bytes, unit) {
+  var gb = bytes / unit;
+  return (gb >= 100 ? gb.toFixed(0) : gb >= 10 ? gb.toFixed(1) : gb.toFixed(2)) + ' GB';
+}
+function loadOverview() {
+  runServer('getAdminOverview', [state.token], function (data) {
+    state.overview = data;
+    state.tabLoaded.overview = true;
+    renderOverview();
+  }, '載入資訊面板…');
+}
+function renderOverview() {
+  var data = state.overview || {};
+  var limitBytes = Number(data.capacityLimitBytes) || 0;
+  var usedBytes = Number(data.usedBytes) || 0;
+  // 以設定上限 GB 反推單位，避免 10GB 顯示成 9.31/10.74 的單位落差
+  var limitGb = state.settingsSnapshot ? state.settingsSnapshot.capacityLimitGb : 0;
+  var unit = (limitBytes && limitGb) ? limitBytes / limitGb : 1024 * 1024 * 1024;
+  var pct = limitBytes ? Math.min(100, Math.round(usedBytes / limitBytes * 100)) : 0;
+  $('ad-donut').style.background =
+    'conic-gradient(#e67e22 ' + pct + '%, #d7e3f0 ' + pct + '%)';
+  $('ad-donutPct').textContent = pct + '%';
+  $('ad-ovLimit').textContent = limitBytes ? formatGb(limitBytes, unit) : '—';
+  $('ad-ovUsed').textContent = formatGb(usedBytes, unit) +
+    '（已有 ' + (data.recordDays || 0) + ' 天紀錄）';
+  var remainBytes = Math.max(0, limitBytes - usedBytes);
+  $('ad-ovRemain').textContent = formatGb(remainBytes, unit) +
+    (data.estimatedDays == null ? '（預估天數無法估算）'
+      : '（預估可再存約 ' + data.estimatedDays + ' 天）');
+  $('ad-ovRetention').textContent = (data.retentionDays || 365) + ' 天';
+  $('ad-ovPoints').textContent = (data.pointCount || 0) + ' 點';
+  $('ad-ovPatrolDays').textContent = (data.patrolDays || 0) + ' 天';
+  $('ad-ovUnresolved').textContent = (data.unresolvedCount || 0) + ' 點';
+  $('ad-ovRecordDays').textContent = (data.recordDays || 0) + ' 天';
+  var warning = typeof data.warning === 'string' ? data.warning
+    : (data.warning ? '⚠ 儲存容量接近上限，請考慮縮短保留天數或刪除舊紀錄。' : '');
+  $('ad-capacityWarning').textContent = warning;
+  $('ad-capacityWarning').classList.toggle('hidden', !warning);
+  var list = data.unresolvedPoints || [];
+  $('ad-unresolvedList').innerHTML = list.length ? list.map(function (item) {
+    return '<div class="unresolved-item"><b>' + escapeHtml(item.pointId) + ' ' +
+      escapeHtml(item.pointName || '') + '</b><br>' +
+      escapeHtml(item.firstContent || '') + '<br><span class="hint">' +
+      formatRocDateTime(item.firstAt) +
+      (item.firstPerson ? '　' + escapeHtml(item.firstPerson) : '') +
+      '</span></div>';
+  }).join('') : '<p class="hint">目前沒有未恢復異常。</p>';
+}
+
+/* ---------- 查詢條件共用（項目9）：皆可空、任一可查、AND、全空白不送出 ---------- */
+function readSearchQuery(prefix) {
+  return {
+    from: $(prefix + 'From').value,
+    to: $(prefix + 'To').value,
+    person: $(prefix + 'Person').value.trim(),
+    pointCode: $(prefix + 'Point').value.trim()
+  };
+}
+function validateSearchQuery(query) {
+  if (!query.from && !query.to && !query.person && !query.pointCode) {
+    toast('⚠ 請至少填一項查詢條件（日期、巡簽人或巡簽點編號）');
+    return false;
+  }
+  if (query.from && query.to && query.from > query.to) {
+    toast('⚠ 起始日期不可晚於結束日期');
+    return false;
+  }
+  return true;
+}
+function renderPager(prefix, page, totalPages) {
+  $(prefix + 'PageInfo').textContent = '第 ' + page + ' / ' + Math.max(1, totalPages) + ' 頁';
+  $(prefix + 'PrevBtn').disabled = page <= 1;
+  $(prefix + 'NextBtn').disabled = page >= totalPages;
+}
+
+/* ---------- 巡簽紀錄（項目2/9/17）：browse 每10天頁、search 每10筆頁、IP 只在後台 ---------- */
+function loadRecords(page) {
+  var query = state.records.query || { from: '', to: '', person: '', pointCode: '' };
+  runServer('searchPatrolRecords', [state.token, {
+    mode: state.records.mode, page: page,
+    from: query.from, to: query.to, person: query.person, pointCode: query.pointCode
+  }], function (data) {
+    state.records.page = data.page || page;
+    state.records.totalPages = data.totalPages || 1;
+    state.records.total = data.total || 0;
+    state.records.items = data.items || [];
+    state.tabLoaded.records = true;
+    $('ad-recordsHint').textContent = state.records.mode === 'browse'
+      ? '目前顯示近 ' + ((data.retentionDays || 365)) + ' 天紀錄，每 10 天一頁（第 1 頁為近 10 天）；查詢條件皆可留空、任一即可查。'
+      : '查詢結果共 ' + state.records.total + ' 筆，每 10 筆一頁；多條件同時符合（AND）。';
+    renderRecords();
+  }, '載入巡簽紀錄…');
+}
+function renderRecords() {
+  var items = state.records.items;
+  if (!items.length) {
+    $('ad-recordList').innerHTML = '<p class="hint">' +
+      (state.records.mode === 'search'
+        ? '查無紀錄，請減少查詢條件再試。' : '此期間尚無巡簽紀錄。') + '</p>';
+  } else {
+    $('ad-recordList').innerHTML = items.map(function (log, index) {
+      var detail = [log.abnormalSummary, log.missingReason]
+        .filter(function (text) { return text; }).join('；');
+      return '<div class="record-item"><div class="record-head">' +
+        (log.pdfFileId
+          ? '<input type="checkbox" data-log-check="' + escapeHtml(log.pdfFileId) + '">'
+          : '<span style="width:24px"></span>') +
+        '<div class="record-title">' + formatRocDateTime(log.submittedAt) +
+        ' <span class="tag ' + statusTagClass(log.status) + '">' +
+        escapeHtml(log.status || '') + '</span></div></div>' +
+        '<div class="record-meta">' + escapeHtml(log.patrolName || '') +
+        '　完成 ' + (log.completedCount || 0) + ' / ' + (log.totalCount || 0) + ' 點' +
+        (log.pointCodes && log.pointCodes.length
+          ? '<br>點位：' + escapeHtml(log.pointCodes.join('、')) : '') +
+        (detail ? '<br>' + escapeHtml(detail) : '') +
+        '<br>IP：' + escapeHtml(log.clientIp || '—') +
+        (log.pdfName ? '<br>PDF：' + escapeHtml(log.pdfName) : '') + '</div>' +
+        '<div class="record-actions">' +
+        (log.pdfFileId
+          ? '<button type="button" class="btn-outline btn-small" data-share-pdf="' + index + '">📄 分享 PDF</button>' +
+            '<button type="button" class="btn-outline btn-small" data-download-pdf="' +
+            escapeHtml(log.pdfFileId) + '">⬇ 下載 PDF</button>'
+          : '') +
+        '<button type="button" class="btn-outline btn-small" data-share-text="' + index + '">📤 分享文字</button>' +
+        (log.pdfFileId
+          ? '<button type="button" class="btn-danger btn-small" data-delete-log="' +
+            escapeHtml(log.pdfFileId) + '">🗑 刪除</button>'
+          : '') +
+        '</div></div>';
+    }).join('');
+  }
+  renderPager('ad-rec', state.records.page, state.records.totalPages);
+  $('ad-recordList').querySelectorAll('[data-download-pdf]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       downloadPdf(btn.getAttribute('data-download-pdf'));
     });
   });
-  $('ad-logTableBody').querySelectorAll('[data-delete-log]').forEach(function (btn) {
+  $('ad-recordList').querySelectorAll('[data-delete-log]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       deleteLogs([btn.getAttribute('data-delete-log')]);
     });
   });
+  $('ad-recordList').querySelectorAll('[data-share-pdf]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      shareRecordPdf(state.records.items[Number(btn.getAttribute('data-share-pdf'))]);
+    });
+  });
+  $('ad-recordList').querySelectorAll('[data-share-text]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var log = state.records.items[Number(btn.getAttribute('data-share-text'))];
+      openTextModal(log && log.resultText ? log.resultText : '（本筆無文字結果）');
+    });
+  });
 }
-
-/* 刪除紀錄（項目2）：單筆/批次共用，紀錄列與 PDF 一起刪（PDF 移回收桶） */
+/* 刪除紀錄：單筆/批次共用，紀錄列與 PDF 一起刪（PDF 移回收桶） */
 function deleteLogs(pdfFileIds) {
   if (!pdfFileIds.length) { toast('⚠ 請先勾選要刪除的紀錄'); return; }
   if (!window.confirm('確定要刪除 ' + pdfFileIds.length +
       ' 筆紀錄嗎？紀錄與 PDF 會一起刪除（PDF 移回收桶，30 天內可救回）。')) return;
   runServer('deleteRecentLogs', [state.token, pdfFileIds], function (result) {
-    toast('🗑 已刪除 ' + result.deletedRows + ' 筆紀錄');
-    loadDashboard();
+    toast('🗑 已刪除 ' + (result.deletedRows != null ? result.deletedRows : pdfFileIds.length) + ' 筆紀錄');
+    invalidateTabs(['overview']);
+    loadRecords(state.records.page);
   }, '刪除紀錄中…');
+}
+function shareRecordPdf(log) {
+  if (!log || !log.pdfFileId) { toast('⚠ 本筆無 PDF 可分享'); return; }
+  runServer('downloadPdfBase64', [state.token, log.pdfFileId], function (result) {
+    var binary = atob(result.base64);
+    var bytes = new Uint8Array(binary.length);
+    for (var i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+    var blob = new Blob([bytes], { type: result.mimeType || 'application/pdf' });
+    var fileName = result.fileName || log.pdfName || '巡簽紀錄.pdf';
+    var file = null;
+    try { file = new File([blob], fileName, { type: 'application/pdf' }); } catch (err) {}
+    if (file && navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
+      navigator.share({ files: [file], title: fileName }).catch(function (err) {
+        if (err && err.name === 'AbortError') return;
+        downloadBlobAdmin(blob, fileName);
+      });
+    } else {
+      downloadBlobAdmin(blob, fileName);
+      toast('此瀏覽器不支援檔案分享，已改為下載 PDF');
+    }
+  }, '取得 PDF 中…');
+}
+function downloadBlobAdmin(blob, fileName) {
+  var url = URL.createObjectURL(blob);
+  var link = document.createElement('a');
+  link.href = url;
+  link.download = fileName;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+}
+
+/* 分享文字 modal：捲軸＋全選＋複製全部（預設複製全部）＋分享 */
+function openTextModal(text) {
+  state.textModalText = text;
+  $('ad-textModalArea').value = text;
+  $('ad-textModal').classList.remove('hidden');
+}
+function copyAdminText(text) {
+  function done() { toast('📋 文字已複製，可貼到 LINE'); }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done).catch(function () { legacyCopyAdmin(text, done); });
+  } else legacyCopyAdmin(text, done);
+}
+function legacyCopyAdmin(text, done) {
+  var ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); done(); }
+  catch (err) { toast('⚠ 複製失敗，請用全選後手動複製'); }
+  document.body.removeChild(ta);
+}
+
+/* ---------- 異常紀錄（項目5）：查詢才撈、每10筆頁、批次刪除雙重確認 ---------- */
+function loadAbnormal(page) {
+  var query = state.abnormal.query || { from: '', to: '', person: '', pointCode: '' };
+  runServer('searchAbnormalRecords', [state.token, {
+    page: page, from: query.from, to: query.to,
+    person: query.person, pointCode: query.pointCode
+  }], function (data) {
+    state.abnormal.page = data.page || page;
+    state.abnormal.totalPages = data.totalPages || 1;
+    state.abnormal.total = data.total || 0;
+    state.abnormal.items = data.items || [];
+    state.tabLoaded.abnormal = true;
+    renderAbnormal();
+  }, '查詢異常紀錄…');
+}
+function renderAbnormal() {
+  var items = state.abnormal.items;
+  if (!items.length) {
+    $('ad-abnormalList').innerHTML =
+      '<p class="hint">查無異常紀錄，請減少查詢條件再試。</p>';
+  } else {
+    $('ad-abnormalList').innerHTML = items.map(function (item, index) {
+      var statusText = abnormalStatusText(item.status);
+      var deleted = !state.points.some(function (pt) { return pt.id === item.pointId; });
+      var name = item.pointName || '';
+      if (deleted && name.indexOf('已刪除') < 0) name += '（已刪除點位）';
+      return '<div class="record-item"><div class="record-head">' +
+        '<input type="checkbox" data-abnormal-check="' + index + '">' +
+        '<div class="record-title">' + escapeHtml(item.pointId) + ' ' + escapeHtml(name) +
+        ' <span class="tag ' + (statusText === '未恢復' ? 'tag-unresolved' : 'tag-recovered') +
+        '">' + escapeHtml(statusText) + '</span></div></div>' +
+        '<div class="record-meta">' +
+        (item.eventType ? escapeHtml(item.eventType) + '：' : '') +
+        escapeHtml(item.content || '') +
+        '<br>' + formatRocDateTime(item.occurredAt) +
+        (item.patrolName ? '　' + escapeHtml(item.patrolName) : '') +
+        (item.firstAt ? '<br>第一次異常：' + formatRocDateTime(item.firstAt) : '') +
+        (item.recoveredAt ? '<br>恢復：' + formatRocDateTime(item.recoveredAt) +
+          (item.recoveredBy ? '　' + escapeHtml(item.recoveredBy) : '') : '') +
+        (item.durationText ? '<br>持續：' + escapeHtml(item.durationText) : '') +
+        '</div></div>';
+    }).join('');
+  }
+  renderPager('ad-ab', state.abnormal.page, state.abnormal.totalPages);
+}
+function deleteAbnormalChecked() {
+  var ids = Array.prototype.slice.call(
+    document.querySelectorAll('[data-abnormal-check]:checked'))
+    .map(function (el) {
+      return state.abnormal.items[Number(el.getAttribute('data-abnormal-check'))].id;
+    });
+  if (!ids.length) { toast('⚠ 請先勾選要刪除的異常紀錄'); return; }
+  // 雙重確認：兩次 confirm 才真的刪（項目5-刪除）
+  if (!window.confirm('確定要刪除勾選的 ' + ids.length + ' 筆異常紀錄嗎？')) return;
+  if (!window.confirm('再次確認：異常紀錄刪除後無法復原，真的要刪除這 ' +
+      ids.length + ' 筆嗎？')) return;
+  runServer('deleteAbnormalRecords', [state.token, ids], function () {
+    toast('🗑 已刪除 ' + ids.length + ' 筆異常紀錄');
+    invalidateTabs(['overview']);
+    loadAbnormal(state.abnormal.page);
+  }, '刪除異常紀錄中…');
 }
 
 /* ---------- 點位 CRUD ----------
@@ -2025,6 +2909,7 @@ function savePoint() {
   }], function (result) {
     toast('✅ 點位 ' + result.id + ' 已儲存');
     resetPointForm();
+    invalidateTabs(['overview', 'abnormal']);
     loadDashboard();
   }, '儲存點位中…');
 }
@@ -2032,10 +2917,19 @@ function savePoint() {
 function deletePoint(pointId) {
   var point = state.points.filter(function (p) { return p.id === pointId; })[0];
   var label = point ? point.id + ' ' + point.name : pointId;
-  if (!window.confirm('確定要刪除點位「' + label + '」嗎？牆上的 QR 立牌也會失效。')) return;
-  runServer('deletePoint', [state.token, pointId], function () {
+  var unresolvedIds = state.overview && state.overview.unresolvedPoints
+    ? state.overview.unresolvedPoints.map(function (item) { return item.pointId; }) : [];
+  var unresolved = (point && point.unresolved) || unresolvedIds.indexOf(pointId) >= 0;
+  var message = unresolved
+    ? '⚠ 警告：點位「' + label + '」尚有未恢復異常！刪除後異常紀錄仍保留、後台可查，' +
+      '但牆上的 QR 立牌會失效，確定要刪除嗎？'
+    : '確定要刪除點位「' + label + '」嗎？牆上的 QR 立牌也會失效，異常紀錄仍保留可查。';
+  if (!window.confirm(message)) return;
+  runServer('deletePoint', [state.token, pointId], function (result) {
     toast('🗑 點位已刪除');
+    if (result && result.warning) window.alert('⚠ ' + result.warning);
     resetPointForm();
+    invalidateTabs(['overview', 'abnormal']);
     loadDashboard();
   }, '刪除點位中…');
 }
@@ -2111,6 +3005,7 @@ function submitBatchPoints() {
     if (failed.length) {
       failed.forEach(function (r) { addBatchRow(filled[r.index].name, filled[r.index].note); });
     } else addBatchRow();
+    invalidateTabs(['overview']);
     loadDashboard();
   }, '新增點位中…');
 }
@@ -2164,6 +3059,9 @@ function persistEmails(onOk, onFail) {
   runServer('updateSettings', [state.token, {
     notifyEmails: state.emails.join(';')
   }], function () {
+    if (state.settingsSnapshot) {
+      state.settingsSnapshot.notifyEmails = state.emails.join(';');
+    }
     renderEmails();
     if (onOk) onOk();
   }, '儲存信箱中…', function (message) {
@@ -2219,11 +3117,54 @@ function legacyCopyHandover(text, done) {
   document.body.removeChild(ta);
 }
 
-/* ---------- 忘記密碼（項目14） ---------- */
+/* ---------- 共通指令增刪改（項目11）：欄位直接改、刪除移除、儲存設定才生效 ---------- */
+function renderCommonInstructions() {
+  $('ad-noCommonHint').classList.toggle('hidden', state.commonInstructions.length > 0);
+  $('ad-commonList').innerHTML = state.commonInstructions.map(function (text, i) {
+    return '<div class="common-row">' +
+      '<textarea data-common-input="' + i + '" placeholder="共通指令內容">' +
+      escapeHtml(text) + '</textarea>' +
+      '<button type="button" class="btn-danger btn-small" data-common-delete="' + i +
+      '">刪除</button></div>';
+  }).join('');
+  $('ad-commonList').querySelectorAll('[data-common-delete]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      collectCommonInstructions();
+      state.commonInstructions.splice(Number(btn.getAttribute('data-common-delete')), 1);
+      renderCommonInstructions();
+    });
+  });
+}
+function collectCommonInstructions() {
+  var inputs = $('ad-commonList').querySelectorAll('[data-common-input]');
+  if (inputs.length) {
+    state.commonInstructions = Array.prototype.map.call(inputs, function (input) {
+      return input.value.trim();
+    });
+  }
+  return state.commonInstructions.filter(function (text) { return text; });
+}
+
+/* 設定快照：儲存時只傳變更欄位（項目13） */
+function snapshotSettings() {
+  return {
+    notifyEmails: state.emails.join(';'),
+    managerEmail: $('ad-managerEmailInput').value.trim(),
+    managerInfo: $('ad-managerInfoInput').value.trim(),
+    retentionDays: parseInt($('ad-retentionDaysInput').value, 10) || 365,
+    commonInstructions: collectCommonInstructions(),
+    historyAbnormalLimit: parseInt($('ad-historyLimitInput').value, 10) || 10,
+    capacityLimitGb: parseFloat($('ad-capacityGbInput').value) || 10
+  };
+}
+
+/* ---------- 忘記密碼（項目1/14）：顯示後端 message（含失敗原因代碼） ---------- */
 function forgotPassword() {
-  if (!window.confirm('將把目前管理密碼寄到管理者信箱（巡簽帳號本身），確定？')) return;
+  if (!window.confirm('將把目前管理密碼寄到管理者信箱，確定？')) return;
   runServer('requestPasswordReminder', [], function (result) {
-    toast(result.success ? '📧 ' + result.message : '⚠ ' + result.message);
+    var message = (result && result.message) || '已處理';
+    if (result && result.code) message += '（代碼：' + result.code + '）';
+    toast((result && result.success ? '📧 ' : '⚠ ') + message);
   }, '寄送中…');
 }
 
@@ -2234,15 +3175,50 @@ function saveSettings() {
     $('ad-retentionDaysInput').focus();
     return;
   }
-  runServer('updateSettings', [state.token, {
-    notifyEmails: state.emails.join(';'),
-    managerInfo: $('ad-managerInfoInput').value.trim(),
-    retentionDays: days,
-    newAccount: $('ad-newAccountInput').value.trim(),
-    newPassword: $('ad-newPasswordInput').value
-  }], function () {
-    toast('✅ 設定已儲存');
-    loadDashboard();
+  var historyLimit = parseInt($('ad-historyLimitInput').value, 10);
+  if (isNaN(historyLimit) || historyLimit < 1 || historyLimit > 50) {
+    toast('⚠ 巡簽者頁面歷史異常顯示筆數須為 1–50');
+    $('ad-historyLimitInput').focus();
+    return;
+  }
+  var capacityGb = parseFloat($('ad-capacityGbInput').value);
+  if (isNaN(capacityGb) || capacityGb <= 0) {
+    toast('⚠ 容量上限須大於 0 GB');
+    $('ad-capacityGbInput').focus();
+    return;
+  }
+  var managerEmail = $('ad-managerEmailInput').value.trim();
+  if (managerEmail && !isValidEmail(managerEmail)) {
+    toast('⚠ 管理者信箱格式不正確');
+    $('ad-managerEmailInput').focus();
+    return;
+  }
+  var current = snapshotSettings();
+  var before = state.settingsSnapshot || {};
+  var payload = {};
+  Object.keys(current).forEach(function (key) {
+    var changed = Array.isArray(current[key])
+      ? JSON.stringify(current[key]) !== JSON.stringify(before[key] || [])
+      : current[key] !== before[key];
+    if (changed) payload[key] = current[key];
+  });
+  var newAccount = $('ad-newAccountInput').value.trim();
+  var newPassword = $('ad-newPasswordInput').value;
+  if (newAccount) payload.newAccount = newAccount;
+  if (newPassword) payload.newPassword = newPassword;
+  if (!Object.keys(payload).length) { toast('設定沒有變更'); return; }
+  runServer('updateSettings', [state.token, payload], function () {
+    state.settingsSnapshot = current;
+    state.commonInstructions = current.commonInstructions.slice();
+    renderCommonInstructions();
+    if (newPassword) { state.isDefaultPassword = false; updateSetupBanner(); }
+    if (newAccount) $('ad-newAccountInput').placeholder = '目前帳號：' + newAccount;
+    $('ad-newAccountInput').value = '';
+    $('ad-newPasswordInput').value = '';
+    if (payload.capacityLimitGb !== undefined || payload.retentionDays !== undefined) {
+      invalidateTabs(['overview']);
+    }
+    toast('✅ 設定已儲存（只更新變更欄位）');
   }, '儲存設定中…');
 }
 
@@ -2279,18 +3255,108 @@ function bindEvents() {
     renderPoints();
   });
   $('ad-saveSettingsBtn').addEventListener('click', saveSettings);
-  $('ad-refreshBtn').addEventListener('click', loadDashboard);
+  $('ad-refreshBtn').addEventListener('click', function () {
+    invalidateTabs(['overview', 'records', 'abnormal']);
+    if (state.currentTab === 'abnormal' && !state.abnormal.searched) {
+      state.tabLoaded.abnormal = true;
+    }
+    loadDashboard();
+  });
+  document.querySelectorAll('[data-admin-tab]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      switchAdminTab(btn.getAttribute('data-admin-tab'));
+    });
+  });
+  $('ad-refreshTabBtn').addEventListener('click', refreshCurrentTab);
+  bindSwipe();
+  $('ad-recSearchBtn').addEventListener('click', function () {
+    var query = readSearchQuery('ad-rec');
+    if (!validateSearchQuery(query)) return;
+    state.records.mode = 'search';
+    state.records.query = query;
+    loadRecords(1);
+  });
+  $('ad-recClearBtn').addEventListener('click', function () {
+    ['ad-recFrom', 'ad-recTo', 'ad-recPerson', 'ad-recPoint'].forEach(function (id) {
+      $(id).value = '';
+    });
+    state.records.mode = 'browse';
+    state.records.query = null;
+    loadRecords(1);
+  });
+  $('ad-recPrevBtn').addEventListener('click', function () {
+    if (state.records.page > 1) loadRecords(state.records.page - 1);
+  });
+  $('ad-recNextBtn').addEventListener('click', function () {
+    if (state.records.page < state.records.totalPages) loadRecords(state.records.page + 1);
+  });
+  $('ad-abSearchBtn').addEventListener('click', function () {
+    var query = readSearchQuery('ad-ab');
+    if (!validateSearchQuery(query)) return;
+    state.abnormal.query = query;
+    state.abnormal.searched = true;
+    loadAbnormal(1);
+  });
+  $('ad-abClearBtn').addEventListener('click', function () {
+    ['ad-abFrom', 'ad-abTo', 'ad-abPerson', 'ad-abPoint'].forEach(function (id) {
+      $(id).value = '';
+    });
+    state.abnormal.query = null;
+    state.abnormal.searched = false;
+    state.abnormal.items = [];
+    state.abnormal.page = 1;
+    state.abnormal.totalPages = 1;
+    $('ad-abnormalList').innerHTML =
+      '<p class="hint">尚未查詢，請填條件後按「查詢」。</p>';
+    renderPager('ad-ab', 1, 1);
+  });
+  $('ad-abPrevBtn').addEventListener('click', function () {
+    if (state.abnormal.page > 1) loadAbnormal(state.abnormal.page - 1);
+  });
+  $('ad-abNextBtn').addEventListener('click', function () {
+    if (state.abnormal.page < state.abnormal.totalPages) {
+      loadAbnormal(state.abnormal.page + 1);
+    }
+  });
+  $('ad-deleteAbnormalBtn').addEventListener('click', deleteAbnormalChecked);
+  $('ad-addCommonBtn').addEventListener('click', function () {
+    collectCommonInstructions();
+    state.commonInstructions.push('');
+    renderCommonInstructions();
+    var inputs = $('ad-commonList').querySelectorAll('[data-common-input]');
+    if (inputs.length) inputs[inputs.length - 1].focus();
+  });
+  $('ad-textCloseBtn').addEventListener('click', function () {
+    $('ad-textModal').classList.add('hidden');
+  });
+  $('ad-textSelectBtn').addEventListener('click', function () {
+    var area = $('ad-textModalArea');
+    area.focus();
+    area.select();
+  });
+  $('ad-textCopyBtn').addEventListener('click', function () {
+    copyAdminText(state.textModalText);
+  });
+  $('ad-textShareBtn').addEventListener('click', function () {
+    if (navigator.share) {
+      navigator.share({ title: '巡簽結果', text: state.textModalText })
+        .catch(function (err) {
+          if (err && err.name === 'AbortError') return;
+          copyAdminText(state.textModalText);
+        });
+    } else copyAdminText(state.textModalText);
+  });
 }
 
 (function init() {
-  $('ad-lastUpdated').textContent = '最後更新：' + LAST_UPDATED;
+  $('ad-lastUpdated').textContent = '最後更新：' + formatRocDate(LAST_UPDATED);
   bindEvents();
   addBatchRow();
   var savedToken = '';
   try { savedToken = sessionStorage.getItem('patrol_admin_token') || ''; } catch (err) {}
   if (savedToken) {
     state.token = savedToken;
-    loadDashboard();
+    loadDashboard(true);
   } else {
     $('ad-loginAccount').focus();
   }
